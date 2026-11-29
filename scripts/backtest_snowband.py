@@ -38,6 +38,9 @@ OLD8 = {k: P9[k] for k in ('A1 札幌', 'A2 岩見沢', 'A3 砂川・滝川', 'A
 OLD8.update({'EH 江別東附近': (43.13, 141.60), 'KZ 江別東—岩見沢附近': (43.16, 141.70),
              'BB 美唄附近': (43.33, 141.86), 'NS 奈井江砂川附近': (43.43, 141.88)})
 
+# 2026-11-29：深川IC—旭川北IC 之间原来没有格点（2025-12-31 早上深川IC—旭川北IC、2026-11-20 上午滝川IC—旭川鷹栖IC 都封过），加一个候选点回测
+EXTRA = {'E6 旭川鷹栖IC': (43.802, 142.325)}
+
 RET5 = ['A1 札幌', 'A2 岩見沢', 'E1 江別東IC', 'E2 江別東IC—岩見沢IC 之间', 'E3 三笠IC']  # 回程（三笠IC→札幌）只看这 5 个点
 
 RULES_MSM = [  # (名称, 3 小时门槛, 6 小时门槛)，任一条达到就算亮
@@ -243,6 +246,7 @@ def fetch_prev_msm(points, start, end):
 def msm_part(L):
     pts = dict(P9)
     pts.update({k: v for k, v in OLD8.items() if k not in pts})
+    pts.update(EXTRA)
     cold = {n: {} for n in pts}
     meta = {n: [None, None, 0] for n in pts}
     urls = []
@@ -289,7 +293,8 @@ def msm_part(L):
     md, js = [], {'url': url, 'grid': {n: {'lat': s[2], 'lon': s[3], 'missing_hours': s[4]} for n, s in series.items()}}
     sets = (('生产用的 9 个格点（P9）', list(P9)), ('第一次回测的 8 个格点（OLD8）', list(OLD8)),
             ('P9 去掉④深川（8 个格点）', [n for n in P9 if not n.startswith('A4')]),
-            ('P9 去掉①札幌、④深川（7 个格点）', [n for n in P9 if not n.startswith(('A1', 'A4'))]))
+            ('P9 去掉①札幌、④深川（7 个格点）', [n for n in P9 if not n.startswith(('A1', 'A4'))]),
+            ('P9 加旭川鷹栖IC（10 个格点）', list(P9) + list(EXTRA)))
     for set_name, names in sets:
         for mode, mode_name in (('all', '全天口径'), ('trip', '行程口径')):
             days, arg = set_days(names, mode)
