@@ -1,9 +1,9 @@
 {
- "fetched_utc": "2026-11-29T08:11:50.534Z",
- "fetched_jst": "2026-11-29 17:11 JST",
+ "fetched_utc": "2026-11-29T10:36:08.718Z",
+ "fetched_jst": "2026-11-29 19:36 JST",
  "msm": {
   "ok": true,
-  "init_utc": "2026-11-29T03:00:00.000Z"
+  "init_utc": null
  },
  "ifs": {
   "ok": true,
