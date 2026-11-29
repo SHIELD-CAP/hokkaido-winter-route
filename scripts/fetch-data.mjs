@@ -155,7 +155,7 @@ function gridPoints() {
       const lon = Math.round((141.05 + j * 0.0625) * 10000) / 10000;
       const [d, side] = distSide([lat, lon], OUT_LINE);
       const dl = distSide([lat, lon], LOOP_LINE)[0];
-      if (d <= 20.5 || dl <= 15.5) out.push([lat, lon, Math.round(d * 10) / 10, Math.round(distSide([lat, lon], RET_LINE)[0] * 10) / 10, side, Math.round(dl * 10) / 10]);
+      if (d <= 20.5 || dl <= 15.5) out.push([lat, lon, Math.round(d * 10) / 10, Math.round(distSide([lat, lon], RET_LINE)[0] * 10) / 10, side, Math.round(dl * 10) / 10]);   // 第 6 项写文件时拆到 loop_km
     }
   }
   return out;
@@ -192,6 +192,9 @@ function gridPointsB() {
 }
 
 async function msmGrid(key, pts, note, wind = false) {
+  // points 只写前 5 项（日报和别的脚本按 5 项读）；第 6 项（离那一圈的公里数）另写成 loop_km，和 points 同序
+  const loopKm = pts.some(p => p.length > 5) ? pts.map(p => p[5]) : null;
+  pts = pts.map(p => p.slice(0, 5));
   // 2026-11-29：格点多了（一日游网格约 400 个），一次请求的网址会太长，按 150 个点一批取，再按原顺序拼回来
   let arr = [];
   for (let k = 0; k < pts.length; k += 150) {
@@ -212,7 +215,7 @@ async function msmGrid(key, pts, note, wind = false) {
   const body = {
     fetched_utc: iso, fetched_jst: jst,
     source: 'Weather data by Open-Meteo.com (CC BY 4.0); original model: JMA MSM',
-    note, time, points: pts,
+    note, time, points: pts, ...(loopKm ? { loop_km: loopKm } : {}),
     temp: arr.map(d => d.hourly.temperature_2m.map(q)),
     prec: arr.map(d => d.hourly.precipitation.map(q))
   };
@@ -286,7 +289,7 @@ async function jmaExtra() {
 const msmInit = await openMeteo('msm', 'jma_msm', 4, 2, true);
 const ifsInit = await openMeteo('ifs', 'ecmwf_ifs', 8, 2, false);
 const gridOk = await msmGrid('msm_grid', gridPoints(),
-  '一日游全程的 MSM 网格（纬度 0.05°、经度 0.0625°）：道央道札幌—旭川北IC 两侧 20 公里，加上旭川北IC—旭山动物园—美瑛—白金—富良野—芦别—桂泽湖—三笠IC 这一圈两侧 15 公里（2026-11-29 起；原来只有道央道札幌—深川两侧 20 公里）。points 每项是 [纬度, 经度, 离去程路线公里数, 离回程路线公里数, W=西北侧/E=东南侧, 离那一圈的公里数]；“两侧雪带”提醒只用离去程或回程路线 20 公里以内的点；' +
+  '一日游全程的 MSM 网格（纬度 0.05°、经度 0.0625°）：道央道札幌—旭川北IC 两侧 20 公里，加上旭川北IC—旭山动物园—美瑛—白金—富良野—芦别—桂泽湖—三笠IC 这一圈两侧 15 公里（2026-11-29 起；原来只有道央道札幌—深川两侧 20 公里）。points 每项是 [纬度, 经度, 离去程路线公里数, 离回程路线公里数, W=西北侧/E=东南侧]，loop_km 与 points 同序，是离那一圈的公里数；“两侧雪带”提醒只用离去程或回程路线 20 公里以内的点；' +
   'temp、prec 与 points 同序，每行是逐时的 气温×10（°C）和 降水×10（mm，该时刻之前一小时的合计）；time 是东京时间。');
 const gridBOk = await msmGrid('msm_grid_b', gridPointsB(),
   '机场线（小樽—钱函—札幌—北广岛—惠庭—新千岁机场）两侧 20 公里内的 MSM 网格，格点与 msm_grid.json 对齐。points 每项是 [纬度, 经度, 离路线公里数, 在路线的哪个方向（N、NE、E、SE、S、SW、W、NW；离路线 2 公里以内为空）]；' +

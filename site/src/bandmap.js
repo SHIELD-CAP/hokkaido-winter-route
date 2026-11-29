@@ -21,7 +21,7 @@
         ['上富良野', 43.455, 142.467, 7, 4, 'start'], ['富良野', 43.34, 142.38, 7, 12, 'start'], ['', 43.344, 142.26], ['芦别', 43.52, 142.19, -7, 4, 'end'],
         ['桂泽湖', 43.295, 142.09, -7, 12, 'end'], ['三笠', 43.243, 141.827, 7, 12, 'start']],
       seaLabels: [['石狩湾', 43.32, 141.22]],
-      where: pt => (pt[2] <= 20.5 || pt[5] == null) ? `离道央道约 ${Math.round(pt[2])} 公里，${pt[4] === 'W' ? '西北侧' : '东南侧'}` : `离下午和回程山路那一圈约 ${Math.round(pt[5])} 公里`
+      where: (pt, lk) => (pt[2] <= 20.5 || lk == null) ? `离道央道约 ${Math.round(pt[2])} 公里，${pt[4] === 'W' ? '西北侧' : '东南侧'}` : `离下午和回程山路那一圈约 ${Math.round(lk)} 公里`
     },
     B: {
       key: 'bandmap-b', file: 'msm_grid_b.json', title: '雪带地图（MSM，机场线两侧 20 公里）', aria: '机场线两侧雪带地图', windSnow: true,
@@ -155,7 +155,7 @@
     function info() {
       if (!data || sel < 0) return;
       const pt = data.points[sel], p = data.prec[sel][idx], T = data.temp[sel][idx], c3 = data.cold3[sel][idx];
-      let t = `北纬 ${pt[0].toFixed(2)}、东经 ${pt[1].toFixed(2)}（${cfg.where(pt)}）：`;
+      let t = `北纬 ${pt[0].toFixed(2)}、东经 ${pt[1].toFixed(2)}（${cfg.where(pt, data.loop_km ? data.loop_km[sel] : null)}）：`;
       if (p == null || T == null) t += '这一小时没有数';
       else {
         const mm = p / 10, tc = T / 10;
