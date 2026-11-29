@@ -1,9 +1,9 @@
 {
- "fetched_utc": "2026-11-29T07:54:33.782Z",
- "fetched_jst": "2026-11-29 16:54 JST",
+ "fetched_utc": "2026-11-29T08:08:02.076Z",
+ "fetched_jst": "2026-11-29 17:08 JST",
  "msm": {
   "ok": true,
-  "init_utc": null
+  "init_utc": "2026-11-29T03:00:00.000Z"
  },
  "ifs": {
   "ok": true,
@@ -18,11 +18,11 @@
  "jma": {
   "ok": 12,
   "of": 12,
-  "archived_changed": 12
+  "archived_changed": 0
  },
  "jma_extra": {
   "info_archived": 0,
-  "aero_archived": 1
+  "aero_archived": 0
  },
  "note": "msm.json / ifs.json 取不到时保留上一次成功的版本；判断新旧请看 msm.json 里的 fetched_utc 和 init_utc。"
 }
