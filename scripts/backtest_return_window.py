@@ -105,6 +105,26 @@ def main():
         if lr:
             x, y = rv[a], rv[b]
             L.append(f'| {d} | {x[0]:.1f}／{x[1]:.1f}（{lvl(x) or "绿"}） | {y[0]:.1f}／{y[1]:.1f}（{lvl(y) or "绿"}） | {"是" if lo else "否"} |')
+    # 2026-11-29：去程加候选格点旭川鷹栖IC（深川IC—旭川北IC 之间原来没有格点），按去程 09–11 时北行的封路打分
+    if 'E6 旭川鷹栖IC' in S:
+        L.append('## 去程：加不加旭川鷹栖IC 格点（取数时间窗前一天 18 时到当天 11 时，对去程 09–11 时北行有没有封）\n')
+        L.append(f'去程 09–11 时北行（札幌IC→旭川鷹栖IC）封着的 {n_out} 天。\n')
+        L.append('| 格点 | 判红天数 | 其中去程真封 | 判红但去程没封 | 去程封了但没判红 | 判橙以上天数 | 其中去程真封 |')
+        L.append('|---|---|---|---|---|---|---|')
+        for nm, pts in (('现行 9 个（札幌—深川）', list(BS.P9)), ('加旭川鷹栖IC（10 个）', list(BS.P9) + ['E6 旭川鷹栖IC'])):
+            ov = {r[0]: max((BS.win_max(S[n][0], S[n][1], r[0], -5, 11) for n in pts), key=lambda x: max(x[0] / 7, x[1] / 10)) for r in rows}
+            red = [r for r in rows if lvl(ov[r[0]]) == 'red']; org = [r for r in rows if lvl(ov[r[0]]) in ('red', 'org')]
+            L.append(f'| {nm} | {len(red)} | {sum(1 for r in red if r[1])} | {sum(1 for r in red if not r[1])} | {sum(1 for r in rows if r[1] and lvl(ov[r[0]]) != "red")} | {len(org)} | {sum(1 for r in org if r[1])} |')
+        L.append('')
+        L.append('加了格点后等级变了的日子：\n')
+        L.append('| 日期 | 9 个格点最大（3 小时／6 小时） | 旭川鷹栖IC（3 小时／6 小时） | 去程 09–11 时封着 |')
+        L.append('|---|---|---|---|')
+        for d, lo, lr, o, rv in rows:
+            e6 = BS.win_max(S['E6 旭川鷹栖IC'][0], S['E6 旭川鷹栖IC'][1], d, -5, 11)
+            both = max((o, e6), key=lambda x: max(x[0] / 7, x[1] / 10))
+            if lvl(both) != lvl(o):
+                L.append(f'| {d} | {o[0]:.1f}／{o[1]:.1f}（{lvl(o) or "绿"}） | {e6[0]:.1f}／{e6[1]:.1f}（{lvl(e6) or "绿"}） | {"是" if lo else "否"} |')
+        L.append('')
     (ROOT / 'data' / 'backtest' / 'return_window.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
     print('\n'.join(L))
 
