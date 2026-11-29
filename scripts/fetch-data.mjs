@@ -127,8 +127,12 @@ async function openMeteo(key, model, days, past, archive) {
 }
 
 // 道央道两侧 20 公里内的 MSM 网格。网格和路线折线与 scripts/backtest_band_buffer.py 完全一致。
+// 2026-11-29：去程从深川延到旭川北IC（深川—旭川鷹栖IC 之间取一个中点；旭川鷹栖IC、旭川北IC 用收费站坐标），原来只到深川
 const OUT_LINE = [[43.06, 141.35], [43.107, 141.598], [43.142, 141.681], [43.20, 141.76], [43.243, 141.827],
-  [43.334, 141.890], [43.450, 141.915], [43.53, 141.91], [43.72, 142.05]];
+  [43.334, 141.890], [43.450, 141.915], [43.53, 141.91], [43.72, 142.05], [43.775, 142.20], [43.802, 142.325], [43.835, 142.408]];
+// 2026-11-29：一日游高速以外的一圈（旭川北IC—旭山动物园—美瑛—白金青池—上富良野—富良野—富良野隧道—芦别—桂泽湖—三笠IC），两侧 15 公里，只给网站的雪带地图看
+const LOOP_LINE = [[43.835, 142.408], [43.77, 142.48], [43.59, 142.47], [43.49, 142.61], [43.455, 142.467], [43.34, 142.38],
+  [43.344, 142.26], [43.52, 142.19], [43.295, 142.09], [43.243, 141.827]];
 const RET_LINE = OUT_LINE.slice(0, 5);
 function distSide(p, line) {
   const xy = q => [(q[1] - 141.6) * Math.cos(43.35 * Math.PI / 180) * 111.32, (q[0] - 43.35) * 110.57];
@@ -145,12 +149,13 @@ function distSide(p, line) {
 }
 function gridPoints() {
   const out = [];
-  for (let i = 0; 42.90 + i * 0.05 <= 43.95 + 1e-9; i++) {
+  for (let i = 0; 42.90 + i * 0.05 <= 44.05 + 1e-9; i++) {
     const lat = Math.round((42.90 + i * 0.05) * 1000) / 1000;
-    for (let j = 0; 141.05 + j * 0.0625 <= 142.40 + 1e-9; j++) {
+    for (let j = 0; 141.05 + j * 0.0625 <= 142.80 + 1e-9; j++) {
       const lon = Math.round((141.05 + j * 0.0625) * 10000) / 10000;
       const [d, side] = distSide([lat, lon], OUT_LINE);
-      if (d <= 20.5) out.push([lat, lon, Math.round(d * 10) / 10, Math.round(distSide([lat, lon], RET_LINE)[0] * 10) / 10, side]);
+      const dl = distSide([lat, lon], LOOP_LINE)[0];
+      if (d <= 20.5 || dl <= 15.5) out.push([lat, lon, Math.round(d * 10) / 10, Math.round(distSide([lat, lon], RET_LINE)[0] * 10) / 10, side, Math.round(dl * 10) / 10]);
     }
   }
   return out;
@@ -187,15 +192,21 @@ function gridPointsB() {
 }
 
 async function msmGrid(key, pts, note, wind = false) {
-  const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + pts.map(p => p[0]).join(',') + '&longitude=' + pts.map(p => p[1]).join(',') +
-    '&elevation=' + pts.map(() => 'nan').join(',') + '&cell_selection=nearest&hourly=temperature_2m,precipitation' + (wind ? ',wind_speed_10m&wind_speed_unit=ms' : '') +
-    '&models=jma_msm&timezone=Asia%2FTokyo&past_days=1&forecast_days=3';
-  const res = await get(url);
-  log('open-meteo:' + key, res);
-  if (!res.ok) return false;
-  let arr;
-  try { arr = JSON.parse(res.text); } catch { log('open-meteo:' + key, { ok: false, status: res.status, text: 'JSON 解析失败' }); return false; }
-  arr = Array.isArray(arr) ? arr : [arr];
+  // 2026-11-29：格点多了（一日游网格约 400 个），一次请求的网址会太长，按 150 个点一批取，再按原顺序拼回来
+  let arr = [];
+  for (let k = 0; k < pts.length; k += 150) {
+    const ps = pts.slice(k, k + 150);
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + ps.map(p => p[0]).join(',') + '&longitude=' + ps.map(p => p[1]).join(',') +
+      '&elevation=' + ps.map(() => 'nan').join(',') + '&cell_selection=nearest&hourly=temperature_2m,precipitation' + (wind ? ',wind_speed_10m&wind_speed_unit=ms' : '') +
+      '&models=jma_msm&timezone=Asia%2FTokyo&past_days=1&forecast_days=3';
+    const res = await get(url);
+    log('open-meteo:' + key + (k ? '#' + (k / 150 + 1) : ''), res);
+    if (!res.ok) return false;
+    let a;
+    try { a = JSON.parse(res.text); } catch { log('open-meteo:' + key, { ok: false, status: res.status, text: 'JSON 解析失败' }); return false; }
+    arr = arr.concat(Array.isArray(a) ? a : [a]);
+  }
+  if (arr.length !== pts.length) { log('open-meteo:' + key, { ok: false, status: 0, text: `点数对不上：${arr.length}/${pts.length}` }); return false; }
   const time = arr[0].hourly.time;
   const q = v => (v === null || v === undefined ? null : Math.round(v * 10));
   const body = {
@@ -275,7 +286,7 @@ async function jmaExtra() {
 const msmInit = await openMeteo('msm', 'jma_msm', 4, 2, true);
 const ifsInit = await openMeteo('ifs', 'ecmwf_ifs', 8, 2, false);
 const gridOk = await msmGrid('msm_grid', gridPoints(),
-  '道央道两侧 20 公里内的 MSM 网格（纬度 0.05°、经度 0.0625°）。points 每项是 [纬度, 经度, 离去程路线公里数, 离回程路线公里数, W=西北侧/E=东南侧]；' +
+  '一日游全程的 MSM 网格（纬度 0.05°、经度 0.0625°）：道央道札幌—旭川北IC 两侧 20 公里，加上旭川北IC—旭山动物园—美瑛—白金—富良野—芦别—桂泽湖—三笠IC 这一圈两侧 15 公里（2026-11-29 起；原来只有道央道札幌—深川两侧 20 公里）。points 每项是 [纬度, 经度, 离去程路线公里数, 离回程路线公里数, W=西北侧/E=东南侧, 离那一圈的公里数]；“两侧雪带”提醒只用离去程或回程路线 20 公里以内的点；' +
   'temp、prec 与 points 同序，每行是逐时的 气温×10（°C）和 降水×10（mm，该时刻之前一小时的合计）；time 是东京时间。');
 const gridBOk = await msmGrid('msm_grid_b', gridPointsB(),
   '机场线（小樽—钱函—札幌—北广岛—惠庭—新千岁机场）两侧 20 公里内的 MSM 网格，格点与 msm_grid.json 对齐。points 每项是 [纬度, 经度, 离路线公里数, 在路线的哪个方向（N、NE、E、SE、S、SW、W、NW；离路线 2 公里以内为空）]；' +

@@ -11,12 +11,17 @@
   // 路线点：[名称, 纬度, 经度, 标注横偏, 标注竖偏, 对齐]；名称为空的点只画不标
   const CFG = {
     A: {
-      key: 'bandmap', file: 'msm_grid.json', title: '雪带地图（MSM，道央道两侧 20 公里）', aria: '道央道两侧雪带地图',
-      lon0: 141.05, lon1: 142.4, lat0: 42.9, lat1: 43.95, sea: SEA_A,
-      route: [['札幌', 43.06, 141.35, 7, 4, 'start'], ['', 43.107, 141.598], ['', 43.142, 141.681], ['岩见泽', 43.20, 141.76, 7, 4, 'start'], ['', 43.243, 141.827],
-        ['', 43.334, 141.890], ['', 43.450, 141.915], ['砂川・泷川', 43.53, 141.91, 7, 4, 'start'], ['深川', 43.72, 142.05, 7, 4, 'start']],
+      key: 'bandmap', file: 'msm_grid.json', title: '雪带地图（MSM，一日游全程）', aria: '一日游全程雪带地图',
+      // 2026-11-29：原来只画道央道札幌—深川两侧 20 公里；延到旭川北IC，并加上下午和回程山路那一圈（虚线，两侧 15 公里）
+      lon0: 141.05, lon1: 142.8, lat0: 42.9, lat1: 44.0, sea: SEA_A,
+      route: [['札幌', 43.06, 141.35, 7, 4, 'start'], ['', 43.107, 141.598], ['', 43.142, 141.681], ['岩见泽', 43.20, 141.76, -7, -6, 'end'], ['', 43.243, 141.827],
+        ['', 43.334, 141.890], ['', 43.450, 141.915], ['砂川・泷川', 43.53, 141.91, -7, 4, 'end'], ['深川', 43.72, 142.05, -7, 4, 'end'], ['', 43.775, 142.20],
+        ['旭川鹰栖', 43.802, 142.325, -6, -7, 'end'], ['旭川北', 43.835, 142.408, 0, -9, 'middle']],
+      loop: [['', 43.835, 142.408], ['旭山', 43.77, 142.48, 7, 4, 'start'], ['美瑛', 43.59, 142.47, -7, 4, 'end'], ['白金', 43.49, 142.61, 0, -9, 'middle'],
+        ['上富良野', 43.455, 142.467, 7, 4, 'start'], ['富良野', 43.34, 142.38, 7, 12, 'start'], ['', 43.344, 142.26], ['芦别', 43.52, 142.19, -7, 4, 'end'],
+        ['桂泽湖', 43.295, 142.09, -7, 12, 'end'], ['三笠', 43.243, 141.827, 7, 12, 'start']],
       seaLabels: [['石狩湾', 43.32, 141.22]],
-      where: pt => `离道央道约 ${Math.round(pt[2])} 公里，${pt[4] === 'W' ? '西北侧' : '东南侧'}`
+      where: pt => (pt[2] <= 20.5 || pt[5] == null) ? `离道央道约 ${Math.round(pt[2])} 公里，${pt[4] === 'W' ? '西北侧' : '东南侧'}` : `离下午和回程山路那一圈约 ${Math.round(pt[5])} 公里`
     },
     B: {
       key: 'bandmap-b', file: 'msm_grid_b.json', title: '雪带地图（MSM，机场线两侧 20 公里）', aria: '机场线两侧雪带地图', windSnow: true,
@@ -95,6 +100,11 @@
       let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${cfg.aria}" style="display:block;touch-action:manipulation">`;
       s += cfg.sea.map(r => `<polygon points="${r.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="var(--card2)" stroke="var(--line)" stroke-width="1"/>`).join('');
       s += '<g class="bm-cells">' + data.points.map((p, i) => `<rect data-i="${i}" x="${(X(p[1]) - cw / 2).toFixed(1)}" y="${(Y(p[0]) - ch / 2).toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" fill="transparent" stroke="none"/>`).join('') + '</g>';
+      if (cfg.loop) {   // 下午和回程山路那一圈：虚线
+        s += `<polyline points="${cfg.loop.map(p => X(p[2]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round"/>`;
+        s += cfg.loop.filter(p => p[0]).map(p => `<circle cx="${X(p[2]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3" fill="var(--card)" stroke="var(--ink)" stroke-width="1.2"/>`).join('');
+        s += cfg.loop.filter(p => p[0]).map(p => `<text x="${(X(p[2]) + p[3]).toFixed(1)}" y="${(Y(p[1]) + p[4]).toFixed(1)}" text-anchor="${p[5]}" font-size="12" fill="var(--ink2)" stroke="var(--card)" stroke-width="3" paint-order="stroke">${p[0]}</text>`).join('');
+      }
       s += `<polyline points="${cfg.route.map(p => X(p[2]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
       s += cfg.route.map(p => `<circle cx="${X(p[2]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>`).join('');
       s += cfg.route.filter(p => p[0]).map(p => `<text x="${(X(p[2]) + p[3]).toFixed(1)}" y="${(Y(p[1]) + p[4]).toFixed(1)}" text-anchor="${p[5]}" font-size="12" fill="var(--ink2)" stroke="var(--card)" stroke-width="3" paint-order="stroke">${p[0]}</text>`).join('');
