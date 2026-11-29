@@ -92,7 +92,7 @@ def item(level, reasons, span, past=False, missing=None):
 
 
 def afternoon_return(date, grid):
-    """回程高速判红只来自雪带时用：两侧网格里离回程路线 5 公里内的格点，当天 13–20 时（每小时值的结束时刻）0.5 ℃ 以下的降水。"""
+    """（2026-11-29 回程雪带改看 15–20 时后不再调用，留作对照）回程高速判红只来自雪带时用：两侧网格里离回程路线 5 公里内的格点，当天 13–20 时（每小时值的结束时刻）0.5 ℃ 以下的降水。"""
     if not grid:
         return '两侧网格取不到，下午的雪量没法核对'
     tt = grid.get('time') or []
@@ -224,8 +224,6 @@ def body(a):
                         print(f"    - {LV.get(r['level'])} {r.get('rule', '')}：{r.get('short', '')}")
                         if RANK.get(r.get('level'), 0) >= 3 and r.get('text'):
                             print(f"      全文：{r['text'][:400]}")
-                    if s['name'].startswith('回程高速') and any(r.get('rule') == 'R8' and RANK.get(r.get('level'), 0) >= 3 for r in rs):
-                        print(f"      下午核对：{afternoon_return(d['date'], grid)}")
             if d.get('grid'):
                 g = d['grid']
                 sd['b_engine'] = {}
