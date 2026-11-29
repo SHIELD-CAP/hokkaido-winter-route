@@ -10,11 +10,14 @@
 - 汇总帖（类型记为 ?）只作参考，不改状态。
 - 一日游行程时段封路：去程高速 09–11 时（札幌IC→旭川鷹栖IC，北行）或回程高速 19–20 时（三笠IC→札幌IC，南行）
   有天气类封闭在生效。要逐条按时刻算，所以只有 data/source/ 里有原文的日子才有这一列。
+- 去程时段封路、回程时段封路（2026-11-29 加）：把上一列拆成两列，分别只看去程那一段、回程那一段。
+  回测要按路段分开打分（去程的雪带信号对去程、回程的对回程），合成一列会把两段的对错混在一起。
 
 用法：
   python3 scripts/labels/x_labels.py                 列出每天的结果，并和 labels.csv 对照，报告不一致的日子
   python3 scripts/labels/x_labels.py --write 2026-11-01:2026-11-30
                                                      把这段日期的结果写进 labels.csv（逐日核对记为“是”）
+  python3 scripts/labels/x_labels.py --split         只补“去程时段封路”“回程时段封路”两列（逐日核对过、帖子又覆盖的日子），别的列不动
 data/source/ 里的帖子要先补齐这段日期，并在文件头加“# 覆盖：起～止”；覆盖段之前就开始、段内才解除的封闭，
 靠“当天有解除”记上，但如果段前开始、段后才解除、段内没有任何帖子，就会漏，所以覆盖段的起点要取在没有封闭的日子。
 """
@@ -34,6 +37,8 @@ B_UNITS = {('道央', i) for i in range(POS['道央']['新千歳空港IC'], POS[
           {('札樽', i) for i in range(len(SATO) - 1)}
 # 行程时段（与网站一致）：去程高速 09–11 时，札幌IC→旭川鷹栖IC 北行；回程高速 19–20 时，三笠IC→札幌IC 南行
 TRIP_COL = '一日游行程时段封路'
+OUT_COL, RET_COL = '去程时段封路', '回程时段封路'   # TRIP 的第一项、第二项
+FIELDS = ['日期', '逐日核对', '一日游高速段封路', '机场线高速段封路', TRIP_COL, OUT_COL, RET_COL, '备注']
 TRIP = [({('道央', i) for i in range(POS['道央']['札幌IC'], POS['道央']['旭川鷹栖IC'])}, '+', 9, 11),
         ({('道央', i) for i in range(POS['道央']['札幌IC'], POS['道央']['三笠IC'])}, '-', 19, 20)]
 WEATHER = re.compile('吹雪|除雪|雪|視界|凍結')
@@ -145,13 +150,13 @@ def simulate(ev, cover, with_spans=False):
     if alld:
         close_all(dt.datetime.combine(alld[-1] + dt.timedelta(days=1), dt.time()))
     for d, v in days.items():
-        hit = False
+        part = []
         for units, sign, h0, h1 in TRIP:
             w0, w1 = dt.datetime.combine(d, dt.time(h0)), dt.datetime.combine(d, dt.time(h1))
-            for (road, i, s_), iv in spans.items():
-                if s_ == sign and (road, i) in units and any(a < w1 and b > w0 for a, b in iv):
-                    hit = True
-        v['trip'] = hit
+            part.append(any(s_ == sign and (road, i) in units and any(a < w1 and b > w0 for a, b in iv)
+                            for (road, i, s_), iv in spans.items()))
+        v['trip_out'], v['trip_ret'] = part
+        v['trip'] = any(part)
     if with_spans:
         return days, warn, dict(spans)
     return days, warn
@@ -162,6 +167,28 @@ def main():
     lp = ROOT / 'data' / 'labels.csv'
     rows = list(csv.DictReader(open(lp, encoding='utf-8')))
     yn = lambda b: '是' if b else '否'
+
+    def save():
+        rows.sort(key=lambda r: r['日期'])
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=FIELDS, lineterminator='\n')
+        w.writeheader()
+        w.writerows({k: r.get(k, '') for k in FIELDS} for r in rows)
+        lp.write_text(buf.getvalue(), encoding='utf-8')
+        print('已写入', lp)
+
+    if '--split' in sys.argv:
+        n = 0
+        for r in rows:
+            d = dt.date.fromisoformat(r['日期'])
+            if r['逐日核对'] == '是' and d in days:
+                r[OUT_COL], r[RET_COL] = yn(days[d]['trip_out']), yn(days[d]['trip_ret'])
+                n += 1
+                if r.get(TRIP_COL) and r[TRIP_COL] != yn(days[d]['trip']):
+                    print(f"注意 {d}：原来的行程时段一列是 {r[TRIP_COL]}，按帖子重算是 {yn(days[d]['trip'])}（这一列没改）")
+        print(f"补了 {n} 天；去程时段封着 {sum(r.get(OUT_COL) == '是' for r in rows)} 天，回程时段封着 {sum(r.get(RET_COL) == '是' for r in rows)} 天")
+        save()
+        return
     if '--write' in sys.argv:
         spans = [tuple(dt.date.fromisoformat(x) for x in a.split(':')) for a in sys.argv[sys.argv.index('--write') + 1:]]
         have = {r['日期'] for r in rows}
@@ -171,7 +198,7 @@ def main():
                 if d not in days:
                     sys.exit(f'{d} 没有帖子覆盖，先补 data/source/')
                 if d.isoformat() not in have:
-                    rows.append({'日期': d.isoformat(), '逐日核对': '是', '一日游高速段封路': '', '机场线高速段封路': '', TRIP_COL: '', '备注': ''})
+                    rows.append({'日期': d.isoformat(), '逐日核对': '是', '一日游高速段封路': '', '机场线高速段封路': '', TRIP_COL: '', OUT_COL: '', RET_COL: '', '备注': ''})
                 d += dt.timedelta(days=1)
         for r in rows:
             r.setdefault(TRIP_COL, '')
@@ -179,13 +206,8 @@ def main():
             if any(a <= d <= b for a, b in spans):
                 r['逐日核对'], r['一日游高速段封路'], r['机场线高速段封路'] = '是', yn(days[d]['A']), yn(days[d]['B'])
                 r[TRIP_COL] = yn(days[d]['trip'])
-        rows.sort(key=lambda r: r['日期'])
-        fields = ['日期', '逐日核对', '一日游高速段封路', '机场线高速段封路', TRIP_COL, '备注']
-        buf = io.StringIO()
-        w = csv.DictWriter(buf, fieldnames=fields, lineterminator='\n')
-        w.writeheader(); w.writerows(rows)
-        lp.write_text(buf.getvalue(), encoding='utf-8')
-        print('已写入', lp)
+                r[OUT_COL], r[RET_COL] = yn(days[d]['trip_out']), yn(days[d]['trip_ret'])
+        save()
         return
     bad = 0
     for r in rows:
