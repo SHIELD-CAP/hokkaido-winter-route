@@ -284,3 +284,13 @@ utc,source,http_status,bytes,note
 2026-11-28T22:24:18.060Z,open-meteo:ifs,429,0,{"error":true "reason":"Daily API request limit exceeded. Please try again tomorrow."}
 2026-11-28T22:24:18.060Z,open-meteo:msm_grid,429,0,{"error":true "reason":"Daily API request limit exceeded. Please try again tomorrow."}
 2026-11-28T22:24:18.060Z,open-meteo:msm_grid_b,429,0,{"reason":"Daily API request limit exceeded. Please try again tomorrow." "error":true}
+2026-11-29T01:55:54.108Z,open-meteo:msm,200,161701,
+2026-11-29T01:55:54.108Z,open-meteo:ifs,200,263117,
+2026-11-29T01:55:54.108Z,open-meteo:msm_grid,200,598935,
+2026-11-29T01:55:54.108Z,open-meteo:msm_grid_b,200,573619,
+2026-11-29T01:55:54.108Z,jma:prob016,200,2891,有变化，已存档
+2026-11-29T01:55:54.108Z,jma:prob012,200,2423,有变化，已存档
+2026-11-29T01:55:54.108Z,jma:warn012,200,24970,有变化，已存档
+2026-11-29T01:55:54.108Z,jma:fc016,200,2928,有变化，已存档
+2026-11-29T01:55:54.108Z,jma:fc012,200,2536,有变化，已存档
+2026-11-29T01:55:54.108Z,jma:tl012,200,187206,有变化，已存档
