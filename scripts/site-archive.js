@@ -97,6 +97,14 @@ async function load() {
     return inputs;
   }
   await HKR.loadAll(true);
+  // 2026-12（第四轮审阅）：MSM、ECMWF 直接取失败时，隔 10 秒整轮再取一次，还不行才回退（Open-Meteo 常有一时的 503）
+  if (['msm', 'ifs'].some(k => !(RAW[k] && RAW[k].ok))) {
+    console.error('Open-Meteo 没取到（' + ['msm', 'ifs'].filter(k => !(RAW[k] && RAW[k].ok)).map(k => k + '：' + String((RAW[k] || {}).err || '没有结果').slice(0, 80)).join('；') + '），10 秒后整轮再取一次');
+    const first = Object.assign({}, RAW);
+    await new Promise(r => setTimeout(r, 10000));
+    await HKR.loadAll(true);
+    for (const [k, v] of Object.entries(first)) if (v && v.ok && !(RAW[k] && RAW[k].ok)) RAW[k] = v;   // 第二次反而没取到的，用第一次的
+  }
   for (const key of ['msm', 'ifs']) {
     const r = RAW[key], m = RAW['meta_' + key];
     if (r && r.ok) inputs[key] = { source: 'live', init: m && m.ok ? iso(m.data.init) : null };
