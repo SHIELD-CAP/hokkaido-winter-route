@@ -29,8 +29,39 @@ function repoModel(key) {
   const om = HKR.PTS.map(p => { const q = byId[p.id]; return q ? { latitude: q.grid_lat, longitude: q.grid_lon, elevation: q.elevation, hourly: q.hourly } : null; });
   return { data: HKR.compactOM(om), init: Date.parse(norm.init_utc), fetched: Date.parse(norm.fetched_utc) };
 }
+// site-inputs 分支里本脚本之前存下的输入整包：找最近 24 份里起算时刻最新、并且当时取成功的那一份
+function inputsModel(key) {
+  const dir = process.env.SITE_INPUTS_DIR;
+  if (!dir || !fs.existsSync(dir)) return null;
+  const files = [];
+  (function walk(d, depth) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory() && depth < 3) walk(p, depth + 1);
+      else if (e.isFile() && /^\d{4}\.json\.gz$/.test(e.name)) files.push(p);
+    }
+  })(dir, 0);
+  files.sort((a, b) => (a < b ? 1 : -1));   // 路径是 年/月/日/时分，字符串顺序就是时间顺序
+  let best = null;
+  for (const f of files.slice(0, 24)) {
+    try {
+      const pk = readJson(f), r = pk.RAW && pk.RAW[key], m = pk.RAW && pk.RAW['meta_' + key];
+      if (r && r.ok && r.data && m && m.ok && m.data && m.data.init && (!best || m.data.init > best.init))
+        best = { raw: r, meta: m, init: m.data.init, fetched: r.fetchedAt || pk.now, file: path.relative(dir, f) };
+    } catch (e) { /* 读不了的整包跳过 */ }
+  }
+  return best;
+}
+// 直接取失败时的回退（2026-12 改）：仓库副本（fetch-data 每 3 小时取一次）和本脚本之前直接取到的整包，用起算时刻新的那一份。
+// 起因：12-01 17:20 这次直接取失败，用了 29 小时前起算的仓库副本；而本脚本 10:26、13:55 都直接取到过新得多的一轮（Open-Meteo 那天时好时坏，fetch-data 那几次正好都没取到）
 function useRepo(key, why) {
   const r = repoModel(key);
+  const alt = inputsModel(key);
+  if (alt && (!isFinite(r.init) || alt.init > r.init)) {
+    RAW[key] = alt.raw;
+    RAW['meta_' + key] = alt.meta;
+    return { source: 'inputs', reason: why, init: iso(alt.init), inputs_file: alt.file, inputs_fetched: iso(alt.fetched), repo_init: iso(r.init) };
+  }
   RAW[key] = { ok: true, data: r.data, fetchedAt: r.fetched };
   RAW['meta_' + key] = { ok: true, data: { init: r.init, avail: r.init }, fetchedAt: r.fetched };
   return { source: 'repo', reason: why, init: iso(r.init), repo_fetched: iso(r.fetched) };

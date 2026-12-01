@@ -283,7 +283,9 @@ def body(a):
           + '；危险度时间序列 ' + (rt_of_src('气象厅 危险度时间序列（石狩') or '未知')
           + '；警报、注意报 ' + (rt_of_src('气象厅 警报、注意报（石狩') or '未知') + '（石狩、空知、后志）、'
           + (rt_of_src('气象厅 警报、注意报（上川') or '未知') + '（上川、留萌）')
-    print(f"  MSM：{'直接取' if msm.get('source') == 'live' else '仓库副本' if msm.get('source') == 'repo' else msm.get('source')}，起算 {msm_init or '未知'}")
+    msm_src = {'live': '直接取', 'repo': '仓库副本（直接取失败）',
+               'inputs': f"直接取失败，改用本程序 {msm.get('inputs_file', '')} 那次直接取到的数据（比仓库副本新）"}.get(msm.get('source'), msm.get('source'))
+    print(f"  MSM：{msm_src}，起算 {msm_init or '未知'}")
     bad = [f"{k}（{v.get('source')}{'：' + str(v.get('err'))[:80] if v.get('err') else ''}）" for k, v in inp.items() if v.get('source') in ('error', 'missing')]
     if bad:
         print('  程序没取到的输入：' + '；'.join(bad))
