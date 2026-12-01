@@ -247,7 +247,8 @@ def body(a):
         print('⚠ 程序的等级：一份都没拿到。' + '；'.join(notes))
         return None
     J = json.load(gzip.open(f))
-    rel = os.path.relpath(f, ROOT) if f.startswith(ROOT) else f
+    # --local 的结果在 /tmp/hwr_engine 一类目录里，它也以 /tmp/hwr 开头，所以要带上分隔符比（第四轮审阅建议改第 18 条）
+    rel = os.path.relpath(f, ROOT) if f.startswith(ROOT + os.sep) else f + '（云端本地运行的结果，没有存进仓库）'
 
     # 是不是这一轮的结果：存档距现在 40 分钟以内，并且用的是最近一次定时发布的气象厅天气预报
     src = {s.get('name', ''): s for s in J.get('sources', [])}
@@ -283,7 +284,16 @@ def body(a):
           + '；危险度时间序列 ' + (rt_of_src('气象厅 危险度时间序列（石狩') or '未知')
           + '；警报、注意报 ' + (rt_of_src('气象厅 警报、注意报（石狩') or '未知') + '（石狩、空知、后志）、'
           + (rt_of_src('气象厅 警报、注意报（上川') or '未知') + '（上川、留萌）')
-    print(f"  MSM：{'直接取' if msm.get('source') == 'live' else '仓库副本' if msm.get('source') == 'repo' else msm.get('source')}，起算 {msm_init or '未知'}")
+    msm_src = {'live': '直接取', 'repo': '仓库副本（直接取失败）',
+               'inputs': f"直接取失败，改用本程序 {msm.get('inputs_file', '')} 那次直接取到的数据（比仓库副本新）"}.get(msm.get('source'), msm.get('source'))
+    print(f"  MSM：{msm_src}，起算 {msm_init or '未知'}")
+    # MSM 用了回退或起算超过 14 小时：雪带（去程封路几乎全靠它接住）是按旧一轮算的，要让写报告的人看得到（第四轮审阅建议改第 13 条）
+    try:
+        msm_age = (now - dt.datetime.fromisoformat(msm['init'].replace('Z', '+00:00')).astimezone(JST)).total_seconds() / 3600 if msm.get('init') else None
+    except ValueError:
+        msm_age = None
+    if msm.get('source') != 'live' or msm_age is None or msm_age > 14:
+        print(f"⚠ MSM 不是新的一轮：{msm_src}，起算 {msm_init or '未知'}" + (f'，距现在约 {msm_age:.0f} 小时' if msm_age is not None else '') + '。雪带（去程封路几乎都靠它接住）是按这一轮算的。')
     bad = [f"{k}（{v.get('source')}{'：' + str(v.get('err'))[:80] if v.get('err') else ''}）" for k, v in inp.items() if v.get('source') in ('error', 'missing')]
     if bad:
         print('  程序没取到的输入：' + '；'.join(bad))
