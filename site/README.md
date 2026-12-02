@@ -7,8 +7,9 @@
 - `src/bandmap.js`：“雪带地图”（2026-11-26 晚加，同晚加机场线）。每条路线的“气象厅发布的内容”上方一张：一日游读仓库里的 `data/latest/msm_grid.json`（道央道两侧），机场线读 `msm_grid_b.json`（小樽—札幌—新千岁机场两侧），都是 GitHub Actions 每 3 小时取的 MSM 网格，打开那一栏时才从 raw.githubusercontent.com 读。按气温把每小时降水换算成降雪厘米（0.9／1.3／1.5／1.7 倍）画色块，3 小时冷降水 ≥7 mm 的格子描红边，机场线那张另把“这一小时平均风 ≥8 m/s 并有雪”的格子描橙边（机场线网格带风速）；可拖动、播放。只看不判级。海岸线取自 Natural Earth（公有领域）。`build.py` 把它接在 `engine.js` 后面，CSP 的 connect-src 加了 raw.githubusercontent.com。
 - 2026-11-28 晚 v6.1：`engine.js` 另取两家全球模式（`ecmwf_ifs025`、`jma_gsm`，沿线 9 个点，第 4～6 天的雪带 R8f、O9f 用）和仓库里的 `data/latest/band_history.json`（雪带最近几轮，由 `scripts/site-archive.js` 每 3 小时写），都在 CSP 已允许的 api.open-meteo.com、raw.githubusercontent.com 上。页脚的规则版本带代码提交号，由 `build.py` 填入。
 - `build.py`：把两者合成 `dist/index.html`，并写 `dist/_headers`（安全头和 CSP）。`dist/` 不进仓库。
+- 2026-12-02 晚 v6.4：署名 Mockingjay（当天结论卡片的日期行、雪带地图水印、页脚、分享卡片）。分享卡片的图是 `assets/og.png`，由 `assets/make_og.py` 生成（要 Pillow 和 Noto Sans CJK 字体），`build.py` 把它复制进 `dist/`，并在页头写 author、Open Graph 和 Twitter 卡片的标签。
 - `test/`：开发时用的测试。`v4.js`、`synth.js`、`bulletins.js` 用内置样例数据；`live.js`、`live_v6.js` 读开发机上临时存下的实时数据（路径写死在脚本里），只能在那台机器上跑。
 
 部署：这个仓库没有连到 Netlify，推送不会自动部署。改完先 `python3 build.py`，再用 Netlify 的部署工具上传 `dist/`。免费版每月 300 积分，一次正式部署扣 15。
 
-数据出处：気象庁ホームページ；Weather data by Open-Meteo.com（CC BY 4.0）；海岸线 Natural Earth。
+制作：Mockingjay，许可见仓库根目录的 `LICENSE`（CC BY-NC 4.0）。数据出处：気象庁ホームページ；Weather data by Open-Meteo.com（CC BY 4.0）；海岸线 Natural Earth。
