@@ -1,13 +1,13 @@
 {
- "fetched_utc": "2026-12-03T11:59:06.636Z",
- "fetched_jst": "2026-12-03 20:59 JST",
+ "fetched_utc": "2026-12-03T12:57:38.963Z",
+ "fetched_jst": "2026-12-03 21:57 JST",
  "msm": {
   "ok": true,
-  "init_utc": "2026-12-03T06:00:00.000Z"
+  "init_utc": "2026-12-03T09:00:00.000Z"
  },
  "ifs": {
   "ok": true,
-  "init_utc": "2026-12-03T00:00:00.000Z"
+  "init_utc": "2026-12-03T06:00:00.000Z"
  },
  "msm_grid": {
   "ok": true
@@ -18,7 +18,7 @@
  "jma": {
   "ok": 12,
   "of": 12,
-  "archived_changed": 1
+  "archived_changed": 0
  },
  "jma_extra": {
   "info_archived": 0,
