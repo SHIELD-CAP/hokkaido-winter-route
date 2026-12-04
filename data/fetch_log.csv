@@ -931,3 +931,19 @@ utc,source,http_status,bytes,note
 2026-12-04T16:37:34.274Z,open-meteo:msm_grid_b#2,200,35652,
 2026-12-04T16:37:34.274Z,jma:tl016,200,242545,有变化，已存档
 2026-12-04T16:37:34.274Z,jma:tl012,200,150776,有变化，已存档
+2026-12-04T19:47:33.962Z,open-meteo:msm,429,0,{"reason":"Daily API request limit exceeded. Please try again tomorrow." "error":true}
+2026-12-04T19:47:33.962Z,open-meteo:ifs,429,0,{"reason":"Daily API request limit exceeded. Please try again tomorrow." "error":true}
+2026-12-04T19:47:33.962Z,open-meteo:msm_grid,429,0,{"error":true "reason":"Daily API request limit exceeded. Please try again tomorrow."}
+2026-12-04T19:47:33.962Z,open-meteo:msm_grid_b,429,0,{"reason":"Daily API request limit exceeded. Please try again tomorrow." "error":true}
+2026-12-04T19:47:33.962Z,jma:prob016,200,3026,有变化，已存档
+2026-12-04T19:47:33.962Z,jma:prob012,200,2540,有变化，已存档
+2026-12-04T19:47:33.962Z,jma:warn016,200,23870,有变化，已存档
+2026-12-04T19:47:33.962Z,jma:warn012,200,13443,有变化，已存档
+2026-12-04T19:47:33.962Z,jma:fc016,200,2781,有变化，已存档
+2026-12-04T19:47:33.962Z,jma:fc012,200,2456,有变化，已存档
+2026-12-04T19:47:33.962Z,jma:tl016,200,308253,有变化，已存档
+2026-12-04T19:47:33.962Z,jma:tl012,200,193204,有变化，已存档
+2026-12-04T19:47:33.962Z,jma:vp016010,200,2535,有变化，已存档
+2026-12-04T19:47:33.962Z,jma:vp016020,200,2538,有变化，已存档
+2026-12-04T19:47:33.962Z,jma:vp016030,200,2542,有变化，已存档
+2026-12-04T19:47:33.962Z,jma:aero_ADJH01_RJCC,200,271000,有变化，已存档
