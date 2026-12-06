@@ -110,7 +110,7 @@
       s += cfg.route.filter(p => p[0]).map(p => `<text x="${(X(p[2]) + p[3]).toFixed(1)}" y="${(Y(p[1]) + p[4]).toFixed(1)}" text-anchor="${p[5]}" font-size="12" fill="var(--ink2)" stroke="var(--card)" stroke-width="3" paint-order="stroke">${p[0]}</text>`).join('');
       s += cfg.seaLabels.map(l => `<text x="${X(l[2]).toFixed(1)}" y="${Y(l[1]).toFixed(1)}" font-size="12" fill="var(--ink3)" text-anchor="middle">${l[0]}</text>`).join('');
       // 署名水印（2026-12-02 晚加）：截图、转发这张图时带着制作者和网址；半透明、不接收点击，点格子照常看数
-      s += `<g opacity="0.22" pointer-events="none" fill="var(--ink)" text-anchor="middle"><text x="${W / 2}" y="${(H / 2 - 4).toFixed(1)}" font-size="24" font-weight="700">Mockingjay</text>` +
+      s += `<g opacity="0.08" pointer-events="none" fill="var(--ink)" text-anchor="middle"><text x="${W / 2}" y="${(H / 2 - 4).toFixed(1)}" font-size="24" font-weight="700">Mockingjay</text>` +
         `<text x="${W / 2}" y="${(H / 2 + 14).toFixed(1)}" font-size="12">hokkaido-winter-route.netlify.app</text></g>`;
       s += '</svg>';
       q('.bm-svg').innerHTML = s;
