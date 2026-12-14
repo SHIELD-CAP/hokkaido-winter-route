@@ -1,33 +1,33 @@
 {
  "date": "2026-12-15",
- "generated_jst": "2026-12-15 04:18",
+ "generated_jst": "2026-12-15 06:56",
  "method": "route_score v1（2026-12-14）",
  "note": "各段、各格在时段开始前最后一份存档里的等级（网站同一套程序算的，存档约每 3 小时一份）",
  "items": {
   "A|S1": {
    "level": "green",
-   "run_jst": "2026-12-15 04:18",
+   "run_jst": "2026-12-15 06:56",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是砂川、泷川之间附近的格点：9 时 1.1 m/s（MSM）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
    "started": false
   },
   "A|S2": {
    "level": "green",
-   "run_jst": "2026-12-15 04:18",
+   "run_jst": "2026-12-15 06:56",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是旭山动物园附近的格点：17 时 2.7 m/s（MSM）；推定视程最低也在 10 km 以上（旭山动物园，MSM）。",
    "started": false
   },
   "A|S3": {
    "level": "green",
-   "run_jst": "2026-12-15 04:18",
+   "run_jst": "2026-12-15 06:56",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是道道 135 号富良野隧道一带附近的格点：19 时 2.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（白金（青池），MSM）。",
    "started": false
   },
   "A|S4": {
    "level": "green",
-   "run_jst": "2026-12-15 04:18",
+   "run_jst": "2026-12-15 06:56",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：19 时 1.9 m/s（MSM）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
    "started": false
@@ -37,39 +37,39 @@
    "run_jst": "2026-12-15 04:18",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是小樽附近的格点：6 时 4.2 m/s（MSM）；推定视程最低约 2.7 km（小樽，ECMWF）。",
-   "started": false
+   "started": true
   },
   "B|B1|09–12": {
    "level": "green",
-   "run_jst": "2026-12-15 04:18",
+   "run_jst": "2026-12-15 06:56",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是小樽附近的格点：12 时 3.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（钱函，ECMWF）。",
    "started": false
   },
   "B|B1|12–15": {
    "level": "green",
-   "run_jst": "2026-12-15 04:18",
+   "run_jst": "2026-12-15 06:56",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是小樽附近的格点：12 时 3.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，ECMWF）。",
    "started": false
   },
   "B|B1|15–18": {
    "level": "green",
-   "run_jst": "2026-12-15 04:18",
+   "run_jst": "2026-12-15 06:56",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是小樽附近的格点：18 时 4.3 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，ECMWF）。",
    "started": false
   },
   "B|B1|18–21": {
    "level": "green",
-   "run_jst": "2026-12-15 04:18",
+   "run_jst": "2026-12-15 06:56",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是小樽附近的格点：18 时 4.3 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，ECMWF）。",
    "started": false
   },
   "B|B1|21–24": {
    "level": "green",
-   "run_jst": "2026-12-15 04:18",
+   "run_jst": "2026-12-15 06:56",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是小樽附近的格点：23 时 4.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，ECMWF）。",
    "started": false
@@ -79,39 +79,39 @@
    "run_jst": "2026-12-15 04:18",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是惠庭附近的格点：7 时 3.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，ECMWF）。",
-   "started": false
+   "started": true
   },
   "B|B2|09–12": {
    "level": "green",
-   "run_jst": "2026-12-15 04:18",
+   "run_jst": "2026-12-15 06:56",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是惠庭附近的格点：9 时 2.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
    "started": false
   },
   "B|B2|12–15": {
    "level": "green",
-   "run_jst": "2026-12-15 04:18",
+   "run_jst": "2026-12-15 06:56",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：12 时 1.3 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
    "started": false
   },
   "B|B2|15–18": {
    "level": "green",
-   "run_jst": "2026-12-15 04:18",
+   "run_jst": "2026-12-15 06:56",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：18 时 2.6 m/s（MSM）；推定视程最低也在 10 km 以上（札幌，MSM）。",
    "started": false
   },
   "B|B2|18–21": {
    "level": "green",
-   "run_jst": "2026-12-15 04:18",
+   "run_jst": "2026-12-15 06:56",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是惠庭附近的格点：19 时 2.6 m/s（MSM）；推定视程最低也在 10 km 以上（札幌，MSM）。",
    "started": false
   },
   "B|B2|21–24": {
    "level": "green",
-   "run_jst": "2026-12-15 04:18",
+   "run_jst": "2026-12-15 06:56",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是惠庭附近的格点：21 时 2.6 m/s（MSM）；推定视程最低也在 10 km 以上（札幌，MSM）。",
    "started": false
