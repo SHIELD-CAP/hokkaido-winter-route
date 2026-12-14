@@ -1,145 +1,120 @@
 {
- "date": "2026-12-14",
- "generated_jst": "2026-12-14 22:47",
+ "date": "2026-12-15",
+ "generated_jst": "2026-12-15 01:33",
  "method": "route_score v1（2026-12-14）",
  "note": "各段、各格在时段开始前最后一份存档里的等级（网站同一套程序算的，存档约每 3 小时一份）",
  "items": {
   "A|S1": {
-   "level": "orange",
-   "run_jst": "2026-12-14 06:57",
-   "rules": [
-    "O2"
-   ],
-   "reason": "［大雪］气象厅危险度时间序列：札幌、江别14日09–12时，按 6 小时降雪相加：6 小时最多 8 cm，12 小时 18 cm，24 小时 38 cm。",
-   "started": true
+   "level": "green",
+   "run_jst": "2026-12-15 01:33",
+   "rules": [],
+   "reason": "这段时间，模式数值里风最大的是深川附近的格点：9 时 1.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
+   "started": false
   },
   "A|S2": {
    "level": "green",
-   "run_jst": "2026-12-14 10:23",
+   "run_jst": "2026-12-15 01:33",
    "rules": [],
-   "reason": "这段时间，模式数值里风最大的是旭山动物园附近的格点：14 时 3.8 m/s（MSM）；推定视程最低约 1.9 km（旭山动物园，MSM）。",
-   "started": true
+   "reason": "这段时间，模式数值里风最大的是旭山动物园附近的格点：17 时 2.7 m/s（MSM）；推定视程最低也在 10 km 以上（旭山动物园，MSM）。",
+   "started": false
   },
   "A|S3": {
    "level": "green",
-   "run_jst": "2026-12-14 13:46",
+   "run_jst": "2026-12-15 01:33",
    "rules": [],
-   "reason": "这段时间，模式数值里风最大的是国道 452 号桂泽湖山口一带附近的格点：19 时 3.5 m/s（ECMWF）；推定视程最低约 6.9 km（国道 452 号桂泽湖山口一带，ECMWF）。",
-   "started": true
+   "reason": "这段时间，模式数值里风最大的是道道 135 号富良野隧道一带附近的格点：19 时 2.7 m/s（ECMWF）；推定视程最低也在 10 km 以上（白金（青池），MSM）。",
+   "started": false
   },
   "A|S4": {
-   "level": "red",
-   "run_jst": "2026-12-14 17:07",
-   "rules": [
-    "R9",
-    "O2"
-   ],
-   "reason": "［大雪］实况：到 16:50 为止的 3 小时，札幌降水 5 mm，这 3 小时气温都在 0.5 ℃ 以下；3 小时降雪 札幌 13 cm。正在下这么大的雪，道央道往往已经封了或马上要封。",
-   "started": true
+   "level": "green",
+   "run_jst": "2026-12-15 01:33",
+   "rules": [],
+   "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：19 时 2.1 m/s（MSM）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
+   "started": false
   },
   "B|B1|06–09": {
    "level": "green",
-   "run_jst": "2026-12-14 04:00",
+   "run_jst": "2026-12-15 01:33",
    "rules": [],
-   "reason": "这段时间，模式数值里风最大的是钱函附近的格点：9 时 6 m/s（MSM）；推定视程最低约 580 m（小樽，MSM）。",
-   "started": true
+   "reason": "这段时间，模式数值里风最大的是小樽附近的格点：7 时 4 m/s（MSM）；推定视程最低约 4.6 km（小樽，ECMWF）。",
+   "started": false
   },
   "B|B1|09–12": {
-   "level": "orange",
-   "run_jst": "2026-12-14 06:57",
-   "rules": [
-    "O2"
-   ],
-   "reason": "［大雪］气象厅危险度时间序列：札幌14日09–12时，按 6 小时降雪相加：6 小时最多 8 cm，12 小时 18 cm，24 小时 38 cm。",
-   "started": true
+   "level": "green",
+   "run_jst": "2026-12-15 01:33",
+   "rules": [],
+   "reason": "这段时间，模式数值里风最大的是小樽附近的格点：9 时 3.6 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+   "started": false
   },
   "B|B1|12–15": {
-   "level": "orange",
-   "run_jst": "2026-12-14 10:23",
-   "rules": [
-    "O2"
-   ],
-   "reason": "［大雪］气象厅对札幌发布了大雪注意报，目前有效。",
-   "started": true
+   "level": "green",
+   "run_jst": "2026-12-15 01:33",
+   "rules": [],
+   "reason": "这段时间，模式数值里风最大的是小樽附近的格点：12 时 3.4 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+   "started": false
   },
   "B|B1|15–18": {
-   "level": "orange",
-   "run_jst": "2026-12-14 13:46",
-   "rules": [
-    "O2"
-   ],
-   "reason": "［大雪］气象厅对札幌发布了大雪注意报，目前有效，按危险度时间序列这个时段在它管的时间里。",
-   "started": true
+   "level": "green",
+   "run_jst": "2026-12-15 01:33",
+   "rules": [],
+   "reason": "这段时间，模式数值里风最大的是小樽附近的格点：18 时 4.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，ECMWF）。",
+   "started": false
   },
   "B|B1|18–21": {
-   "level": "orange",
-   "run_jst": "2026-12-14 17:07",
-   "rules": [
-    "O2"
-   ],
-   "reason": "［大雪］气象厅对小樽、札幌发布了大雪注意报，目前有效，按危险度时间序列这个时段在它管的时间里。",
-   "started": true
+   "level": "green",
+   "run_jst": "2026-12-15 01:33",
+   "rules": [],
+   "reason": "这段时间，模式数值里风最大的是小樽附近的格点：18 时 4.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，ECMWF）。",
+   "started": false
   },
   "B|B1|21–24": {
-   "level": "orange",
-   "run_jst": "2026-12-14 19:49",
-   "rules": [
-    "O2"
-   ],
-   "reason": "［大雪］气象厅对小樽、札幌发布了大雪注意报，目前有效，按危险度时间序列这个时段在它管的时间里。",
-   "started": true
+   "level": "green",
+   "run_jst": "2026-12-15 01:33",
+   "rules": [],
+   "reason": "这段时间，模式数值里风最大的是小樽附近的格点：24 时 4.3 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，ECMWF）。",
+   "started": false
   },
   "B|B2|06–09": {
    "level": "green",
-   "run_jst": "2026-12-14 04:00",
+   "run_jst": "2026-12-15 01:33",
    "rules": [],
-   "reason": "这段时间，模式数值里风最大的是札幌附近的格点：6 时 3.1 m/s（ECMWF）；推定视程最低约 6.3 km（札幌，ECMWF）。",
-   "started": true
+   "reason": "这段时间，模式数值里风最大的是惠庭附近的格点：6 时 3.3 m/s（ECMWF）；推定视程最低也在 10 km 以上（惠庭，ECMWF）。",
+   "started": false
   },
   "B|B2|09–12": {
-   "level": "orange",
-   "run_jst": "2026-12-14 06:57",
-   "rules": [
-    "O2"
-   ],
-   "reason": "［大雪］气象厅危险度时间序列：札幌14日09–12时，按 6 小时降雪相加：6 小时最多 8 cm，12 小时 18 cm，24 小时 38 cm。",
-   "started": true
+   "level": "green",
+   "run_jst": "2026-12-15 01:33",
+   "rules": [],
+   "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：9 时 1.7 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+   "started": false
   },
   "B|B2|12–15": {
-   "level": "orange",
-   "run_jst": "2026-12-14 10:23",
-   "rules": [
-    "O2"
-   ],
-   "reason": "［大雪］气象厅对札幌发布了大雪注意报，目前有效。",
-   "started": true
+   "level": "green",
+   "run_jst": "2026-12-15 01:33",
+   "rules": [],
+   "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：15 时 1.3 m/s（MSM）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+   "started": false
   },
   "B|B2|15–18": {
-   "level": "orange",
-   "run_jst": "2026-12-14 13:46",
-   "rules": [
-    "O2"
-   ],
-   "reason": "［大雪］气象厅对札幌发布了大雪注意报，目前有效，按危险度时间序列这个时段在它管的时间里。",
-   "started": true
+   "level": "green",
+   "run_jst": "2026-12-15 01:33",
+   "rules": [],
+   "reason": "这段时间，模式数值里风最大的是惠庭附近的格点：17 时 2.4 m/s（MSM）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+   "started": false
   },
   "B|B2|18–21": {
-   "level": "orange",
-   "run_jst": "2026-12-14 17:07",
-   "rules": [
-    "O2"
-   ],
-   "reason": "［大雪］气象厅对札幌发布了大雪注意报，目前有效，按危险度时间序列这个时段在它管的时间里。",
-   "started": true
+   "level": "green",
+   "run_jst": "2026-12-15 01:33",
+   "rules": [],
+   "reason": "这段时间，模式数值里风最大的是惠庭附近的格点：21 时 2.8 m/s（MSM）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+   "started": false
   },
   "B|B2|21–24": {
-   "level": "orange",
-   "run_jst": "2026-12-14 19:49",
-   "rules": [
-    "O2"
-   ],
-   "reason": "［大雪］气象厅对札幌发布了大雪注意报，目前有效，按危险度时间序列这个时段在它管的时间里。",
-   "started": true
+   "level": "green",
+   "run_jst": "2026-12-15 01:33",
+   "rules": [],
+   "reason": "这段时间，模式数值里风最大的是惠庭附近的格点：21 时 2.8 m/s（MSM）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+   "started": false
   }
  }
 }
