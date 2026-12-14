@@ -1,0 +1,61 @@
+name: 判级和实际封路的逐日对照
+
+# 2026-12-14 加（M：对照打分要自动做，不必每次叫 Claude）。只读仓库里已有的网站判级存档（data/site_log）
+# 和 iHighway 封路记录（data/ihighway），结果写进 data/score/：days/ 里每天一份明细，summary.md 是汇总。
+# 每天早上重算前 3 天：封路要等解除后才进 events.csv，晚一两天再算一遍才完整。不改判级程序，也不发布网站。
+on:
+  schedule:
+    - cron: '20 20 * * *'   # 日本时间 05:20
+  workflow_dispatch:
+    inputs:
+      start:
+        description: '从哪天（YYYY-MM-DD，留空＝前 3 天）'
+        required: false
+      end:
+        description: '到哪天（YYYY-MM-DD，留空＝和起始同一天）'
+        required: false
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-score.yml'
+      - 'scripts/route_score.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-score
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 打分
+        env:
+          START: ${{ github.event.inputs.start }}
+          END: ${{ github.event.inputs.end }}
+        run: |
+          if [ -n "$START" ]; then
+            python3 scripts/route_score.py score "$START" "${END:-$START}"
+          else
+            python3 scripts/route_score.py score
+          fi
+      - name: 提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add data/score
+          if git diff --cached --quiet; then
+            echo "没有变化"
+            exit 0
+          fi
+          git commit -q -m "判级对照 $(TZ=Asia/Tokyo date +%m-%dT%H:%M)"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase && git push -q && exit 0
+            sleep $((RANDOM % 15 + 5))
+          done
+          echo "推送失败"
+          exit 1

@@ -17,6 +17,9 @@
 - `data/obs/`：岩見沢、札幌两站 2025–26 冬季和本季的逐时实测。
 - `data/backtest/`、`scripts/backtest_snowband.py`：雪带规则回测，改了脚本或标签，GitHub Actions 会自动重跑（`.github/workflows/backtest.yml`）。
 - `data/latest/`、`data/archive/`：GitHub Actions 定时向 Open-Meteo 取的 MSM、ECMWF 数值，以及气象厅产品的存档；说明见 `data/README.md`。两个定时任务取 Open-Meteo 被拒时读这里。
+- `data/site_log/`：网站判级存档，GitHub Actions 约每 3 小时用网站同一套程序算一次存下（`.github/workflows/site-archive.yml`）。`data/ihighway/`：道央道、札樽道的封路记录，约每小时取一次 iHighway。
+- `data/score/`（2026-12-14 起）：网站判级和实际封路的逐日对照，每天日本时间 05:20 自动重算前 3 天（`.github/workflows/daily-score.yml`，脚本 `scripts/route_score.py`）；`days/` 里每天一份明细，`summary.md` 是汇总。只读存档、不改判级程序。一般道（回程山路等）仓库里没有封路数据，只记等级不打分。
+- `data/latest/prewindow.json`（2026-12-14 起）：今天各时段开始前最后一份存档的等级，网站上过了的时段显示“开始前判几级”，不参与判级。
 - `state/`：两个定时任务每次运行结束时写进来的结论（2026-11-26 晚起），下一次运行读上一次的结论做对比。原来的两个每日任务建于本仓库之前，11-26 晚实测推不上来，当晚已从接入本仓库的会话照原样重建。格式和写入测试经过见 `state/README.md`。
 
 ## 这里不放什么

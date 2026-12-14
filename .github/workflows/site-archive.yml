@@ -4,6 +4,7 @@ name: 网站判级存档
 # 传给引擎的全部输入另存到 site-inputs 分支（同名文件），以后改规则可以在真实历史上重放。
 # 网站在访问者设备上现算、算完不留；这份存档用来在冬天结束后检验网站本身的成绩。
 # 另写 data/latest/band_history.json（雪带最近几轮），网站的雪带依据从这里读“最近几轮”。
+# 2026-12-14 起另写 data/latest/prewindow.json（今天各时段开始前最后一份存档的等级），网站上过了的时段显示它，不参与判级。
 on:
   schedule:
     - cron: '5 */3 * * *'   # 每 3 小时：世界时 00:05、03:05……，即日本时间 09:05、12:05、15:05、18:05、21:05、00:05、03:05、06:05
@@ -14,6 +15,7 @@ on:
     paths:
       - '.github/workflows/site-archive.yml'
       - 'scripts/site-archive.js'
+      - 'scripts/route_score.py'
       - 'site/src/engine.js'
 
 permissions:
@@ -41,6 +43,8 @@ jobs:
         env:
           SITE_INPUTS_DIR: inputs
         run: node scripts/site-archive.js
+      - name: 写今天各时段开始前的等级（网站上过了的时段显示用）
+        run: python3 scripts/route_score.py prewindow
       - name: 提交输入整包（site-inputs 分支）
         working-directory: inputs
         run: |
@@ -62,7 +66,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add data/site_log data/latest/band_history.json
+          git add data/site_log data/latest/band_history.json data/latest/prewindow.json
           if git diff --cached --quiet; then
             echo "没有变化"
             exit 0

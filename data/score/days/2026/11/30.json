@@ -1,0 +1,755 @@
+{
+ "date": "2026-11-30",
+ "method": "route_score v1（2026-12-14）",
+ "generated_jst": "2026-12-14 12:57",
+ "structure_from": "2026-11-30 22:06",
+ "rows": [
+  {
+   "key": "A|S1",
+   "route": "A",
+   "seg": "S1",
+   "name": "去程高速",
+   "time": "09:00–11:00",
+   "window": [
+    "2026-11-30 09:00",
+    "2026-11-30 11:00"
+   ],
+   "road": "道央道 札幌IC→旭川北IC（往名寄方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是深川附近的格点：9 时 5.5 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+    },
+    "morn": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是深川附近的格点：9 时 5.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+    },
+    "pre": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是深川附近的格点：9 时 5.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合"
+   }
+  },
+  {
+   "key": "A|S2",
+   "route": "A",
+   "seg": "S2",
+   "name": "旭川—美瑛—白金",
+   "time": "11:00–17:00",
+   "window": [
+    "2026-11-30 11:00",
+    "2026-11-30 17:00"
+   ],
+   "road": "旭川—美瑛—白金走一般道，仓库里没有一般道的封路数据",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "orange",
+     "rules": [
+      "O4"
+     ],
+     "reason": "［结冰］气象厅地域时序预报：上川地区30日12–18时天气“雨或雪”，气温在 −1～2 ℃ 之间，雨雪转换，路面容易结冰。"
+    },
+    "morn": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。"
+    },
+    "pre": {
+     "run_jst": "2026-11-30 10:00",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-11-29 18:49",
+     "hours_before": 16.2
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "无自动封路数据",
+    "morn": "无自动封路数据",
+    "pre": "无自动封路数据"
+   }
+  },
+  {
+   "key": "A|S3",
+   "route": "A",
+   "seg": "S3",
+   "name": "回程山路（天黑）",
+   "time": "17:00–19:00",
+   "window": [
+    "2026-11-30 17:00",
+    "2026-11-30 19:00"
+   ],
+   "road": "回程山路走道道 353、国道 237、道道 135、国道 452，仓库里没有一般道的封路数据",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "orange",
+     "rules": [
+      "O4"
+     ],
+     "reason": "［结冰］气象厅地域时序预报：上川地区30日15–21时天气“雨或雪”，气温在 −1～2 ℃ 之间，雨雪转换，路面容易结冰。"
+    },
+    "morn": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。"
+    },
+    "pre": {
+     "run_jst": "2026-11-30 16:24",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-11-29 18:49",
+     "hours_before": 22.2
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "无自动封路数据",
+    "morn": "无自动封路数据",
+    "pre": "无自动封路数据"
+   }
+  },
+  {
+   "key": "A|S4",
+   "route": "A",
+   "seg": "S4",
+   "name": "回程高速",
+   "time": "19:00–20:00",
+   "window": [
+    "2026-11-30 19:00",
+    "2026-11-30 20:00"
+   ],
+   "road": "道央道 三笠IC→札幌IC（往函館方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：20 时 4.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+    },
+    "morn": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：19 时 4.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+    },
+    "pre": {
+     "run_jst": "2026-11-30 16:24",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：19 时 4.3 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合"
+   }
+  },
+  {
+   "key": "B|B1|06–09",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "06–09",
+   "window": [
+    "2026-11-30 06:00",
+    "2026-11-30 09:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。"
+    },
+    "morn": null,
+    "pre": {
+     "run_jst": "2026-11-30 03:44",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-11-29 03:41",
+     "hours_before": 26.3
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "—",
+    "pre": "符合"
+   }
+  },
+  {
+   "key": "B|B1|09–12",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "09–12",
+   "window": [
+    "2026-11-30 09:00",
+    "2026-11-30 12:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。"
+    },
+    "morn": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。"
+    },
+    "pre": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-11-29 03:41",
+     "hours_before": 29.3
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合"
+   }
+  },
+  {
+   "key": "B|B1|12–15",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "12–15",
+   "window": [
+    "2026-11-30 12:00",
+    "2026-11-30 15:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：14 时 7.3 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
+    "morn": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：14 时 6.7 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
+    "pre": {
+     "run_jst": "2026-11-30 10:00",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：14 时 6.3 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合"
+   }
+  },
+  {
+   "key": "B|B1|15–18",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "15–18",
+   "window": [
+    "2026-11-30 15:00",
+    "2026-11-30 18:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：15 时 6.4 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
+    "morn": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：17 时 6.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
+    "pre": {
+     "run_jst": "2026-11-30 13:02",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：17 时 6 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合"
+   }
+  },
+  {
+   "key": "B|B1|18–21",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "18–21",
+   "window": [
+    "2026-11-30 18:00",
+    "2026-11-30 21:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：21 时 5.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
+    "morn": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：21 时 6 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
+    "pre": {
+     "run_jst": "2026-11-30 16:24",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：21 时 6.5 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合"
+   }
+  },
+  {
+   "key": "B|B1|21–24",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "21–24",
+   "window": [
+    "2026-11-30 21:00",
+    "2026-12-01 00:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：24 时 6.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
+    "morn": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：24 时 6.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
+    "pre": {
+     "run_jst": "2026-11-30 20:57",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：21 时 6.5 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合"
+   }
+  },
+  {
+   "key": "B|B2|06–09",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "06–09",
+   "window": [
+    "2026-11-30 06:00",
+    "2026-11-30 09:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：9 时 4.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
+    "morn": null,
+    "pre": {
+     "run_jst": "2026-11-30 03:44",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：9 时 4.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "—",
+    "pre": "符合"
+   }
+  },
+  {
+   "key": "B|B2|09–12",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "09–12",
+   "window": [
+    "2026-11-30 09:00",
+    "2026-11-30 12:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：12 时 6 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
+    "morn": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：12 时 6.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
+    "pre": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：12 时 6.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合"
+   }
+  },
+  {
+   "key": "B|B2|12–15",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "12–15",
+   "window": [
+    "2026-11-30 12:00",
+    "2026-11-30 15:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：13 时 7.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
+    "morn": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：13 时 6.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
+    "pre": {
+     "run_jst": "2026-11-30 10:00",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：13 时 6.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合"
+   }
+  },
+  {
+   "key": "B|B2|15–18",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "15–18",
+   "window": [
+    "2026-11-30 15:00",
+    "2026-11-30 18:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：15 时 5.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
+    "morn": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：15 时 5.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
+    "pre": {
+     "run_jst": "2026-11-30 13:02",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：15 时 5.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合"
+   }
+  },
+  {
+   "key": "B|B2|18–21",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "18–21",
+   "window": [
+    "2026-11-30 18:00",
+    "2026-11-30 21:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：18 时 4.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
+    "morn": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：20 时 4.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
+    "pre": {
+     "run_jst": "2026-11-30 16:24",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：18 时 4.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合"
+   }
+  },
+  {
+   "key": "B|B2|21–24",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "21–24",
+   "window": [
+    "2026-11-30 21:00",
+    "2026-12-01 00:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-11-29 21:53",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：22 时 4.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
+    "morn": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：21 时 3.9 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
+    "pre": {
+     "run_jst": "2026-11-30 20:57",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：22 时 4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合"
+   }
+  }
+ ],
+ "weather_closures_outside_windows": []
+}
