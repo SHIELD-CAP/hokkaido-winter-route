@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "generated_jst": "2026-12-15 19:39",
+ "generated_jst": "2026-12-15 21:25",
  "method": "route_score v1（2026-12-14）",
  "note": "各段、各格在时段开始前最后一份存档里的等级（网站同一套程序算的，存档约每 3 小时一份）",
  "items": {
@@ -72,7 +72,7 @@
    "run_jst": "2026-12-15 19:39",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是小樽附近的格点：22 时 4.3 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，ECMWF）。",
-   "started": false
+   "started": true
   },
   "B|B2|06–09": {
    "level": "green",
@@ -114,7 +114,7 @@
    "run_jst": "2026-12-15 19:39",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是惠庭附近的格点：23 时 2.8 m/s（MSM）；推定视程最低也在 10 km 以上（札幌，MSM）。",
-   "started": false
+   "started": true
   }
  }
 }
