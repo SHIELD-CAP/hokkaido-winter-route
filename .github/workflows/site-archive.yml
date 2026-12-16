@@ -5,6 +5,7 @@ name: 网站判级存档
 # 网站在访问者设备上现算、算完不留；这份存档用来在冬天结束后检验网站本身的成绩。
 # 另写 data/latest/band_history.json（雪带最近几轮），网站的雪带依据从这里读“最近几轮”。
 # 2026-12-14 起另写 data/latest/prewindow.json（今天各时段开始前最后一份存档的等级），网站上过了的时段显示它，不参与判级。
+# 2026-12-16 起每次存档后跑 scripts/red_alert.py：明天、后天有🔴或⬛就开一条提醒（issue），@仓库主人并指派给他，GitHub 发通知邮件。
 on:
   schedule:
     - cron: '5 */3 * * *'   # 每 3 小时：世界时 00:05、03:05……，即日本时间 09:05、12:05、15:05、18:05、21:05、00:05、03:05、06:05
@@ -16,10 +17,12 @@ on:
       - '.github/workflows/site-archive.yml'
       - 'scripts/site-archive.js'
       - 'scripts/route_score.py'
+      - 'scripts/red_alert.py'
       - 'site/src/engine.js'
 
 permissions:
   contents: write
+  issues: write   # 红色提醒开 issue 用
 
 concurrency:
   group: site-archive
@@ -78,3 +81,7 @@ jobs:
           done
           echo "推送失败"
           exit 1
+      - name: 明天、后天判🔴时开提醒（issue，@仓库主人；GitHub 发通知邮件）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/red_alert.py
