@@ -1,8 +1,10 @@
-name: 存 AMeDAS 10 分钟值（沿线 17 站）
+name: 存 AMeDAS 10 分钟值（沿线 23 站）和沿线雷达、解析降雪量
 
 # 气象厅网站上的 AMeDAS 10 分钟值只留 9 天左右，这里每天把最近 8 个完整日子里还没存的补进
 # data/obs/amedas/，复盘和冬天结束时打分用。GitHub 的定时运行常被跳过，所以一天排两次，
 # 脚本会自己补上前几天漏的（只要还在气象厅的保留期内）。
+# 2026-12-16 加：气象厅雷达（约留 5 天）和解析降雪量瓦片沿线取样，存进 data/obs/radar/（scripts/radar_archive.py），
+# 攒一冬数据，回测雷达能不能当判级的输入。这一步出错不影响 AMeDAS 的存档提交。
 on:
   schedule:
     - cron: '40 16 * * *'   # 日本时间 01:40
@@ -13,6 +15,7 @@ on:
     paths:
       - '.github/workflows/amedas-archive.yml'
       - 'scripts/amedas_archive.py'
+      - 'scripts/radar_archive.py'
 
 permissions:
   contents: write
@@ -24,21 +27,25 @@ concurrency:
 jobs:
   archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: 取数并存档
         run: python3 scripts/amedas_archive.py --days 8
+      - name: 雷达和解析降雪量沿线取样
+        continue-on-error: true
+        run: python3 scripts/radar_archive.py --days 3
       - name: 提交
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git add data/obs/amedas
+          if [ -d data/obs/radar ]; then git add data/obs/radar; fi
           if git diff --cached --quiet; then
             echo "没有变化"
             exit 0
           fi
-          git commit -q -m "AMeDAS 存档 $(TZ=Asia/Tokyo date +%m-%dT%H:%M)"
+          git commit -q -m "AMeDAS、雷达存档 $(TZ=Asia/Tokyo date +%m-%dT%H:%M)"
           ok=0
           for i in 1 2 3 4 5; do
             if git pull -q --rebase && git push -q; then ok=1; break; fi
