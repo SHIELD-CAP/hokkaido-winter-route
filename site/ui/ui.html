@@ -140,6 +140,7 @@ ul,ol{padding:0;list-style:none}
 .seg-places{grid-column:1;font-size:12.5px;color:var(--ink2);line-height:1.45}
 .seg-lv{grid-row:1 / span 2;grid-column:2;text-align:center;font-size:12px;font-weight:800;line-height:1.3;min-width:40px}
 .seg-lv .em{display:block;font-size:17px}
+.seg-lv .pre-em{display:block;font-size:12px;line-height:1.3;opacity:.9}
 .chev{display:inline-block;font-size:10px;margin-top:2px;transition:transform .15s}
 .seg-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .seg-body{margin:0 0 8px 90px;padding:10px 12px;border-radius:10px;background:var(--card2);box-shadow:0 0 0 1px var(--line)}
@@ -271,12 +272,55 @@ const LS_KEY = 'hk-route-tab';
  * 不参与判级：网站算等级的程序（site/src/engine.js）没有改动。取不到就不显示，其他内容照常。 */
 const PREWIN_URL = 'https://raw.githubusercontent.com/SHIELD-CAP/hokkaido-winter-route/main/data/latest/prewindow.json';
 let PREWIN = null;
+// 取数状态（2026-12-16 加）：取不到时在“数据自检”里写明原因，不再悄悄不显示
+let PREWIN_ST = { status: 'loading', err: '' };
+let prewinAt = 0;                      // 上次去取的时刻：页面一直开着时，跟着数据一起定时重取（2026-12-16 修：原先只在打开和点“刷新”时取一次，隔天再看就对不上日期、不显示）
+const PREWIN_TTL = 10 * 60e3;
 function loadPrewin(){
+  prewinAt = Date.now();
+  const fail = msg => { PREWIN_ST = { status: PREWIN ? 'stale' : 'error', err: msg }; if (LAST_VIEW) render(LAST_VIEW); };
   try {
-    fetch(PREWIN_URL, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).then(j => {
-      if (j && j.date && j.items) { PREWIN = j; if (LAST_VIEW) render(LAST_VIEW); }
+    fetch(PREWIN_URL, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('GitHub 回应 HTTP ' + r.status); return r.json(); }).then(j => {
+      if (!(j && j.date && j.items)) throw new Error('文件内容不对');
+      PREWIN = j; PREWIN_ST = { status: 'ok', err: '' };
+      if (LAST_VIEW) render(LAST_VIEW);
+    }).catch(e => fail((e && e.message) || '连不上 GitHub'));
+  } catch (e) { fail('浏览器不支持'); }
+}
+const jstToday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const jstHour = () => new Date(Date.now() + 9 * 3600e3).getUTCHours();
+function prewinSource(){                // 数据自检里的一行
+  const name = '本站存档：各时段开始前的等级（已过的时段显示用）';
+  if (PREWIN_ST.status === 'loading' && !PREWIN) return { name, status: 'loading', note: '从 GitHub 取。' };
+  if (!PREWIN) return { name, status: 'error', note: `没取到（${PREWIN_ST.err || '原因不明'}）。已过的时段因此不显示“开始前判”；其他内容不受影响。` };
+  const gen = String(PREWIN.generated_jst || '').slice(5);
+  const fresh = PREWIN.date === jstToday();
+  if (PREWIN_ST.status === 'stale') return { name, status: 'stale', reportTime: gen ? gen + ' 生成' : '', note: `这次没取到（${PREWIN_ST.err}），显示的是之前取到的那份。` };
+  if (!fresh && jstHour() >= 9) return { name, status: 'stale', reportTime: gen ? gen + ' 生成' : '', note: `最新一份是 ${PREWIN.date} 的，今天的还没生成，已过的时段暂时不显示“开始前判”。GitHub 的定时存档有时会推迟。` };
+  return { name, status: 'ok', reportTime: gen ? gen + ' 生成' : '', note: 'GitHub 上每次存档（约每 3 小时）后更新；已过的时段旁边的“开始前判”取自这里。' };
+}
+
+/* ---------- 网页换了新版本时自动重新载入（2026-12-16 加） ----------
+ * 手机浏览器会把开着的网页一直留在后台，数据每 15 分钟自动更新，但程序本身还是打开那一刻的旧版，
+ * 发布了新功能也看不到。回到这个网页、或点“刷新”时，比对一下网站上的 /version.json，版本不同就重新载入。 */
+const PAGE_BUILD = '__PAGE_BUILD__';   // build.py 换成仓库提交号
+let verAt = 0;
+function checkVersion(force){
+  if (/^__/.test(PAGE_BUILD)) return;
+  const now = Date.now();
+  if (!force && now - verAt < 5 * 60e3) return;
+  verAt = now;
+  try {
+    fetch('/version.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(j => {
+      if (!j || !j.build || j.build === PAGE_BUILD) return;
+      // 同一个新版本只重新载入一次：载入后若还是旧版（浏览器缓存），不再反复载入；记不下来（隐私模式等）就不自动载入
+      try {
+        if (sessionStorage.getItem('hk-route-reload') === j.build) return;
+        sessionStorage.setItem('hk-route-reload', j.build);
+      } catch (e) { return; }
+      location.reload();
     }).catch(() => {});
-  } catch (e) { /* 取不到就不显示 */ }
+  } catch (e) { /* 比对不了就算了 */ }
 }
 function preOf(routeId, date, key){
   if (!PREWIN || !date || PREWIN.date !== date) return null;
@@ -461,7 +505,7 @@ function renderTimeline(route, day, dk){
         aria-label="${esc((s.time || '') + ' ' + (s.name || '') + '，' + L.full + (pre ? '，开始前判' + lv(pre.level).full : ''))}">
         <span class="seg-time">${esc(s.time || '')}</span>
         <span class="seg-card"><span class="seg-name">${esc(s.name || '')}</span>
-          <span class="seg-lv"><span class="em" aria-hidden="true">${L.emoji}</span>${L.short}<span class="chev" aria-hidden="true">▾</span></span>
+          <span class="seg-lv"><span class="em" aria-hidden="true">${L.emoji}</span>${L.short}${pre ? `<span class="pre-em" aria-hidden="true">前${lv(pre.level).emoji}</span>` : ''}<span class="chev" aria-hidden="true">▾</span></span>
           <span class="seg-places">${esc(s.places || '')}</span>${pre ? `<span class="seg-pre">${preLine(pre)}</span>` : ''}</span>
       </button>
       ${open ? `<div class="seg-body" id="seg-${i}">${pre ? preNote(pre) : ''}<h4 class="sub-h">依据</h4>${reasonList(s.reasons, s.level)}${rawBlock(s.raw)}</div>` : ''}
@@ -588,7 +632,7 @@ function renderRules(view){
   return `<details class="card" data-k="${k}" ${detOpen(k, false) ? 'open' : ''}><summary>规则说明</summary><div class="dbody"><ul class="rules">${rules.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></details>`;
 }
 function renderSources(view){
-  const src = arr(view.sources).filter(Boolean);
+  const src = arr(view.sources).filter(Boolean).concat([prewinSource()]);
   if (!src.length) return '';
   const k = 'sources', cnt = {};
   src.forEach(s => { cnt[s.status] = (cnt[s.status] || 0) + 1; });
@@ -634,6 +678,7 @@ function render(view){
   if (window.mountBandMap) window.mountBandMap(app.querySelector('#bandmap-slot'));
   window.scrollTo(0, y);
   if (fk) { const el = app.querySelector(`[data-fk="${fk}"]`); if (el && !el.disabled) el.focus({ preventScroll: true }); }
+  if (!m.loading && Date.now() - prewinAt > PREWIN_TTL) loadPrewin();   // 数据自动更新时，开始前等级也跟着重取
 }
 window.renderApp = render;
 
@@ -644,7 +689,7 @@ window.renderApp = render;
     const t = e.target.closest('[data-act]');
     if (!t || t.disabled) return;
     const act = t.dataset.act;
-    if (act === 'refresh') { loadPrewin(); if (window.onRefresh) window.onRefresh(); return; }
+    if (act === 'refresh') { checkVersion(true); loadPrewin(); if (window.onRefresh) window.onRefresh(); return; }
     if (act === 'route') { state.route = t.dataset.id; try { localStorage.setItem(LS_KEY, state.route); } catch (err) {} }
     else if (act === 'day') { state.day[state.route] = t.dataset.key; }
     else if (act === 'seg') { const k = t.dataset.key; state.openSeg[k] = !state.openSeg[k]; }
@@ -871,6 +916,7 @@ const MOCK_VIEW = buildMock();
 /* 加载：有真实数据就用真实数据，否则用样例预览 */
 render(window.VIEW || MOCK_VIEW);
 loadPrewin();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkVersion(false); if (Date.now() - prewinAt > PREWIN_TTL) loadPrewin(); } });
 </script>
 </body>
 </html>

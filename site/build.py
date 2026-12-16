@@ -21,6 +21,8 @@ end_marker = "render(window.VIEW || MOCK_VIEW);"
 end = ui.index(end_marker) + len(end_marker)
 ui = ui[:start] + "render(window.VIEW || { meta: { loading: true, freshness: '正在取数据…' } });" + ui[end:]
 assert 'MOCK' not in ui, 'mock left'
+assert "const PAGE_BUILD = '__PAGE_BUILD__';" in ui, 'PAGE_BUILD placeholder missing'
+ui = ui.replace("const PAGE_BUILD = '__PAGE_BUILD__';", f"const PAGE_BUILD = '{sha}';", 1)   # 页面和 /version.json 比对，版本不同就重新载入（2026-12-16 加）
 
 # 署名和分享卡片（2026-12-02 晚加，M 定：署名 Mockingjay，不附个人主页链接）：链接转发到社交软件时，卡片上的标题、说明和图片都带制作者
 SITE = 'https://hokkaido-winter-route.netlify.app/'
@@ -53,12 +55,13 @@ dist.mkdir(exist_ok=True)
 (dist / 'index.html').write_text(out, encoding='utf-8')
 import shutil
 shutil.copyfile(root / 'assets' / 'og.png', dist / 'og.png')   # 分享卡片图，由 assets/make_og.py 生成
+(dist / 'version.json').write_text('{"build": "%s"}\n' % sha, encoding='utf-8')   # 开着的旧网页据此发现新版本（2026-12-16 加）
 (dist / '_headers').write_text(
     "/*\n"
     "  X-Content-Type-Options: nosniff\n"
     "  Referrer-Policy: no-referrer\n"
     "  X-Robots-Tag: noindex\n"
     "  Cache-Control: public, max-age=300\n"
-    "  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://www.jma.go.jp https://api.open-meteo.com https://ensemble-api.open-meteo.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\n",
+    "  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://www.jma.go.jp https://api.open-meteo.com https://ensemble-api.open-meteo.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\n",
     encoding='utf-8')
 print('dist/index.html', len(out.encode('utf-8')), 'bytes')
