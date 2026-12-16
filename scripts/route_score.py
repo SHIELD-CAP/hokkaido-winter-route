@@ -17,6 +17,13 @@
 每个时段比三个版本：前一晚（前一天 22:30 以前最后一份存档）、当天早上（当天 07:30 以前最后一份）、
 时段开始前（时段开始前最后一份）。另记“从哪一份存档起一直判🟠以上／🔴以上”，看提前了多久。
 
+2026-12-16 加第四个版本“开始前＋实况重放”（只对一日游的去程、回程高速；其余各段、各格和“时段开始前”相同）。
+存档约 3 小时一份，两份之间网页按 10 分钟一次的 AMeDAS 实况（R9）亮过又熄的🔴存档里看不到。重放用仓库里的
+AMeDAS 10 分钟存档（data/obs/amedas），照网站 site/src/engine.js 的 obsCtx 和 R9 写法（门槛、测站从 engine.js 里读），
+算出时段开始前 8 小时内每 10 分钟 R9 会不会触发、按现行规则（v6.5：离开始 3 小时以内🔴，3–8 小时🟠）判几级；
+“开始前＋实况重放”的等级＝“时段开始前”那份存档去掉 R9 依据后的等级，和时段开始前 10 分钟那条观测的 R9 结果，取高的
+（气象厅一般晚 10 分钟左右发布，开始那一刻网页能用到的就是这一条）。这是近似：其他依据仍是那份存档时的样子。
+
 结果：判🔴或⬛并且这一段这一时段内有天气原因的封路＝中；判🔴⬛却没有＝空报；判🟠或🟢却封了＝漏报；
 判🟠🟢也没封＝符合。封路的起止只能卡在两次取数之间时，只在“可能”的时间里重叠的，记“可能中”“可能漏报”。
 事故、施工、作业等非天气原因的封路单独列出，不算进打分。
@@ -36,7 +43,9 @@ LOG = os.path.join(ROOT, 'data', 'site_log')
 IHW = os.path.join(ROOT, 'data', 'ihighway')
 OUT = os.path.join(ROOT, 'data', 'score')
 PREWIN = os.path.join(ROOT, 'data', 'latest', 'prewindow.json')
-METHOD = 'route_score v1（2026-12-14）'
+AMD = os.path.join(ROOT, 'data', 'obs', 'amedas')
+ENGINE = os.path.join(ROOT, 'site', 'src', 'engine.js')
+METHOD = 'route_score v2（2026-12-16：加实况重放）'
 
 RANK = {'black': 4, 'red': 3, 'orange': 2, 'green': 1, 'gray': 0}
 EMOJI = {'black': '⬛', 'red': '🔴', 'orange': '🟠', 'green': '🟢', 'gray': '⬜'}
@@ -62,7 +71,8 @@ NO_DATA = {
     'A|S3': '回程山路走道道 353、国道 237、道道 135、国道 452，仓库里没有一般道的封路数据',
 }
 WEATHER_WORDS = ('雪', '吹雪', '風', '視界', '視程', '霧', '凍結', '雨', '冠水', '雪崩', '地吹雪')
-VERS = [('eve', '前一晚'), ('morn', '当天早上'), ('pre', '时段开始前')]
+VERS = [('eve', '前一晚'), ('morn', '当天早上'), ('pre', '时段开始前'), ('obs', '开始前＋实况重放')]
+INV = {v: k for k, v in RANK.items()}
 
 
 def jst(s):
@@ -114,6 +124,14 @@ def rules_of(x):
     return out
 
 
+def level_wo_r9(x):
+    """去掉 R9、R9o 依据后的等级（没有 R9 依据时就是原等级）；只剩绿色依据时为绿"""
+    rs = x.get('reasons') or []
+    if not any(r.get('rule') in ('R9', 'R9o') for r in rs):
+        return x.get('level')
+    return INV[max((RANK.get(r.get('level'), 0) for r in rs if r.get('rule') not in ('R9', 'R9o')), default=1) or 1]
+
+
 def top_reason(x):
     rs = [r for r in (x.get('reasons') or []) if r.get('level') == x.get('level')] or (x.get('reasons') or [])
     if not rs:
@@ -132,7 +150,7 @@ def items_of(arc, day):
             for s in d.get('segments') or []:
                 out[f"{r['id']}|{s['id']}"] = {'route': r['id'], 'seg': s['id'], 'name': s.get('name', ''), 'time': s.get('time', ''),
                                               'level': s.get('level'), 'past': bool(s.get('past')),
-                                              'rules': rules_of(s), 'reason': top_reason(s)}
+                                              'rules': rules_of(s), 'reason': top_reason(s), 'level_wo_r9': level_wo_r9(s)}
             g = d.get('grid')
             if g:
                 for ri, row in enumerate(g.get('rows') or []):
@@ -233,6 +251,128 @@ def result(level, w):
     return {'确定': f'漏报（{EMOJI[level]}）', '可能': f'可能漏报（{EMOJI[level]}）', '': '符合'}[w]
 
 
+# ---------------- 实况重放（R9；2026-12-16 加） ----------------
+_rule, _amd = None, {}
+
+
+def obs_rule():
+    """从 engine.js 读 R9 的门槛和测站，保证和网站同一套"""
+    global _rule
+    if _rule is None:
+        with open(ENGINE, encoding='utf-8') as fh:
+            src = fh.read()
+        m = re.search(r'const OBS_P3 = ([0-9.]+), OBS_S3 = ([0-9.]+), OBS_VIS = ([0-9.]+), OBS_AHEAD = ([0-9.]+);', src)
+        r = re.search(r'const OBS_RED_AHEAD = ([0-9.]+);', src)
+        t = re.search(r'const BAND_T = ([0-9.]+);', src)
+        v = re.search(r"const vl = \[([^\]]*)\]\.map", src)
+        o = re.search(r"const OBS_ST = \[(.*?)\];", src)
+        segs = {sid: re.findall(r"'(\d+)'", ids) for sid, ids in re.findall(r"\{ id: '(S\d)'[^{}]*?obsSt: \[([^\]]*)\]", src)}
+        if not (m and r and t and v and o and segs.get('S1') and segs.get('S4')):
+            raise SystemExit('engine.js 里找不到 R9 的门槛或测站，重放停止')
+        _rule = {'p3': float(m.group(1)), 's3': float(m.group(2)), 'vis': float(m.group(3)), 'ahead': float(m.group(4)),
+                 'red_ahead': float(r.group(1)), 'cold': float(t.group(1)), 'vis_st': re.findall(r"'(\d+)'", v.group(1)),
+                 'names': dict(re.findall(r"\['(\d+)', '([^']+)'\]", o.group(1))), 'st': segs}
+    return _rule
+
+
+def amd_day(d):
+    """某天的 AMeDAS 存档：{站号: {时刻: {T, p3, s1, vis}}}，取值和网站 pickObs 一样（只取数值、不看质量码）；没有存档返回 {}"""
+    if d not in _amd:
+        f = os.path.join(AMD, d.strftime('%Y'), d.strftime('%m'), d.strftime('%Y-%m-%d') + '.json.gz')
+        out = {}
+        if os.path.exists(f):
+            with gzip.open(f, 'rt', encoding='utf-8') as fh:
+                doc = json.load(fh)
+
+            def g(v, k):
+                x = v.get(k)
+                return x[0] if isinstance(x, list) and x and x[0] is not None else None
+            for sid, stn in (doc.get('stations') or {}).items():
+                recs = {}
+                for k, v in (stn.get('records') or {}).items():
+                    if not re.fullmatch(r'\d{14}', k) or not v:
+                        continue
+                    t = datetime(int(k[:4]), int(k[4:6]), int(k[6:8]), int(k[8:10]), int(k[10:12]), tzinfo=JST)
+                    recs[t] = {'T': g(v, 'temp'), 'p3': g(v, 'precipitation3h'), 's1': g(v, 'snow1h'), 'vis': g(v, 'visibility')}
+                out[sid] = recs
+        _amd[d] = out
+    return _amd[d]
+
+
+def st_ctx(recs, tL, R):
+    """照网站 obsCtx：最新一条的过去 3 小时降水；这 3 小时气温是否都 ≤0.5 ℃（至少 12 条）；最近 3 个整点的 1 小时降雪相加；
+    最近 1 小时 10 分钟视程低于 500 m 的次数"""
+    ts = [t for t in recs if t <= tL]
+    if not ts:
+        return None
+    tl = max(ts)
+    temps = [recs[t]['T'] for t in ts if t > tl - timedelta(hours=3) and recs[t]['T'] is not None]
+    h0 = tl.replace(minute=0, second=0, microsecond=0)
+    s1 = [recs[h0 - timedelta(hours=k)]['s1'] if (h0 - timedelta(hours=k)) in recs else None for k in range(3)]
+    vis = [recs[t]['vis'] for t in ts if t > tl - timedelta(hours=1) and recs[t]['vis'] is not None]
+    return {'t': tl, 'p3': recs[tl]['p3'], 'cold': len(temps) >= 12 and all(x <= R['cold'] for x in temps),
+            's3': sum(s1) if all(x is not None for x in s1) else None,
+            'visLow': sum(1 for x in vis if x < R['vis']), 'visMin': min(vis) if vis else None}
+
+
+def r9_eval(seg, t, R, recs):
+    """时刻 t 的 R9：('P' 降水支路 | 'SV' 降雪＋视程支路 | 'S' 只有降雪 | None, 说明)；实况超过 90 分钟没更新算没有"""
+    ctx = {sid: st_ctx(recs.get(sid, {}), t, R) for sid in R['names']}
+    latest = max((c['t'] for c in ctx.values() if c), default=None)
+    if latest is None or t - latest > timedelta(minutes=90):
+        return None, '实况缺'
+    ms = [(sid, ctx[sid]) for sid in R['st'][seg] if ctx.get(sid)]
+    nm = lambda sid: R['names'].get(sid, sid)
+    pr = sorted([(sid, c) for sid, c in ms if c['p3'] is not None and c['p3'] >= R['p3'] and c['cold']], key=lambda x: -x[1]['p3'])
+    sn = sorted([(sid, c) for sid, c in ms if c['s3'] is not None and c['s3'] >= R['s3']], key=lambda x: -x[1]['s3'])
+    vl = [(sid, ctx[sid]) for sid in R['vis_st'] if ctx.get(sid) and ctx[sid]['visLow'] >= 2]
+    if pr:
+        return 'P', '、'.join(f"{nm(sid)} 3 小时降水 {c['p3']:g} mm" for sid, c in pr)
+    if sn and vl:
+        return 'SV', '、'.join(f"{nm(sid)} 3 小时降雪 {c['s3']:g} cm" for sid, c in sn) + '，' + '、'.join(f"{nm(sid)}最近 1 小时视程 {c['visLow']} 次不到 {R['vis']:g} m" for sid, c in vl)
+    if sn:
+        return 'S', '只有降雪：' + '、'.join(f"{nm(sid)} 3 小时降雪 {c['s3']:g} cm" for sid, c in sn)
+    return None, ''
+
+
+def replay(segkey, a):
+    """一日游去程、回程高速：时段开始前 8 小时到开始前 10 分钟，每 10 分钟的 R9 等级（按现行规则）"""
+    R = obs_rule()
+    seg = segkey.split('|')[1]
+    d = a.date()
+    recs = {}
+    for dd in (d - timedelta(days=1), d):
+        for sid, rr in amd_day(dd).items():
+            recs.setdefault(sid, {}).update(rr)
+    if not recs:
+        return None
+    n = int(R['ahead'] * 6)
+    seq = []
+    for k in range(n, 0, -1):
+        t = a - timedelta(minutes=10 * k)
+        kind, why = r9_eval(seg, t, R, recs)
+        if kind in ('P', 'SV'):
+            lv = 'red' if (a - t) <= timedelta(hours=R['red_ahead']) else 'orange'
+        elif kind == 'S':
+            lv = 'orange'
+        else:
+            lv = None
+        seq.append((t, lv, why, kind))
+    runs = []
+    for t, lv, why, kind in seq:
+        if lv and runs and runs[-1]['level'] == lv and runs[-1]['_t'] == t - timedelta(minutes=10):
+            runs[-1]['to'], runs[-1]['_t'] = t.strftime('%H:%M'), t
+        elif lv:
+            runs.append({'from': t.strftime('%H:%M'), 'to': t.strftime('%H:%M'), 'level': lv, 'why': why, '_t': t})
+    for r in runs:
+        r.pop('_t')
+    last = seq[-1]
+    return {'rule': f"R9：3 小时降水 ≥{R['p3']:g} mm 且气温都 ≤{R['cold']:g} ℃，或降雪 ≥{R['s3']:g} cm 且视程不到 {R['vis']:g} m 至少 2 次；"
+                    f"离开始 {R['red_ahead']:g} 小时以内🔴，{R['red_ahead']:g}–{R['ahead']:g} 小时🟠；只有降雪 ≥{R['s3']:g} cm 判🟠",
+            'at_start': last[1], 'at_start_obs': last[0].strftime('%H:%M'), 'at_start_why': last[2],
+            'missing_steps': sum(1 for x in seq if x[2] == '实况缺'), 'runs': runs}
+
+
 def score_day(day, arcs, cls):
     d0 = datetime.strptime(day, '%Y-%m-%d').replace(tzinfo=JST)
     eve_t, morn_t = d0 - timedelta(hours=1, minutes=30), d0 + timedelta(hours=7, minutes=30)
@@ -264,7 +404,18 @@ def score_day(day, arcs, cls):
             if vk == 'morn' and (morn_t >= a or (pick and pick[0] < d0)):
                 pick = None   # 早上 07:30 以前就开始的时段，没有“当天早上”这一版；当天零点后没有存档也不算
             vers[vk] = None if not pick else {'run_jst': pick[0].strftime('%Y-%m-%d %H:%M'), 'level': pick[2]['level'],
-                                              'rules': pick[2]['rules'], 'reason': pick[2]['reason']}
+                                              'rules': pick[2]['rules'], 'reason': pick[2]['reason'],
+                                              'level_wo_r9': pick[2].get('level_wo_r9', pick[2]['level'])}
+        # 第四版：开始前＋实况重放（只有一日游去程、回程高速）
+        rp = replay(segkey, a) if segkey in ('A|S1', 'A|S4') else None
+        pre = vers.get('pre')
+        if pre and rp is not None:
+            lv0 = pre['level_wo_r9'] or pre['level']
+            lv = lv0 if RANK.get(lv0, 0) >= RANK.get(rp['at_start'] or 'gray', 0) else rp['at_start']
+            vers['obs'] = dict(pre, level=lv, replay_at=rp['at_start_obs'] if lv == rp['at_start'] and lv != lv0 else None,
+                               r9_dropped=lv != pre['level'] and lv == lv0)
+        else:
+            vers['obs'] = pre
         # 从哪一份起一直判🟠以上、🔴以上（到时段开始前为止）
         seq = []
         for t, f in hist:
@@ -315,7 +466,7 @@ def score_day(day, arcs, cls):
         rows.append({'key': key, 'route': sk['route'], 'seg': sk['seg'], 'name': sk['name'], 'time': sk['time'],
                      'window': [a.strftime('%Y-%m-%d %H:%M'), b.strftime('%Y-%m-%d %H:%M')],
                      'road': spec['desc'] if spec else NO_DATA.get(segkey, ''),
-                     'versions': vers, 'lead': lead, 'weather_closure': w,
+                     'versions': vers, 'lead': lead, 'weather_closure': w, 'replay': rp,
                      'weather_closures': wx, 'other_closures': other, 'unmatched': unmatched, 'result': res})
     # 当天路线上封过、但不在各段时段里的天气封路（例如去程时段以外的道央道封路）
     day_a, day_b = d0, d0 + timedelta(days=1)
@@ -334,26 +485,41 @@ def score_day(day, arcs, cls):
 
 
 def day_md(s):
-    L = lambda v: '—' if not v else EMOJI.get(v['level'], '⬜') + '（' + v['run_jst'][5:] + '）'
+    L = lambda v: '—' if not v else EMOJI.get(v['level'], '⬜') + ('（实况 ' + v['replay_at'] + '）' if v.get('replay_at') else
+                                                                  '（' + v['run_jst'][5:] + ('，去掉 R9' if v.get('r9_dropped') else '') + '）')
     out = [f"# {s['date']} 网站判级和实际封路对照", '',
            f"自动生成（{s['method']}，{s['generated_jst']}）。版本：前一晚＝前一天 22:30 以前最后一份存档；当天早上＝07:30 以前最后一份；"
-           "时段开始前＝时段开始前最后一份。括号里是存档时刻。封路只有道央道、札樽道（iHighway，约每小时取一次）。", '']
+           "时段开始前＝时段开始前最后一份；开始前＋实况重放＝时段开始前那份去掉 R9 后的等级和开始前 10 分钟 AMeDAS 实况重放出的 R9 取高的"
+           "（只有一日游的去程、回程高速，其余同“时段开始前”）。括号里是存档时刻，写“实况”的是那条观测的时刻。"
+           "封路只有道央道、札樽道（iHighway，约每小时取一次）。机场线判🔴而没封的，市区一般道拥堵、JR 停运本仓库没有数据。", '']
     for rid, title in (('A', '一日游'), ('B', '机场线')):
         rs = [r for r in s['rows'] if r['route'] == rid]
         if not rs:
             continue
-        out += [f'## {title}', '', '| 段 | 时段 | 前一晚 | 当天早上 | 时段开始前 | 实际（天气封路） | 结果（三版） | 一直🟠以上从 |', '|---|---|---|---|---|---|---|---|']
+        out += [f'## {title}', '', '| 段 | 时段 | 前一晚 | 当天早上 | 时段开始前 | 开始前＋实况重放 | 实际（天气封路） | 结果（四版） | 一直🟠以上从 |', '|---|---|---|---|---|---|---|---|---|']
         for r in rs:
             segkey = '|'.join(r['key'].split('|')[:2])
             if segkey in SPEC:
                 act = {'确定': '封了', '可能': '可能封了', '': '没封'}[r['weather_closure']]
+                if rid == 'B' and not r['weather_closure'] and any(v and RANK.get(v['level'], 0) >= 3 for v in r['versions'].values()):
+                    act = '没封（市区拥堵没有数据）'
             else:
                 act = '无数据'
-            res = ' / '.join(r['result'][k] for k, _ in VERS)
+            res = ' / '.join(r['result'].get(k, '—') for k, _ in VERS)
             lo = r['lead']['orange']
             since = '—' if not lo else '{}（提前 {} 小时）'.format(lo['since'][5:], lo['hours_before'])
             out.append(f"| {r['name']} | {r['time']} | {L(r['versions']['eve'])} | {L(r['versions']['morn'])} | "
-                       f"{L(r['versions']['pre'])} | {act} | {res} | {since} |")
+                       f"{L(r['versions']['pre'])} | {L(r['versions'].get('obs'))} | {act} | {res} | {since} |")
+        out.append('')
+    rps = [r for r in s['rows'] if r.get('replay')]
+    if rps:
+        out += ['## 实况重放（R9，一日游去程、回程高速）', '', f"规则：{rps[0]['replay']['rule']}。按 AMeDAS 10 分钟存档，从时段开始前 8 小时到前 10 分钟逐条算。", '']
+        for r in rps:
+            rp = r['replay']
+            runs = '；'.join(f"{x['from']}–{x['to']} {EMOJI[x['level']]}（{x['why']}）" if x['from'] != x['to'] else f"{x['from']} {EMOJI[x['level']]}（{x['why']}）" for x in rp['runs']) or '没有触发'
+            st = EMOJI[rp['at_start']] + '（' + rp['at_start_why'] + '）' if rp['at_start'] else '没有触发'
+            miss = f"；其中 {rp['missing_steps']} 个时刻实况缺" if rp['missing_steps'] else ''
+            out.append(f"- {r['name']} {r['time']}：开始前 10 分钟（{rp['at_start_obs']}）{st}。开始前 8 小时内：{runs}{miss}。")
         out.append('')
     det = [r for r in s['rows'] if r['weather_closures'] or r['other_closures'] or r['unmatched']]
     if det:
@@ -381,20 +547,24 @@ def summary(all_days):
            '- 中：判🔴⬛，这一段这一时段内有天气原因的封路；空报：判🔴⬛但没有；漏报：判🟠或🟢却封了；符合：判🟠🟢也没封。',
            '- “可能”：封路的开始或解除卡在两次取数之间，只在卡不准的那段时间里和时段重叠。',
            '- 封路数据只有道央道、札樽道（iHighway）。回程山路、旭川—美瑛—白金走一般道，没有自动数据，只记等级。',
-           '- 事故、施工、作业等非天气原因的封路不算进打分，在每天的明细里单独列出。', '']
+           '- 事故、施工、作业等非天气原因的封路不算进打分，在每天的明细里单独列出。',
+           '- 开始前＋实况重放（2026-12-16 加）：只对一日游去程、回程高速。存档约 3 小时一份，两份之间网页按 10 分钟一次的 AMeDAS 实况（R9）'
+           '亮过又熄的🔴存档里看不到；这一版用 AMeDAS 10 分钟存档照网站的写法重放 R9（按现行规则 v6.5），和“时段开始前”那份存档去掉 R9 后的等级取高的。'
+           '其余各段、各格和“时段开始前”相同。2026-12-16 以前的日子，网站当时用的是 v6.4（离开始 8 小时以内的 R9 都判🔴）。',
+           '- 机场线判🔴而没封的格子记空报，但市区一般道拥堵、JR 停运本仓库没有数据，空报不等于那天走得顺。', '']
     for vk, vn in VERS:
         cnt = {}
         for s in all_days:
             for r in s['rows']:
-                k = r['result'][vk]
+                k = r['result'].get(vk, '—')
                 cnt[k] = cnt.get(k, 0) + 1
         out.append(f'**{vn}**：' + '，'.join(f'{k} {cnt[k]}' for k in RES_ORDER if cnt.get(k)))
         out.append('')
-    out += ['## 有封路、空报或漏报的日子', '', '| 日期 | 段 | 时段 | 前一晚 | 当天早上 | 时段开始前 |', '|---|---|---|---|---|---|']
+    out += ['## 有封路、空报或漏报的日子', '', '| 日期 | 段 | 时段 | 前一晚 | 当天早上 | 时段开始前 | 开始前＋实况重放 |', '|---|---|---|---|---|---|---|']
     for s in all_days:
         for r in s['rows']:
-            if any(r['result'][k] not in ('符合', '—', '无自动封路数据', '无法判定') for k, _ in VERS):
-                out.append(f"| {s['date']} | {r['name']} | {r['time']} | " + ' | '.join(r['result'][k] for k, _ in VERS) + ' |')
+            if any(r['result'].get(k, '—') not in ('符合', '—', '无自动封路数据', '无法判定') for k, _ in VERS):
+                out.append(f"| {s['date']} | {r['name']} | {r['time']} | " + ' | '.join(r['result'].get(k, '—') for k, _ in VERS) + ' |')
     out.append('')
     return '\n'.join(out)
 

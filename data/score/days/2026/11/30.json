@@ -1,7 +1,7 @@
 {
  "date": "2026-11-30",
- "method": "route_score v1（2026-12-14）",
- "generated_jst": "2026-12-14 12:57",
+ "method": "route_score v2（2026-12-16：加实况重放）",
+ "generated_jst": "2026-12-16 22:38",
  "structure_from": "2026-11-30 22:06",
  "rows": [
   {
@@ -20,19 +20,31 @@
      "run_jst": "2026-11-29 21:53",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是深川附近的格点：9 时 5.5 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是深川附近的格点：9 时 5.5 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
+     "level_wo_r9": "green"
     },
     "morn": {
      "run_jst": "2026-11-30 06:42",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是深川附近的格点：9 时 5.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是深川附近的格点：9 时 5.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
+     "level_wo_r9": "green"
     },
     "pre": {
      "run_jst": "2026-11-30 06:42",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是深川附近的格点：9 时 5.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是深川附近的格点：9 时 5.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是深川附近的格点：9 时 5.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
+     "level_wo_r9": "green",
+     "replay_at": null,
+     "r9_dropped": false
     }
    },
    "lead": {
@@ -40,13 +52,22 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": {
+    "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
+    "at_start": null,
+    "at_start_obs": "08:50",
+    "at_start_why": "",
+    "missing_steps": 0,
+    "runs": []
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "符合",
     "morn": "符合",
-    "pre": "符合"
+    "pre": "符合",
+    "obs": "符合"
    }
   },
   {
@@ -67,7 +88,8 @@
      "rules": [
       "O4"
      ],
-     "reason": "［结冰］气象厅地域时序预报：上川地区30日12–18时天气“雨或雪”，气温在 −1～2 ℃ 之间，雨雪转换，路面容易结冰。"
+     "reason": "［结冰］气象厅地域时序预报：上川地区30日12–18时天气“雨或雪”，气温在 −1～2 ℃ 之间，雨雪转换，路面容易结冰。",
+     "level_wo_r9": "orange"
     },
     "morn": {
      "run_jst": "2026-11-30 06:42",
@@ -75,7 +97,8 @@
      "rules": [
       "O1"
      ],
-     "reason": "［吹雪］气象厅预报 上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。"
+     "reason": "［吹雪］气象厅预报 上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
     },
     "pre": {
      "run_jst": "2026-11-30 10:00",
@@ -83,7 +106,17 @@
      "rules": [
       "O1"
      ],
-     "reason": "［吹雪］气象厅预报 上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。"
+     "reason": "［吹雪］气象厅预报 上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 10:00",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
     }
    },
    "lead": {
@@ -94,13 +127,15 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "无自动封路数据",
     "morn": "无自动封路数据",
-    "pre": "无自动封路数据"
+    "pre": "无自动封路数据",
+    "obs": "无自动封路数据"
    }
   },
   {
@@ -121,7 +156,8 @@
      "rules": [
       "O4"
      ],
-     "reason": "［结冰］气象厅地域时序预报：上川地区30日15–21时天气“雨或雪”，气温在 −1～2 ℃ 之间，雨雪转换，路面容易结冰。"
+     "reason": "［结冰］气象厅地域时序预报：上川地区30日15–21时天气“雨或雪”，气温在 −1～2 ℃ 之间，雨雪转换，路面容易结冰。",
+     "level_wo_r9": "orange"
     },
     "morn": {
      "run_jst": "2026-11-30 06:42",
@@ -129,7 +165,8 @@
      "rules": [
       "O1"
      ],
-     "reason": "［吹雪］气象厅预报 上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。"
+     "reason": "［吹雪］气象厅预报 上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
     },
     "pre": {
      "run_jst": "2026-11-30 16:24",
@@ -139,7 +176,19 @@
       "O2",
       "O4"
      ],
-     "reason": "［吹雪］气象厅预报 上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。"
+     "reason": "［吹雪］气象厅预报 上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 16:24",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
     }
    },
    "lead": {
@@ -150,13 +199,15 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "无自动封路数据",
     "morn": "无自动封路数据",
-    "pre": "无自动封路数据"
+    "pre": "无自动封路数据",
+    "obs": "无自动封路数据"
    }
   },
   {
@@ -175,19 +226,31 @@
      "run_jst": "2026-11-29 21:53",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：20 时 4.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：20 时 4.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
+     "level_wo_r9": "green"
     },
     "morn": {
      "run_jst": "2026-11-30 06:42",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：19 时 4.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：19 时 4.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
+     "level_wo_r9": "green"
     },
     "pre": {
      "run_jst": "2026-11-30 16:24",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：19 时 4.3 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：19 时 4.3 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 16:24",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：19 时 4.3 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
+     "level_wo_r9": "green",
+     "replay_at": null,
+     "r9_dropped": false
     }
    },
    "lead": {
@@ -195,13 +258,22 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": {
+    "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
+    "at_start": null,
+    "at_start_obs": "18:50",
+    "at_start_why": "",
+    "missing_steps": 0,
+    "runs": []
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "符合",
     "morn": "符合",
-    "pre": "符合"
+    "pre": "符合",
+    "obs": "符合"
    }
   },
   {
@@ -222,7 +294,8 @@
      "rules": [
       "O3"
      ],
-     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。"
+     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。",
+     "level_wo_r9": "orange"
     },
     "morn": null,
     "pre": {
@@ -231,7 +304,17 @@
      "rules": [
       "O3"
      ],
-     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。"
+     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 03:44",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。",
+     "level_wo_r9": "orange"
     }
    },
    "lead": {
@@ -242,13 +325,15 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "符合",
     "morn": "—",
-    "pre": "符合"
+    "pre": "符合",
+    "obs": "符合"
    }
   },
   {
@@ -269,7 +354,8 @@
      "rules": [
       "O3"
      ],
-     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。"
+     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。",
+     "level_wo_r9": "orange"
     },
     "morn": {
      "run_jst": "2026-11-30 06:42",
@@ -277,7 +363,8 @@
      "rules": [
       "O3"
      ],
-     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。"
+     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。",
+     "level_wo_r9": "orange"
     },
     "pre": {
      "run_jst": "2026-11-30 06:42",
@@ -285,7 +372,17 @@
      "rules": [
       "O3"
      ],
-     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。"
+     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 3.4 mm（钱函附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 11/29 04:00 前后起路面容易结冰（MSM）。",
+     "level_wo_r9": "orange"
     }
    },
    "lead": {
@@ -296,13 +393,15 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "符合",
     "morn": "符合",
-    "pre": "符合"
+    "pre": "符合",
+    "obs": "符合"
    }
   },
   {
@@ -321,19 +420,29 @@
      "run_jst": "2026-11-29 21:53",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：14 时 7.3 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：14 时 7.3 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
     },
     "morn": {
      "run_jst": "2026-11-30 06:42",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：14 时 6.7 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：14 时 6.7 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
     },
     "pre": {
      "run_jst": "2026-11-30 10:00",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：14 时 6.3 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：14 时 6.3 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 10:00",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：14 时 6.3 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
     }
    },
    "lead": {
@@ -341,13 +450,15 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "符合",
     "morn": "符合",
-    "pre": "符合"
+    "pre": "符合",
+    "obs": "符合"
    }
   },
   {
@@ -366,19 +477,29 @@
      "run_jst": "2026-11-29 21:53",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：15 时 6.4 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：15 时 6.4 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
     },
     "morn": {
      "run_jst": "2026-11-30 06:42",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：17 时 6.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：17 时 6.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
     },
     "pre": {
      "run_jst": "2026-11-30 13:02",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：17 时 6 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：17 时 6 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 13:02",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：17 时 6 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
     }
    },
    "lead": {
@@ -386,13 +507,15 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "符合",
     "morn": "符合",
-    "pre": "符合"
+    "pre": "符合",
+    "obs": "符合"
    }
   },
   {
@@ -411,19 +534,29 @@
      "run_jst": "2026-11-29 21:53",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：21 时 5.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：21 时 5.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
     },
     "morn": {
      "run_jst": "2026-11-30 06:42",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：21 时 6 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：21 时 6 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
     },
     "pre": {
      "run_jst": "2026-11-30 16:24",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：21 时 6.5 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：21 时 6.5 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 16:24",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：21 时 6.5 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
     }
    },
    "lead": {
@@ -431,13 +564,15 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "符合",
     "morn": "符合",
-    "pre": "符合"
+    "pre": "符合",
+    "obs": "符合"
    }
   },
   {
@@ -456,19 +591,29 @@
      "run_jst": "2026-11-29 21:53",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：24 时 6.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：24 时 6.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
     },
     "morn": {
      "run_jst": "2026-11-30 06:42",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：24 时 6.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：24 时 6.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
     },
     "pre": {
      "run_jst": "2026-11-30 20:57",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：21 时 6.5 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：21 时 6.5 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 20:57",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：21 时 6.5 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
     }
    },
    "lead": {
@@ -476,13 +621,15 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "符合",
     "morn": "符合",
-    "pre": "符合"
+    "pre": "符合",
+    "obs": "符合"
    }
   },
   {
@@ -501,14 +648,23 @@
      "run_jst": "2026-11-29 21:53",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：9 时 4.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：9 时 4.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     },
     "morn": null,
     "pre": {
      "run_jst": "2026-11-30 03:44",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：9 时 4.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：9 时 4.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 03:44",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：9 时 4.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     }
    },
    "lead": {
@@ -516,13 +672,15 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "符合",
     "morn": "—",
-    "pre": "符合"
+    "pre": "符合",
+    "obs": "符合"
    }
   },
   {
@@ -541,19 +699,29 @@
      "run_jst": "2026-11-29 21:53",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：12 时 6 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：12 时 6 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     },
     "morn": {
      "run_jst": "2026-11-30 06:42",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：12 时 6.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：12 时 6.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     },
     "pre": {
      "run_jst": "2026-11-30 06:42",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：12 时 6.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：12 时 6.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 06:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：12 时 6.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     }
    },
    "lead": {
@@ -561,13 +729,15 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "符合",
     "morn": "符合",
-    "pre": "符合"
+    "pre": "符合",
+    "obs": "符合"
    }
   },
   {
@@ -586,19 +756,29 @@
      "run_jst": "2026-11-29 21:53",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：13 时 7.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：13 时 7.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     },
     "morn": {
      "run_jst": "2026-11-30 06:42",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：13 时 6.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：13 时 6.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     },
     "pre": {
      "run_jst": "2026-11-30 10:00",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：13 时 6.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：13 时 6.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 10:00",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：13 时 6.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     }
    },
    "lead": {
@@ -606,13 +786,15 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "符合",
     "morn": "符合",
-    "pre": "符合"
+    "pre": "符合",
+    "obs": "符合"
    }
   },
   {
@@ -631,19 +813,29 @@
      "run_jst": "2026-11-29 21:53",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：15 时 5.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：15 时 5.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     },
     "morn": {
      "run_jst": "2026-11-30 06:42",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：15 时 5.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：15 时 5.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     },
     "pre": {
      "run_jst": "2026-11-30 13:02",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：15 时 5.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：15 时 5.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 13:02",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：15 时 5.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     }
    },
    "lead": {
@@ -651,13 +843,15 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "符合",
     "morn": "符合",
-    "pre": "符合"
+    "pre": "符合",
+    "obs": "符合"
    }
   },
   {
@@ -676,19 +870,29 @@
      "run_jst": "2026-11-29 21:53",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：18 时 4.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：18 时 4.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     },
     "morn": {
      "run_jst": "2026-11-30 06:42",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：20 时 4.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：20 时 4.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     },
     "pre": {
      "run_jst": "2026-11-30 16:24",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：18 时 4.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：18 时 4.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 16:24",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：18 时 4.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     }
    },
    "lead": {
@@ -696,13 +900,15 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "符合",
     "morn": "符合",
-    "pre": "符合"
+    "pre": "符合",
+    "obs": "符合"
    }
   },
   {
@@ -721,19 +927,29 @@
      "run_jst": "2026-11-29 21:53",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：22 时 4.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：22 时 4.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     },
     "morn": {
      "run_jst": "2026-11-30 06:42",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：21 时 3.9 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：21 时 3.9 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     },
     "pre": {
      "run_jst": "2026-11-30 20:57",
      "level": "green",
      "rules": [],
-     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：22 时 4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：22 时 4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-11-30 20:57",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：22 时 4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
     }
    },
    "lead": {
@@ -741,13 +957,15 @@
     "red": null
    },
    "weather_closure": "",
+   "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
     "eve": "符合",
     "morn": "符合",
-    "pre": "符合"
+    "pre": "符合",
+    "obs": "符合"
    }
   }
  ],
