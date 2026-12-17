@@ -10,6 +10,8 @@
 - 已经开着：等级有变（比如🔴变⬛、多了一条路线）才在下面追加一条评论，不变就不吵。
 - 不再是🔴（明确降到🟠或🟢；缺数据判不了时不算）：追加说明并关闭；之后再变回🔴会重新开一条。
 - 日期已过：直接关闭。
+- 2026-12-18 M 定（后天的提醒 2–3 小时里开了又关，邮件太多）：后天的🔴要连续两份存档（约 3 小时）都红才开；
+  开着时，降到🟠以下也要连续两份才关，等级变化要连续两份一样才追加。明天的照旧，一判就发。
 出错只打警告、不让工作流失败（失败也会发邮件，反而更吵）。只用标准库，GitHub Actions 自带 python3。
 
 用法：python3 scripts/red_alert.py            （需要环境变量 GH_TOKEN、GITHUB_REPOSITORY）
@@ -55,12 +57,24 @@ def api(method, path, body=None):
         return json.loads(txt) if txt else {}
 
 
-def latest_archive():
-    files = sorted(glob.glob(os.path.join(ROOT, 'data', 'site_log', '*', '*', '*', '*.json.gz')))
-    if not files:
-        return None, None
-    with gzip.open(files[-1], 'rt', encoding='utf-8') as f:
-        return files[-1], json.load(f)
+def recent_archives(n=2):
+    """最新的 n 份存档，新的在前：[(路径, 内容), ...]"""
+    files = sorted(glob.glob(os.path.join(ROOT, 'data', 'site_log', '*', '*', '*', '*.json.gz')))[-n:]
+    out = []
+    for f in reversed(files):
+        with gzip.open(f, 'rt', encoding='utf-8') as fh:
+            out.append((f, json.load(fh)))
+    return out
+
+
+def levels_for(arc, ds):
+    """一份存档里某天各路线的等级：{路线号: 等级}"""
+    out = {}
+    for r in (arc or {}).get('routes') or []:
+        day = day_of(r, ds)
+        if day:
+            out[r.get('id', '?')] = day.get('level') or 'gray'
+    return out
 
 
 def md(d):
@@ -90,10 +104,12 @@ def parse_marker(text, key):
 
 
 def main():
-    path, arc = latest_archive()
-    if not arc:
+    arcs = recent_archives(2)
+    if not arcs:
         warn('没有找到网站判级存档，跳过')
         return
+    path, arc = arcs[0]
+    prev_arc = arcs[1][1] if len(arcs) > 1 else None
     run_jst = str(arc.get('run_jst') or '')
     today = date.fromisoformat(run_jst[:10])
     stamp = run_jst[5:16].replace('-', '/')          # 12/16 15:47
@@ -134,6 +150,10 @@ def main():
         has_red = any(v in RED for v in levels.values())
         top = '⬛' if 'black' in levels.values() else '🔴'
         it = open_by_date.get(ds)
+        # 后天：开、关、追加都要上一份存档也一样（明天的照旧马上发）
+        steady = k == 1
+        pl = levels_for(prev_arc, ds)
+        prev_red = any(v in RED for v in pl.values())
 
         if has_red:
             st = state_str(levels)
@@ -145,6 +165,9 @@ def main():
                         detail.append(str(day['headline']).strip())
                     detail.extend(reasons_text(day))
                 detail.append('')
+            if not it and not steady and not prev_red:
+                print('后天第一次判🔴，等下一份存档也红再开', ds, state_str(levels))
+                continue
             if not it:
                 if not label_ready:
                     try:
@@ -170,7 +193,9 @@ def main():
                     v = parse_marker(c.get('body'), 'alert-state')
                     if v:
                         prev = v
-                if prev != st:
+                if prev != st and not steady and state_str(pl) != st:
+                    print('后天的等级有变，等下一份存档一样再追加', ds, prev, '->', st)
+                elif prev != st:
                     pmap = dict(x.split('=', 1) for x in (prev or '').split(';') if '=' in x)
                     lines = [f'@{OWNER} 网站 {stamp} 的存档里，{md(d)}的判级有变化：', '']
                     for name, lv, day in parts:
@@ -191,6 +216,9 @@ def main():
         elif it:
             if any(v == 'gray' for v in levels.values()):
                 print('有路线判不了（缺数据），先不关', ds, levels)
+                continue
+            if not steady and (not pl or prev_red or any(v == 'gray' for v in pl.values())):
+                print('后天降到🟠以下，等下一份存档也是这样再关', ds, levels, '上一份', pl)
                 continue
             now = '，'.join(f'{name} {LV.get(lv, lv)}' for name, lv, _ in parts)
             body = f'@{OWNER} 网站 {stamp} 的存档里，{md(d)}已经不是🔴了：{now}。这条提醒关闭；之后再变回🔴会重新开一条。\n<!-- alert-state: cleared -->'
