@@ -1,26 +1,26 @@
 {
  "date": "2026-12-21",
- "generated_jst": "2026-12-21 06:42",
+ "generated_jst": "2026-12-21 07:06",
  "method": "route_score v2（2026-12-16：加实况重放）",
  "note": "各段、各格在时段开始前最后一份存档里的等级（网站同一套程序算的，存档约每 3 小时一份）",
  "items": {
   "A|S1": {
    "level": "gray",
-   "run_jst": "2026-12-21 06:42",
+   "run_jst": "2026-12-21 07:06",
    "rules": [],
    "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
    "started": false
   },
   "A|S2": {
    "level": "gray",
-   "run_jst": "2026-12-21 06:42",
+   "run_jst": "2026-12-21 07:06",
    "rules": [],
    "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
    "started": false
   },
   "A|S3": {
    "level": "orange",
-   "run_jst": "2026-12-21 06:42",
+   "run_jst": "2026-12-21 07:06",
    "rules": [
     "O2"
    ],
@@ -29,7 +29,7 @@
   },
   "A|S4": {
    "level": "gray",
-   "run_jst": "2026-12-21 06:42",
+   "run_jst": "2026-12-21 07:06",
    "rules": [],
    "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
    "started": false
@@ -43,35 +43,35 @@
   },
   "B|B1|09–12": {
    "level": "gray",
-   "run_jst": "2026-12-21 06:42",
+   "run_jst": "2026-12-21 07:06",
    "rules": [],
    "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
    "started": false
   },
   "B|B1|12–15": {
    "level": "gray",
-   "run_jst": "2026-12-21 06:42",
+   "run_jst": "2026-12-21 07:06",
    "rules": [],
    "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
    "started": false
   },
   "B|B1|15–18": {
    "level": "gray",
-   "run_jst": "2026-12-21 06:42",
+   "run_jst": "2026-12-21 07:06",
    "rules": [],
    "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
    "started": false
   },
   "B|B1|18–21": {
    "level": "gray",
-   "run_jst": "2026-12-21 06:42",
+   "run_jst": "2026-12-21 07:06",
    "rules": [],
    "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
    "started": false
   },
   "B|B1|21–24": {
    "level": "gray",
-   "run_jst": "2026-12-21 06:42",
+   "run_jst": "2026-12-21 07:06",
    "rules": [],
    "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
    "started": false
@@ -85,35 +85,35 @@
   },
   "B|B2|09–12": {
    "level": "gray",
-   "run_jst": "2026-12-21 06:42",
+   "run_jst": "2026-12-21 07:06",
    "rules": [],
    "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
    "started": false
   },
   "B|B2|12–15": {
    "level": "gray",
-   "run_jst": "2026-12-21 06:42",
+   "run_jst": "2026-12-21 07:06",
    "rules": [],
    "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
    "started": false
   },
   "B|B2|15–18": {
    "level": "gray",
-   "run_jst": "2026-12-21 06:42",
+   "run_jst": "2026-12-21 07:06",
    "rules": [],
    "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
    "started": false
   },
   "B|B2|18–21": {
    "level": "gray",
-   "run_jst": "2026-12-21 06:42",
+   "run_jst": "2026-12-21 07:06",
    "rules": [],
    "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
    "started": false
   },
   "B|B2|21–24": {
    "level": "gray",
-   "run_jst": "2026-12-21 06:42",
+   "run_jst": "2026-12-21 07:06",
    "rules": [],
    "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
    "started": false
