@@ -1,0 +1,964 @@
+{
+ "date": "2026-12-21",
+ "method": "route_score v2（2026-12-16：加实况重放）",
+ "generated_jst": "2026-12-22 05:58",
+ "structure_from": "2026-12-21 21:50",
+ "rows": [
+  {
+   "key": "A|S1",
+   "route": "A",
+   "seg": "S1",
+   "name": "去程高速",
+   "time": "09:00–11:00",
+   "window": [
+    "2026-12-21 09:00",
+    "2026-12-21 11:00"
+   ],
+   "road": "道央道 札幌IC→旭川北IC（往名寄方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是砂川、泷川之间附近的格点：11 时 3.5 m/s（MSM）；推定视程最低也在 10 km 以上（砂川、泷川之间，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "pre": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray",
+     "replay_at": null,
+     "r9_dropped": false
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": {
+    "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
+    "at_start": null,
+    "at_start_obs": "08:50",
+    "at_start_why": "",
+    "missing_steps": 0,
+    "runs": []
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "无法判定",
+    "pre": "无法判定",
+    "obs": "无法判定"
+   }
+  },
+  {
+   "key": "A|S2",
+   "route": "A",
+   "seg": "S2",
+   "name": "旭川—美瑛—白金",
+   "time": "11:00–17:00",
+   "window": [
+    "2026-12-21 11:00",
+    "2026-12-21 17:00"
+   ],
+   "road": "旭川—美瑛—白金走一般道，仓库里没有一般道的封路数据",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是旭山动物园附近的格点：17 时 3 m/s（ECMWF）；推定视程最低也在 10 km 以上（白金（青池），MSM）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "pre": {
+     "run_jst": "2026-12-21 10:07",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是旭山动物园附近的格点：17 时 3.1 m/s（ECMWF）；推定视程最低约 7.4 km（旭山动物园，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 10:07",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是旭山动物园附近的格点：17 时 3.1 m/s（ECMWF）；推定视程最低约 7.4 km（旭山动物园，MSM）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "无自动封路数据",
+    "morn": "无自动封路数据",
+    "pre": "无自动封路数据",
+    "obs": "无自动封路数据"
+   }
+  },
+  {
+   "key": "A|S3",
+   "route": "A",
+   "seg": "S3",
+   "name": "回程山路（天黑）",
+   "time": "17:00–19:00",
+   "window": [
+    "2026-12-21 17:00",
+    "2026-12-21 19:00"
+   ],
+   "road": "回程山路走道道 353、国道 237、道道 135、国道 452，仓库里没有一般道的封路数据",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是国道 452 号桂泽湖山口一带附近的格点：19 时 4.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（道道 135 号富良野隧道一带，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "orange",
+     "rules": [
+      "O2"
+     ],
+     "reason": "［其他］气象厅对芦别、三笠发布了雪崩注意报，目前有效（回程山路经过山区）。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-21 16:09",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是国道 452 号桂泽湖山口一带附近的格点：19 时 4 m/s（ECMWF）；推定视程最低也在 10 km 以上（白金（青池），MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 16:09",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是国道 452 号桂泽湖山口一带附近的格点：19 时 4 m/s（ECMWF）；推定视程最低也在 10 km 以上（白金（青池），MSM）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "无自动封路数据",
+    "morn": "无自动封路数据",
+    "pre": "无自动封路数据",
+    "obs": "无自动封路数据"
+   }
+  },
+  {
+   "key": "A|S4",
+   "route": "A",
+   "seg": "S4",
+   "name": "回程高速",
+   "time": "19:00–20:00",
+   "window": [
+    "2026-12-21 19:00",
+    "2026-12-21 20:00"
+   ],
+   "road": "道央道 三笠IC→札幌IC（往函館方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：20 时 4.3 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "pre": {
+     "run_jst": "2026-12-21 18:52",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：多云，局地有雪，有吹雪。这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 18:52",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：多云，局地有雪，有吹雪。这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange",
+     "replay_at": null,
+     "r9_dropped": false
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-21 18:52",
+     "hours_before": 0.1
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": {
+    "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
+    "at_start": null,
+    "at_start_obs": "18:50",
+    "at_start_why": "",
+    "missing_steps": 0,
+    "runs": []
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "无法判定",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|06–09",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "06–09",
+   "window": [
+    "2026-12-21 06:00",
+    "2026-12-21 09:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：9 时 4.7 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "morn": null,
+    "pre": {
+     "run_jst": "2026-12-21 03:41",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：9 时 4.5 m/s（MSM）；推定视程最低也在 10 km 以上（钱函，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 03:41",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：9 时 4.5 m/s（MSM）；推定视程最低也在 10 km 以上（钱函，MSM）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [
+    "札樽道 札幌JCT→札幌北第二IC（上り：小樽方面）通行止め，原因“事故”：12-21 08:55 还没有，12-21 10:25 首次看到，12-21 11:30 最后看到，12-21 12:25 已没有〔重叠：可能〕"
+   ],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "—",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|09–12",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "09–12",
+   "window": [
+    "2026-12-21 09:00",
+    "2026-12-21 12:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：10 时 4.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "pre": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [
+    "札樽道 札幌JCT→札幌北第二IC（上り：小樽方面）通行止め，原因“事故”：12-21 08:55 还没有，12-21 10:25 首次看到，12-21 11:30 最后看到，12-21 12:25 已没有〔重叠：确定〕"
+   ],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "无法判定",
+    "pre": "无法判定",
+    "obs": "无法判定"
+   }
+  },
+  {
+   "key": "B|B1|12–15",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "12–15",
+   "window": [
+    "2026-12-21 12:00",
+    "2026-12-21 15:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：15 时 4.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "pre": {
+     "run_jst": "2026-12-21 10:07",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：14 时 5.2 m/s（ECMWF）；推定视程最低约 4.8 km（小樽，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 10:07",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：14 时 5.2 m/s（ECMWF）；推定视程最低约 4.8 km（小樽，ECMWF）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [
+    "札樽道 札幌JCT→札幌北第二IC（上り：小樽方面）通行止め，原因“事故”：12-21 08:55 还没有，12-21 10:25 首次看到，12-21 11:30 最后看到，12-21 12:25 已没有〔重叠：可能〕"
+   ],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "无法判定",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|15–18",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "15–18",
+   "window": [
+    "2026-12-21 15:00",
+    "2026-12-21 18:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：15 时 4.6 m/s（ECMWF）；推定视程最低约 5.4 km（小樽，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "pre": {
+     "run_jst": "2026-12-21 12:50",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：17 时 4.4 m/s（ECMWF）；推定视程最低约 2.9 km（小樽，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 12:50",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：17 时 4.4 m/s（ECMWF）；推定视程最低约 2.9 km（小樽，ECMWF）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "无法判定",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|18–21",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "18–21",
+   "window": [
+    "2026-12-21 18:00",
+    "2026-12-21 21:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：20 时 5.2 m/s（ECMWF）；推定视程最低约 1.8 km（小樽，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "pre": {
+     "run_jst": "2026-12-21 16:09",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：20 时 4.4 m/s（ECMWF）；推定视程最低约 2.9 km（小樽，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 16:09",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：20 时 4.4 m/s（ECMWF）；推定视程最低约 2.9 km（小樽，ECMWF）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "无法判定",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|21–24",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "21–24",
+   "window": [
+    "2026-12-21 21:00",
+    "2026-12-22 00:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：22 时 4.9 m/s（MSM）；推定视程最低约 2.7 km（小樽，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "pre": {
+     "run_jst": "2026-12-21 20:42",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 后志地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 20:42",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 后志地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-21 18:52",
+     "hours_before": 2.1
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "无法判定",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|06–09",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "06–09",
+   "window": [
+    "2026-12-21 06:00",
+    "2026-12-21 09:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：6 时 2.3 m/s（MSM）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "morn": null,
+    "pre": {
+     "run_jst": "2026-12-21 03:41",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：9 时 2.5 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 03:41",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：9 时 2.5 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [
+    "道央道 札幌南IC→札幌JCT（下り：名寄方面）通行止め，原因“事故”：12-21 08:55 还没有，12-21 10:25 首次看到，12-21 11:30 最后看到，12-21 12:25 已没有〔重叠：可能〕"
+   ],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "—",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|09–12",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "09–12",
+   "window": [
+    "2026-12-21 09:00",
+    "2026-12-21 12:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：11 时 4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "pre": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [
+    "道央道 札幌南IC→札幌JCT（下り：名寄方面）通行止め，原因“事故”：12-21 08:55 还没有，12-21 10:25 首次看到，12-21 11:30 最后看到，12-21 12:25 已没有〔重叠：确定〕"
+   ],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "无法判定",
+    "pre": "无法判定",
+    "obs": "无法判定"
+   }
+  },
+  {
+   "key": "B|B2|12–15",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "12–15",
+   "window": [
+    "2026-12-21 12:00",
+    "2026-12-21 15:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：12 时 3.9 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "pre": {
+     "run_jst": "2026-12-21 10:07",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：13 时 3.5 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 10:07",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：13 时 3.5 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [
+    "道央道 札幌南IC→札幌JCT（下り：名寄方面）通行止め，原因“事故”：12-21 08:55 还没有，12-21 10:25 首次看到，12-21 11:30 最后看到，12-21 12:25 已没有〔重叠：可能〕"
+   ],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "无法判定",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|15–18",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "15–18",
+   "window": [
+    "2026-12-21 15:00",
+    "2026-12-21 18:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：15 时 3 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "pre": {
+     "run_jst": "2026-12-21 12:50",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：16 时 2.7 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 12:50",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：16 时 2.7 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "无法判定",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|18–21",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "18–21",
+   "window": [
+    "2026-12-21 18:00",
+    "2026-12-21 21:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：18 时 3 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "pre": {
+     "run_jst": "2026-12-21 16:09",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：21 时 2.7 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 16:09",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：21 时 2.7 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "无法判定",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|21–24",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "21–24",
+   "window": [
+    "2026-12-21 21:00",
+    "2026-12-22 00:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-20 21:40",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是惠庭附近的格点：21 时 2.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-21 07:06",
+     "level": "gray",
+     "rules": [],
+     "reason": "缺少数据：偏旧的数据（MSM 模式），所以不能给绿色。",
+     "level_wo_r9": "gray"
+    },
+    "pre": {
+     "run_jst": "2026-12-21 20:42",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：多云，局地有雪，有吹雪。这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-21 20:42",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：多云，局地有雪，有吹雪。这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-21 18:52",
+     "hours_before": 2.1
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [
+    "道央道 恵庭IC→千歳恵庭JCT（上り：函館方面）通行止め，原因“火災”：12-21 23:25 还没有，12-22 00:20 首次看到，12-22 01:05 最后看到，12-22 01:55 已没有〔重叠：可能〕"
+   ],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "无法判定",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  }
+ ],
+ "weather_closures_outside_windows": []
+}
