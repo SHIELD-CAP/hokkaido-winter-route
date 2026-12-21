@@ -1,13 +1,13 @@
 {
- "fetched_utc": "2026-12-21T11:25:48.391Z",
- "fetched_jst": "2026-12-21 20:25 JST",
+ "fetched_utc": "2026-12-21T13:42:39.452Z",
+ "fetched_jst": "2026-12-21 22:42 JST",
  "msm": {
   "ok": true,
-  "init_utc": "2026-12-21T06:00:00.000Z"
+  "init_utc": "2026-12-21T09:00:00.000Z"
  },
  "ifs": {
   "ok": true,
-  "init_utc": "2026-12-21T00:00:00.000Z"
+  "init_utc": "2026-12-21T06:00:00.000Z"
  },
  "msm_grid": {
   "ok": true
