@@ -1,0 +1,1104 @@
+{
+ "date": "2026-12-24",
+ "method": "route_score v2（2026-12-16：加实况重放）",
+ "generated_jst": "2026-12-25 05:57",
+ "structure_from": "2026-12-24 22:07",
+ "rows": [
+  {
+   "key": "A|S1",
+   "route": "A",
+   "seg": "S1",
+   "name": "去程高速",
+   "time": "09:00–11:00",
+   "window": [
+    "2026-12-24 09:00",
+    "2026-12-24 11:00"
+   ],
+   "road": "道央道 札幌IC→旭川北IC（往名寄方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "orange",
+     "rules": [
+      "O2",
+      "O9",
+      "O3",
+      "O4"
+     ],
+     "reason": "［其他］气象厅危险度时间序列：札幌、江别、岩见泽、三笠、美呗、奈井江、砂川、泷川、深川、鹰栖、旭川24日09–12时着雪（电线、树木积雪）达到注意报的标准。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O2",
+      "O3"
+     ],
+     "reason": "［其他］气象厅对札幌、江别、岩见泽、三笠、美呗、奈井江、砂川、泷川、深川、鹰栖、旭川发布了着雪注意报（电线、树木积雪），目前有效，按危险度时间序列这个时段在它管的时间里。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O2",
+      "O3"
+     ],
+     "reason": "［其他］气象厅对札幌、江别、岩见泽、三笠、美呗、奈井江、砂川、泷川、深川、鹰栖、旭川发布了着雪注意报（电线、树木积雪），目前有效，按危险度时间序列这个时段在它管的时间里。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O2",
+      "O3"
+     ],
+     "reason": "［其他］气象厅对札幌、江别、岩见泽、三笠、美呗、奈井江、砂川、泷川、深川、鹰栖、旭川发布了着雪注意报（电线、树木积雪），目前有效，按危险度时间序列这个时段在它管的时间里。",
+     "level_wo_r9": "orange",
+     "replay_at": null,
+     "r9_dropped": false
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-23 15:53",
+     "hours_before": 17.1
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": {
+    "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
+    "at_start": null,
+    "at_start_obs": "08:50",
+    "at_start_why": "",
+    "missing_steps": 0,
+    "runs": []
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "A|S2",
+   "route": "A",
+   "seg": "S2",
+   "name": "旭川—美瑛—白金",
+   "time": "11:00–17:00",
+   "window": [
+    "2026-12-24 11:00",
+    "2026-12-24 17:00"
+   ],
+   "road": "旭川—美瑛—白金走一般道，仓库里没有一般道的封路数据",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "orange",
+     "rules": [
+      "O2"
+     ],
+     "reason": "［其他］气象厅危险度时间序列：旭川、东神乐、东川、美瑛24日09–12时着雪（电线、树木积雪）达到注意报的标准。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O2",
+      "O3"
+     ],
+     "reason": "［其他］气象厅对旭川、东神乐、东川、美瑛发布了着雪注意报（电线、树木积雪），目前有效，按危险度时间序列这个时段在它管的时间里。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-24 09:46",
+     "level": "orange",
+     "rules": [
+      "O2",
+      "O3"
+     ],
+     "reason": "［其他］气象厅对旭川、东神乐、东川、美瑛发布了着雪注意报（电线、树木积雪），目前有效，按危险度时间序列这个时段在它管的时间里。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 09:46",
+     "level": "orange",
+     "rules": [
+      "O2",
+      "O3"
+     ],
+     "reason": "［其他］气象厅对旭川、东神乐、东川、美瑛发布了着雪注意报（电线、树木积雪），目前有效，按危险度时间序列这个时段在它管的时间里。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-23 18:46",
+     "hours_before": 16.2
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "无自动封路数据",
+    "morn": "无自动封路数据",
+    "pre": "无自动封路数据",
+    "obs": "无自动封路数据"
+   }
+  },
+  {
+   "key": "A|S3",
+   "route": "A",
+   "seg": "S3",
+   "name": "回程山路（天黑）",
+   "time": "17:00–19:00",
+   "window": [
+    "2026-12-24 17:00",
+    "2026-12-24 19:00"
+   ],
+   "road": "回程山路走道道 353、国道 237、道道 135、国道 452，仓库里没有一般道的封路数据",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "orange",
+     "rules": [
+      "O7"
+     ],
+     "reason": "［结冰］回程山路天黑、没有备用路：数值模式算出有雪并且气温在 −3 ℃ 以下（白金（青池）附近格点 19 时 −6.7 ℃，MSM、ECMWF）。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O2",
+      "O7"
+     ],
+     "reason": "［其他］气象厅对芦别、三笠发布了着雪注意报（电线、树木积雪），目前有效。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-24 15:53",
+     "level": "orange",
+     "rules": [
+      "O7"
+     ],
+     "reason": "［结冰］回程山路天黑、没有备用路：数值模式算出有雪并且气温在 −3 ℃ 以下（白金（青池）附近格点 19 时 −6.5 ℃，MSM、ECMWF）。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 15:53",
+     "level": "orange",
+     "rules": [
+      "O7"
+     ],
+     "reason": "［结冰］回程山路天黑、没有备用路：数值模式算出有雪并且气温在 −3 ℃ 以下（白金（青池）附近格点 19 时 −6.5 ℃，MSM、ECMWF）。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-17 18:42",
+     "hours_before": 166.3
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "无自动封路数据",
+    "morn": "无自动封路数据",
+    "pre": "无自动封路数据",
+    "obs": "无自动封路数据"
+   }
+  },
+  {
+   "key": "A|S4",
+   "route": "A",
+   "seg": "S4",
+   "name": "回程高速",
+   "time": "19:00–20:00",
+   "window": [
+    "2026-12-24 19:00",
+    "2026-12-24 20:00"
+   ],
+   "road": "道央道 三笠IC→札幌IC（往函館方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 4.8 mm（岩见泽附近格点），雨停后 12 小时内的夜里降到 −1.4 ℃，从 12/24 18:00 前后起路面容易结冰（MSM）。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：江别、札幌24日18–21时最大风速 8 m/s（5 级），6 小时降雪 1 cm。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-24 18:46",
+     "level": "red",
+     "rules": [
+      "R5",
+      "O1"
+     ],
+     "reason": "［大雪］气象厅气象解说信息（12/24 16:18 发布）：石狩地区到26日24时为止，大雪造成的交通受阻，要提高警惕。",
+     "level_wo_r9": "red"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 18:46",
+     "level": "red",
+     "rules": [
+      "R5",
+      "O1"
+     ],
+     "reason": "［大雪］气象厅气象解说信息（12/24 16:18 发布）：石狩地区到26日24时为止，大雪造成的交通受阻，要提高警惕。",
+     "level_wo_r9": "red",
+     "replay_at": null,
+     "r9_dropped": false
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-24 06:31",
+     "hours_before": 12.5
+    },
+    "red": {
+     "since": "2026-12-24 18:46",
+     "hours_before": 0.2
+    }
+   },
+   "weather_closure": "",
+   "replay": {
+    "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
+    "at_start": null,
+    "at_start_obs": "18:50",
+    "at_start_why": "",
+    "missing_steps": 0,
+    "runs": []
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "空报",
+    "obs": "空报"
+   }
+  },
+  {
+   "key": "B|B1|06–09",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "06–09",
+   "window": [
+    "2026-12-24 06:00",
+    "2026-12-24 09:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "orange",
+     "rules": [
+      "O2"
+     ],
+     "reason": "［其他］气象厅危险度时间序列：小樽、札幌24日06–09时着雪（电线、树木积雪）达到注意报的标准。",
+     "level_wo_r9": "orange"
+    },
+    "morn": null,
+    "pre": {
+     "run_jst": "2026-12-24 03:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：8 时 6.3 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 03:42",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：8 时 6.3 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "—",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|09–12",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "09–12",
+   "window": [
+    "2026-12-24 09:00",
+    "2026-12-24 12:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "orange",
+     "rules": [
+      "O2",
+      "O4"
+     ],
+     "reason": "［其他］气象厅危险度时间序列：小樽、札幌24日09–12时着雪（电线、树木积雪）达到注意报的标准。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅对小樽发布了风雪注意报，目前有效。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅对小樽发布了风雪注意报，目前有效。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅对小樽发布了风雪注意报，目前有效。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-23 18:46",
+     "hours_before": 14.2
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|12–15",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "12–15",
+   "window": [
+    "2026-12-24 12:00",
+    "2026-12-24 15:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：小樽24日12–15时最大风速 8 m/s（5 级），6 小时降雪 2 cm。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2"
+     ],
+     "reason": "［吹雪］气象厅对小樽发布了风雪注意报，目前有效。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-24 09:46",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅对小樽发布了风雪注意报，目前有效。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 09:46",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅对小樽发布了风雪注意报，目前有效。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-23 15:53",
+     "hours_before": 20.1
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|15–18",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "15–18",
+   "window": [
+    "2026-12-24 15:00",
+    "2026-12-24 18:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：小樽24日15–18时最大风速 8 m/s（5 级），6 小时降雪 3 cm。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2"
+     ],
+     "reason": "［吹雪］气象厅对小樽发布了风雪注意报，目前有效。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-24 12:44",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：小樽、札幌24日15–18时最大风速 8 m/s（5 级），6 小时降雪 3 cm。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 12:44",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：小樽、札幌24日15–18时最大风速 8 m/s（5 级），6 小时降雪 3 cm。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-22 18:45",
+     "hours_before": 44.2
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|18–21",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "18–21",
+   "window": [
+    "2026-12-24 18:00",
+    "2026-12-24 21:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O3"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：小樽24日18–21时最大风速 8 m/s（5 级），6 小时降雪 2 cm。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "reason": "［吹雪］气象厅对小樽发布了风雪注意报，目前有效。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-24 15:53",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：小樽、札幌24日18–21时最大风速 8 m/s（5 级），6 小时降雪 2 cm。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 15:53",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：小樽、札幌24日18–21时最大风速 8 m/s（5 级），6 小时降雪 2 cm。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-22 12:44",
+     "hours_before": 53.3
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|21–24",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "21–24",
+   "window": [
+    "2026-12-24 21:00",
+    "2026-12-25 00:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O3"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：小樽24日21–24时最大风速 8 m/s（5 级），6 小时降雪 2 cm。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "reason": "［吹雪］气象厅对小樽发布了风雪注意报，目前有效。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-24 20:41",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O3"
+     ],
+     "reason": "［吹雪］气象厅对小樽发布了风雪注意报，目前有效。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 20:41",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O3"
+     ],
+     "reason": "［吹雪］气象厅对小樽发布了风雪注意报，目前有效。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-23 09:47",
+     "hours_before": 35.2
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|06–09",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "06–09",
+   "window": [
+    "2026-12-24 06:00",
+    "2026-12-24 09:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "orange",
+     "rules": [
+      "O2"
+     ],
+     "reason": "［其他］气象厅危险度时间序列：札幌、北广岛、惠庭、千岁24日06–09时着雪（电线、树木积雪）达到注意报的标准。",
+     "level_wo_r9": "orange"
+    },
+    "morn": null,
+    "pre": {
+     "run_jst": "2026-12-24 03:42",
+     "level": "orange",
+     "rules": [
+      "O2"
+     ],
+     "reason": "［其他］气象厅对札幌、北广岛、惠庭、千岁发布了着雪注意报（电线、树木积雪），目前有效，按危险度时间序列这个时段在它管的时间里。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 03:42",
+     "level": "orange",
+     "rules": [
+      "O2"
+     ],
+     "reason": "［其他］气象厅对札幌、北广岛、惠庭、千岁发布了着雪注意报（电线、树木积雪），目前有效，按危险度时间序列这个时段在它管的时间里。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-23 18:46",
+     "hours_before": 11.2
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "—",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|09–12",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "09–12",
+   "window": [
+    "2026-12-24 09:00",
+    "2026-12-24 12:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "orange",
+     "rules": [
+      "O2",
+      "O4"
+     ],
+     "reason": "［其他］气象厅危险度时间序列：札幌、北广岛、惠庭、千岁24日09–12时着雪（电线、树木积雪）达到注意报的标准。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：北广岛、惠庭、千岁24日09–12时最大风速 8 m/s（5 级），6 小时降雪 2 cm。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：北广岛、惠庭、千岁24日09–12时最大风速 8 m/s（5 级），6 小时降雪 2 cm。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：北广岛、惠庭、千岁24日09–12时最大风速 8 m/s（5 级），6 小时降雪 2 cm。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-23 18:46",
+     "hours_before": 14.2
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|12–15",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "12–15",
+   "window": [
+    "2026-12-24 12:00",
+    "2026-12-24 15:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：15 时 5.5 m/s（ECMWF）；推定视程最低约 1.4 km（札幌，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：札幌、北广岛、惠庭、千岁24日12–15时最大风速 10 m/s（5 级），6 小时降雪 2 cm。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-24 09:46",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：13 时 5.8 m/s（ECMWF）；推定视程最低约 1.3 km（北广岛，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 09:46",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：13 时 5.8 m/s（ECMWF）；推定视程最低约 1.3 km（北广岛，ECMWF）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|15–18",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "15–18",
+   "window": [
+    "2026-12-24 15:00",
+    "2026-12-24 18:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：17 时 6.7 m/s（ECMWF）；推定视程最低约 1.6 km（札幌，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：札幌、北广岛、惠庭、千岁24日15–18时最大风速 8 m/s（5 级），6 小时降雪 2 cm。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-24 12:44",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是札幌附近的格点：18 时 5.4 m/s（ECMWF）；推定视程最低约 1.8 km（札幌，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 12:44",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是札幌附近的格点：18 时 5.4 m/s（ECMWF）；推定视程最低约 1.8 km（札幌，ECMWF）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|18–21",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "18–21",
+   "window": [
+    "2026-12-24 18:00",
+    "2026-12-24 21:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是札幌附近的格点：19 时 6.2 m/s（ECMWF）；推定视程最低约 2.1 km（札幌，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：札幌、北广岛、惠庭、千岁24日18–21时最大风速 8 m/s（5 级），6 小时降雪 1 cm。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-24 15:53",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：札幌、北广岛、惠庭、千岁24日18–21时最大风速 8 m/s（5 级），6 小时降雪 1 cm。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 15:53",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅危险度时间序列：札幌、北广岛、惠庭、千岁24日18–21时最大风速 8 m/s（5 级），6 小时降雪 1 cm。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-24 06:31",
+     "hours_before": 11.5
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|21–24",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "21–24",
+   "window": [
+    "2026-12-24 21:00",
+    "2026-12-25 00:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-23 21:48",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：21 时 4.5 m/s（ECMWF）；推定视程最低约 4.8 km（札幌，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "morn": {
+     "run_jst": "2026-12-24 07:06",
+     "level": "orange",
+     "rules": [
+      "O2"
+     ],
+     "reason": "［其他］气象厅对札幌、北广岛、惠庭、千岁发布了着雪注意报（电线、树木积雪），目前有效。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-24 20:41",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：多云，局地有雪，有吹雪。这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "obs": {
+     "run_jst": "2026-12-24 20:41",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：多云，局地有雪，有吹雪。这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-24 18:46",
+     "hours_before": 2.2
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "replay": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "result": {
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  }
+ ],
+ "weather_closures_outside_windows": []
+}
