@@ -8,7 +8,7 @@
 'use strict';
 
 const BUILD = '__BUILD__';        // build.py 换成仓库提交号的前 7 位；直接用源码（存档脚本）时保持原样
-const RULES_VERSION = 'v6.5 · 2026-12-16 修订' + (/^__/.test(BUILD) ? '' : ' · 代码 ' + BUILD);
+const RULES_VERSION = 'v6.6 · 2026-12-24 修订' + (/^__/.test(BUILD) ? '' : ' · 代码 ' + BUILD);
 const JMA = 'https://www.jma.go.jp/bosai/';
 const OM = 'https://api.open-meteo.com/v1/forecast';
 const OME = 'https://ensemble-api.open-meteo.com/v1/ensemble';
@@ -514,7 +514,7 @@ function parseTimeExpr(txt, rdMs) {
   const re = new RegExp(`^(引き続き)?\\s*(?:(\\d{1,2})日)?(${TWRE})?(?:から(?:(\\d{1,2})日)?(${TWRE})?)?(にかけて|まで|は|の間)?[、，]?`);
   const m = re.exec(t);
   if (!m || (!m[2] && !m[3] && !m[4] && !m[5])) return null;
-  const [all, cont, d1, t1, d2, t2] = m;
+  const [all, cont, d1, t1, d2, t2, sfx] = m;
   const hasFrom = /から/.test(all);
   let s, e;
   if (hasFrom) {
@@ -525,8 +525,13 @@ function parseTimeExpr(txt, rdMs) {
     e = dayMs(rdMs, day2, t2 ? TW[t2][1] : 24);
   } else {
     if (!d1) return null;
-    s = rdMs;
-    e = dayMs(rdMs, +d1, t1 ? TW[t1][1] : 24);
+    if (sfx === 'は' || sfx === 'の間') {   // “26日は”“26日夜は”说的是那一天（那一段），不是“从现在到那一天”（2026-12-24 改）
+      s = dayMs(rdMs, +d1, t1 ? TW[t1][0] : 0);
+      e = dayMs(rdMs, +d1, t1 ? TW[t1][1] : 24);
+    } else {
+      s = rdMs;
+      e = dayMs(rdMs, +d1, t1 ? TW[t1][1] : 24);
+    }
   }
   if (!(e > s)) return null;
   return { s, e, len: all.length, cont: !!cont };
@@ -558,7 +563,17 @@ function parseBulletin(json) {
   const head = json.headlineText.replace(/\s+/g, '');
   const allAreas = (json.headlineInfo || []).flatMap(h => (h.areas || []).flatMap(a => (a.area || []).map(z => z.code)));
   const out = { rd, head, sentences: [], parsedAll: true };
+  // 一句里有两个要求时（“…に警戒し、…に十分注意してください”），拆成两句分别读；后一句没写地区，就沿用前一句的地区（2026-12-24 改）
+  const clauses = [];
   head.split('。').map(x => x.trim()).filter(Boolean).forEach(sen => {
+    const parts = [], vre = /に(?:十分に?|厳重に)?(?:注意|警戒)し、/g;
+    let from = 0, mm;
+    while ((mm = vre.exec(sen))) { parts.push(sen.slice(from, mm.index + mm[0].length - 2)); from = mm.index + mm[0].length; }
+    parts.push(sen.slice(from));
+    const am = /^(?:また、)?((?:引き続き、?)?[^、。]*?(?:地方|側|部)(?:の(?:陸上|海上|沿岸部?))?では、?)/.exec(parts[0]);
+    parts.forEach((x, i) => clauses.push(i > 0 && am && !/では/.test(x) ? am[1] + x : x));
+  });
+  clauses.forEach(sen => {
     let body = sen.replace(/^また、/, '');
     const vm = /に(十分に?|厳重に)?(注意|警戒)(?:してください|し)?$/.exec(body) || /に(十分に?|厳重に)?(注意|警戒)してください/.exec(body);
     if (!vm) { out.parsedAll = false; out.sentences.push({ raw: sen, ok: false }); return; }
@@ -566,9 +581,9 @@ function parseBulletin(json) {
     body = body.slice(0, vm.index);
     // 一句里可能有几个“〇〇では”
     const chunks = [];
-    const areaRe = /([^、。]*?(?:地方|側|部))では、?/g;
+    const areaRe = /([^、。]*?(?:地方|側|部))(?:の(陸上|海上|沿岸部?))?では、?/g;   // “日本海側南部の陸上では”这种写法也认（2026-12-24 改）
     let m, last = null;
-    while ((m = areaRe.exec(body))) { if (last) last.text = body.slice(last.end, m.index); last = { area: m[1], end: areaRe.lastIndex }; chunks.push(last); }
+    while ((m = areaRe.exec(body))) { if (last) last.text = body.slice(last.end, m.index); last = { area: m[1], where: m[2] || '', end: areaRe.lastIndex }; chunks.push(last); }
     if (last) last.text = body.slice(last.end); else chunks.push({ area: '', text: body });
     for (const c of chunks) {
       let codes = null, broad = false;
@@ -588,13 +603,33 @@ function parseBulletin(json) {
         groups.push({ s: t ? t.s : null, e: t ? t.e : null, hz, ja: gt, zh: (t ? rangeZh(t.s, t.e, rd) + '，' : '') + (hz.length ? hazardsZh(hz) : '（这部分没能自动翻译）') });
       });
       const areaZh = /北海道地方/.test(an) ? '北海道全境' : an ? bulAreaZh(an) : (codes && codes.length ? codes.map(x => SUB[x].replace('地区', '')).join('、') + '地区' : '');
-      out.sentences.push({ ok: true, verb, areaJa: c.area, areaZh, codes, broad, all: /北海道地方/.test(an), groups });
+      const whereZh = c.where === '陸上' ? '陆上' : c.where === '海上' ? '海上' : c.where ? '沿岸' : '';
+      out.sentences.push({ ok: true, verb, areaJa: c.area + (c.where ? 'の' + c.where : ''), areaZh: areaZh + whereZh, codes, broad, sea: c.where === '海上', all: /北海道地方/.test(an), groups });
     }
   });
   out.zh = out.sentences.map(sn => {
     if (!sn.ok) return '（有一句没能自动翻译，请看原文）';
     return `${sn.areaZh ? sn.areaZh + '：' : ''}${sn.groups.map(g => g.zh).join('；')}，${VERB_ZH[sn.verb]}`;
   }).join('。') + '。';
+  out.snow24 = parseSnow24(json.commentText, rd);   // 2026-12-24 加：极端暴雪（K2）要看石狩、后志的 24 小时预想降雪
+  return out;
+}
+/* 解说信息“［雪の予想］”一段：“25日18時から26日18時までに予想される24時間降雪量は多い所で、石狩地方 50センチ……”
+ * 返回 [{ s, e, by: { 石狩地方: 50, 後志地方: 50, ... } }]；没有这一段时返回空数组，没有正文（commentText）时返回 null。 */
+function parseSnow24(ct, rd) {
+  if (typeof ct !== 'string') return null;
+  const t = ZEN(ct).replace(/<br\s*\/?>/g, '\n');
+  const out = [], re = /(\d{1,2})日(\d{1,2})時から(\d{1,2})日(\d{1,2})時までに予想される24時間降雪量は、?多い所で、?/g;
+  let m;
+  while ((m = re.exec(t))) {
+    const by = {};
+    for (const ln of t.slice(re.lastIndex).split('\n').slice(1)) {
+      const x = /^[\s\u3000]*([^\s\u3000\d]+?)[\s\u3000]+(\d+)センチ/.exec(ln);
+      if (!x) break;
+      by[x[1]] = +x[2];
+    }
+    if (Object.keys(by).length) out.push({ s: dayMs(rd, +m[1], +m[2]), e: dayMs(rd, +m[3], +m[4]), by });
+  }
   return out;
 }
 
@@ -1008,6 +1043,10 @@ function evalWindow(ctx, route, seg, ds, offset, opts) {
         if (!(g.s < we && g.e > ws)) return;
         const vZh = VERB_ZH[sn.verb] || '要注意';
         const k = b.eventId + '|' + si + '|' + gi;
+        if (sn.sea) {   // 只说海上的分句只写进提醒（2026-12-24 加）
+          if (snowy) notes.push({ key: 'bs|' + k, text: `气象厅气象解说信息（${fmtMD(b.rd)} 发布）：${sn.areaZh}${g.zh}，${vZh}。只说海上，本页不计等级。` });
+          return;
+        }
         if (sn.broad) {
           if (snowy) notes.push({ key: 'bb|' + k, text: `气象厅气象解说信息（${fmtMD(b.rd)} 发布）：${sn.areaZh}${g.zh}，${vZh}。“${sn.areaZh.replace(/^北海道/, '')}”具体包括哪些地区，本页没有核实，所以不计等级，请自己判断是否包括本段。` });
           return;
@@ -1487,10 +1526,28 @@ function evalWindow(ctx, route, seg, ds, offset, opts) {
       else add(mkReason('orange', 'R7o', `${h.where}：出现${h.item}天气的可能性为“高”，但本段没有橙级佐证（气象厅给了“高”，本段没有佐证），所以判橙，可能升级。`, h.src, `${h.where}出现${h.item}天气的可能性为“高”（本段没有佐证）`, { rt: h.rt, dk: 'p7o|' + h.where + h.item }));
     });
   }
-  // K2(2) 只满足一半：可能升到⬛
-  if (kModel) {
-    const offHalf = official.includes('早期注意信息［高］') || official.includes('大雪警报') || official.includes('暴风雪警报');
-    if (offHalf) add(mkReason('red', 'K2', `可能升到“交通瘫痪”：气象厅有［高］或大雪警报，MSM 也算出 ${kModel.pn}附近 12 小时 ${f1(kModel.v12)} mm、24 小时 ${f1(kModel.v24)} mm（0 ℃ 以下）。还要看气象厅写的 24 小时预想降雪是否到 50 cm，本页没有读这一项，所以先判红。`, mSrc(['MSM']), `MSM 降水达到极端暴雪线，气象厅也有信号`, { rt: '大雪', model: true, dk: 'model|k2' }));
+  // K2(2) 极端暴雪：官方那一半＝早期注意信息［高］或大雪、暴风雪警报，并且气象解说信息写石狩或后志 24 小时预想降雪 50 cm 以上（预想的时段和本格重叠）；
+  // 模式那一半＝MSM 在机场线 12 小时 30 mm 或 24 小时 35 mm 以上（0 ℃ 以下）。两半都到判⬛（2026-12-24 起本页读 24 小时预想降雪）。
+  if (seg.black) {
+    const offSig = official.includes('早期注意信息［高］') || official.includes('大雪警报') || official.includes('暴风雪警报');
+    let s50 = null, sKnown = false;
+    for (const b of ctx.bulletins) {
+      if (!b.body || !b.body.snow24 || !b.routes.includes(route.id)) continue;
+      for (const w of b.body.snow24) {
+        const vi = w.by['石狩地方'], vs = w.by['後志地方'];
+        if (vi == null && vs == null) continue;
+        if (!(w.s < we && w.e > ws)) continue;
+        sKnown = true;
+        const v = Math.max(vi || 0, vs || 0);
+        if (v >= 50 && (!s50 || v > s50.v)) s50 = { v, rd: b.rd, w, area: (vi || 0) >= (vs || 0) ? '石狩地方' : '后志地方' };
+      }
+    }
+    const snowTxt = s50 ? `气象解说信息（${fmtMD(s50.rd)} 发布）写${s50.area}${rangeZh(s50.w.s, s50.w.e, s50.rd)}的 24 小时预想降雪多的地方有 ${s50.v} cm` : '';
+    const mTxt = kModel ? `MSM 算出 ${kModel.pn}附近 12 小时 ${f1(kModel.v12)} mm、24 小时 ${f1(kModel.v24)} mm（0 ℃ 以下）` : '';
+    if (offSig && kModel && s50) add(mkReason('black', 'K2', `交通瘫痪（极端暴雪）：气象厅有［高］或大雪警报；${snowTxt}；${mTxt}。`, mSrc(['MSM']) + '；气象厅气象解说信息', `极端暴雪：气象厅预想 24 小时 ${s50.v} cm，MSM 也到线`, { rt: '大雪', model: true, dk: 'model|k2b' }));
+    else if (offSig && kModel && !sKnown) add(mkReason('red', 'K2', `可能升到“交通瘫痪”：气象厅有［高］或大雪警报，${mTxt}。还要看气象厅写的 24 小时预想降雪是否到 50 cm，现有的气象解说信息里没写石狩、后志的 24 小时预想降雪，所以先判红。`, mSrc(['MSM']), `MSM 降水达到极端暴雪线，气象厅也有信号`, { rt: '大雪', model: true, dk: 'model|k2' }));
+    else if (offSig && kModel) notes.push({ key: 'k2n', text: `${mTxt}，到了极端暴雪（⬛）的模式线；但气象解说信息写的石狩、后志 24 小时预想降雪不到 50 cm，所以不升到“交通瘫痪”。` });
+    else if (offSig && s50 && offset <= 2) notes.push({ key: 'k2o', text: `极端暴雪（⬛）的气象厅那一半已经满足：气象厅有［高］或大雪警报，${snowTxt}。模式那一半（MSM 在机场线 12 小时 30 mm 或 24 小时 35 mm 以上）还没到，所以不升⬛；之后几轮 MSM 到线时，本页会改判。` });
   }
 
   /* 8. 集合预报（第 4 天起，只写数，最多判橙） */
@@ -2070,7 +2127,7 @@ const RULES_TEXT = [
   '每条路线按固定时段判定。一日游分四段：去程高速 09–11 时、旭川—美瑛—白金 11–17 时、回程山路 17–19 时、回程高速 19–20 时。机场线分札樽道段和道央道段，各按 06–09、09–12、12–15、15–18、18–21、21–24 时判定，00–06 时不判定。当天的等级取各段（各格）里最严重的一个。',
   '总的原则：北海道冬天下雪是常态，不因为下雪就判不宜出行。判红、判黑必须有本段、本时段的证据；整片地区的信号（早期注意信息、不分时段的预报文字）单独出现时最多判橙。只有风、没有雪不计等级，写进提醒（平均风 18 m/s、没有雪也不判红）；只有预报写陆上风“非常に強く”（平均 20 m/s 以上）或有暴风警报时判橙，类型写“只有风”。第 4 天起最高判橙（例外两个，都见下：早期注意信息“高”加模式佐证；一日游去程、回程高速的雪带，第 4～6 天可判红），写“可能升级”。',
   '下面说到的词：早期注意信息（日文：早期注意情報）是气象厅对今后 5 天内出现警报级天气的可能性给出的“高”“中”；注意报（日文：注意報）是比警报低一级的提醒；危险度时间序列是气象厅按 3 小时一格、到市町给出的风、雪预报值和达到注意报、警报标准的时段，是预报员订正过的数；地域时序预报（日文：地域時系列予報）是气象厅按细分地区、3 小时一格给出的天气和风速范围；气象解说信息（日文：気象解説情報）是气象台在大雪、暴风雪过程前后发布的说明；MSM 是日本气象厅的中尺度模式（约 5 公里一格，算到约 78 小时后）；ECMWF 是欧洲中期天气预报中心，IFS 是它的全球模式；GSM 是日本气象厅的全球模式；集合预报是同一个模式用略有不同的初始条件算 51 遍。风力等级按蒲福风级：5 级 8.0–10.7 m/s，6 级 10.8–13.8 m/s，7 级 13.9–17.1 m/s。',
-  '⬛ 交通瘫痪（只用于札幌、小樽、千岁一线）：① 预报文字写本段地区陆上风“非常に強く”（平均 20 m/s 以上）并且和雪在同一段时间，或写到“猛ふぶき”（猛烈吹雪）；或地域时序预报的风速范围下限 20 m/s 以上并且天气是雪。② 大雪特别警报、暴风雪特别警报。③ 机场线前一个时段是⬛，这个时段至少判🔴（高速封闭要等 NEXCO 公告解除；前一个时段已经过去的，用现在取到的数据对那个时段另算一次，不是它过点那一刻页面显示的等级，页面上仍显示“已过”）。早期注意信息“高”或大雪警报，加上 MSM 在机场线 12 小时降水 30 mm 或 24 小时 35 mm 以上（0 ℃ 以下）时，本页只判🔴并写“可能升到⬛”：还要核对气象厅写的 24 小时预想降雪量，本页没有读这一项。',
+  '⬛ 交通瘫痪（只用于札幌、小樽、千岁一线）：① 预报文字写本段地区陆上风“非常に強く”（平均 20 m/s 以上）并且和雪在同一段时间，或写到“猛ふぶき”（猛烈吹雪）；或地域时序预报的风速范围下限 20 m/s 以上并且天气是雪。② 大雪特别警报、暴风雪特别警报。③ 机场线前一个时段是⬛，这个时段至少判🔴（高速封闭要等 NEXCO 公告解除；前一个时段已经过去的，用现在取到的数据对那个时段另算一次，不是它过点那一刻页面显示的等级，页面上仍显示“已过”）。早期注意信息“高”或大雪、暴风雪警报，加上气象解说信息写石狩或后志 24 小时预想降雪 50 cm 以上（预想的时段和本格重叠），再加上 MSM 在机场线 12 小时降水 30 mm 或 24 小时 35 mm 以上（0 ℃ 以下），判⬛。只差 MSM 这一半时写进提醒，不升⬛；气象解说信息里没写石狩、后志的 24 小时预想降雪时，有“高”或警报、MSM 也到线，只判🔴并写“可能升到⬛”（2026-12-24 起本页读 24 小时预想降雪）。',
   '🔴 不宜出行：① 本段沿线的市、町现在有暴风雪警报或大雪警报（只算今天；按危险度时间序列看它管哪几个小时，本时段不在里面的不计等级、写进提醒；时间序列认不出、或比这份警报发布得早时按“目前有效”算）；危险度时间序列在本段时段内雪达到警报标准，或风达到警报标准并且有雪。② 风加雪，红线 14 m/s，只用气象厅订正过的数：危险度时间序列的最大风速 14 m/s 以上，同一格或相邻一格 6 小时降雪 3 cm 以上，气温 0 ℃ 以下；或地域时序预报的风速范围下限 15 m/s 以上并且天气是雪；或预报文字本段地区陆上风“強く”（平均 15 m/s 以上）并且和雪在同一段时间（“海上 では”不算）。③ 推定视程（见下）不到 200 m，并且气象厅对本段、本时段有信号：大雪、风雪注意报或大雪、暴风雪警报，危险度时间序列本格或前后一格达到注意报标准，早期注意信息“高”，或气象解说信息点名本段地区、本时段的大雪或吹雪；没有这些信号的降为🟠。④ 雪量：危险度时间序列的 6 小时降雪相加，札幌、江别、北广岛、惠庭、千岁 6 小时 20 cm、12 小时 30 cm 或 24 小时 40 cm 以上；小樽、岩见泽、美呗、砂川、泷川、深川、芦别、三笠 12 小时 40 cm 或 24 小时 50 cm 以上；旭川、美瑛、富良野、上富良野、东川 12 小时 40 cm 以上；或数值模式（MSM 或 ECMWF，任一个）在本段格点 0 ℃ 以下的降水 12 小时 22 mm 或 24 小时 28 mm 以上。⑤ 气象解说信息对本段地区、本时段的大雪、暴风雪、吹雪、吹积或它们造成的交通受阻要求“警戒”。⑥ 早期注意信息“高”，并且本段有橙色一级的佐证（风加雪、雪量或注意报）。',
   '🟠 要注意：① 吹雪：推定视程不到 500 m；危险度时间序列或模式显示高速平均风 8 m/s 以上并有雪（湿雪也算），回程山路、美瑛一段 10 m/s 以上并有雪；地域时序预报风速“10–14 m/s”并且天气是雪；预报文字陆上风“やや強く”（稍强，10–15 m/s）并且有雪，或预报写“ふぶく”“吹雪”，或写到“暴風雪”（预报文字不分时段，写到暴风雪也最多判橙，一周预报的“暴风雪”同样最多判橙；“やや強く”“ふぶく”还要地域时序预报或危险度时间序列同一时段也有雪，否则只写进提醒）；风雪注意报管着本时段（看法同🔴①）。② 雪量：札幌一线 12 小时 20 cm 或 24 小时 25 cm 以上，小樽和空知各市 12 小时 30 cm 以上，上川各市町 12 小时 25 cm 以上，回程山路 12 小时 20 cm 以上（都按危险度时间序列的 6 小时降雪相加）；数值模式（MSM 或 ECMWF，任一个）12 小时 0 ℃ 以下的降水 15 mm 以上；大雪、着雪注意报管着本时段（看法同🔴①），或危险度时间序列雪、着雪达到注意报标准；回程山路另算雪崩注意报。③ 结冰：之前 48 小时降雨 5 mm 以上、之后降到 −3 ℃ 以下，或雨停后 12 小时内的夜间到清晨降到 0 ℃ 以下、并且路面有水（这场雨 3 mm 以上，或当天沿线 AMeDAS 积雪化掉 5 cm 以上）；从降到冰点起到第二天 10 时判橙，之后只在 18 时到次日 9 时继续判橙，直到白天回到 3 ℃ 以上，或又下了 5 cm 以上的新雪。④ 雨雪转换：预报写“雨後雪”“雨か雪”“みぞれ”，或地域时序预报写“雨または雪”，并且这段时间气温在 −1～2 ℃；预报文字这一条还要地域时序预报或危险度时间序列同一时段也有雪（雨夹雪也算）。⑤ 早期注意信息“中”（风一项要本段有雪，并且预报的风有“やや強く”以上，或本段风雪到了橙线）。⑥ 气象解说信息对本段要求“注意”“充分注意”；回程山路另算雪崩。⑦ 回程山路（17–19 时天黑、没有备用路）：模式算出有雪并且气温 −3 ℃ 以下。⑧ 本来够红、但只来自一个模式而气象厅和另一个模式都不支持，或推定视程不到 200 m 但气象厅没有对应信号，或落在第 4 天以后：降为橙。⑨ 机场线前一个时段不宜出行（封闭解除常比天气好转晚；前一个时段已经过去的同样算，看法同⬛③）。',
   '雪带和当天实况（2026-11-25 加，用于一日游的去程、回程高速；2026-11-27 起雪带也用于机场线的道央道段；看的是降水毫米数，不是风）：🔴 ⑦ 雪带：MSM 在道央道沿线格点任一个，0.5 ℃ 以下的降水 3 小时合计 7 mm（大约积雪 7–11 cm）或 6 小时合计 10 mm 以上，并且气象厅在同一段时间里有雪的信号（危险度时间序列雪达到注意报标准，大雪、风雪注意报或警报，或预报写这时有雪；早期注意信息的“中”不算）；没有雪的信号降为🟠。取数的时间窗：去程看前一天 18 时到当天 11 时，因为封路常常是前一晚或凌晨的雪带造成、一直封到上午的；回程看当天 15–20 时，只算 3 小时合计（2026-11-29 改，原来是 05–20 时）：上午的雪带引起的封路，下午往往已经解除（2026-11-25 江别东 IC—美呗 IC 09:20 封、15:30 解除），按路段分开回测，05–20 时判红的 9 天里只有 2 天回程 19–20 时真封着，15–20 时判红 4 天、判橙以上 8 天，都不到原来的一半，少接住的是 2025-12-04（红变橙）和 2026-02-09（橙变绿）两天。去程看札幌、江别东 IC、江别东 IC 与岩见泽 IC 之间、岩见泽、三笠 IC、美呗 IC、奈井江砂川 IC、砂川与泷川之间、深川九个格点，回程只看三笠 IC 到札幌这五个。🟠 ⑩ 雪带预警：同样的格点 3 小时 4.5 mm 或 6 小时 6 mm 以上。雪带的依据写出量和红线，以及最近几轮 MSM 各自的量和几轮越线（GitHub 上每 3 小时用本页同一个程序算一次存下）；判红、判橙只看最新一轮。MSM 每 3 小时起算一轮，日本时间 9 时、21 时起算的两轮算 78 小时，其余六轮只算 39 小时（气象厅的规格）；短的一轮算不到的小时，Open-Meteo 用最近一轮长预报的数补上，这样的一轮不是新的计算，所以“几轮越线”只数算得到整个时间窗的轮次（2026-12-02 改：原来把补上的也算成一轮，同一份长预报会被数好几次）。🔴 ⑧ 当天实况：只用于今天、开始时刻在最新观测之后 8 小时以内的高速时段。沿线 AMeDAS（去程：札幌、江别、岩见泽、美呗、泷川、深川；回程：札幌、江别、岩见泽）任一站过去 3 小时降水 5 mm 以上，并且这 3 小时气温都在 0.5 ℃ 以下；或过去 3 小时降雪 6 cm 以上，并且岩见泽或札幌最近 1 小时的 10 分钟视程有 2 次以上不到 500 m。只有降雪 6 cm 以上判🟠（⑪）。达到上面的线时，离时段开始 3 小时以内（或时段已经开始）判🔴；离开始还有 3–8 小时判🟠，到 3 小时以内仍然达到再判🔴（2026-12-16 改：只用岩见泽、札幌两站逐时值的近似回测，176 天里离开始 3 小时以内亮的 21 次，有 10 次那段高速在那个时段真封着；只在开始前 3–8 小时亮的 15 次，只有 3 次）。今天、明天的高速段因大雪或吹雪判🟠时，提醒里写明判🟠时高速也可能封路（2026-12-14 道央道因吹雪封路，本页事前只判了🟠）。实况优先：今天已经开始或 3 小时内开始的时段，如果沿线 AMeDAS 都是 1 ℃ 以上的雨或没下（1 小时降雪大于 0、或视程不到 1000 m 的站不算没下：干雪常记 0.0 mm）、风不到 8 m/s，MSM 接下来 3 小时也不转雪，危险度时间序列报的雪、风雪和着雪注意报就不计等级。为什么看毫米数：2026-11-25 道央道江别东 IC—美呗 IC 封路时，岩见泽平均风只有 2–8 m/s，雪带宽二三十公里，按风和推定视程的规则都只到橙；按厘米数算，札幌一冬有二十天 3 小时降雪 8 cm 以上，按毫米数算 3 小时 6 mm 以上只有十三天，其中九天附近的高速封了路。门槛和时间窗是用 2025–26 冬季加 2026 年 11 月逐日核对过封路的 176 天回测定的（前一天的 MSM 达到这条门槛的 32 天里，21 天道央道札幌—旭川段封了路；没达到的 144 天里只有 11 天封路），数据、脚本和结果公开在 GitHub 仓库 SHIELD-CAP/hokkaido-winter-route。',
