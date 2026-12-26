@@ -1503,17 +1503,17 @@ function evalWindow(ctx, route, seg, ds, offset, opts) {
     else {
       const red = e.v > FAR_BAND.red.e && g.v > FAR_BAND.red.g, org = e.v > FAR_BAND.org.e && g.v > FAR_BAND.org.g;
       const nm = id => PT[id].name + (/[A-Za-z0-9]$/.test(PT[id].name) ? ' ' : '');   // “札幌 JCT 附近”：拉丁字母结尾的名字后面空一格
-      const where = `ECMWF 最多的一格在${nm(e.id)}附近（${f1(e.v)} mm），GSM 最多的一格在${nm(g.id)}附近（${f1(g.v)} mm）`;
-      const vals = `${where}（红线 ECMWF ${FAR_BAND.red.e}、GSM ${FAR_BAND.red.g} mm，橙线 ${FAR_BAND.org.e}、${FAR_BAND.org.g} mm）`;
+      const where = `ECMWF 最多的一格在${nm(e.id)}附近，${f1(e.v)} mm；GSM 最多的一格在${nm(g.id)}附近，${f1(g.v)} mm`;
+      const vals = `${where}。红线是 ECMWF ${FAR_BAND.red.e}、GSM ${FAR_BAND.red.g} mm，橙线 ${FAR_BAND.org.e}、${FAR_BAND.org.g} mm`;
       const what = `第 4～6 天的雪带信号：看本段沿线${nm(farIds[0])}—${nm(farIds[farIds.length - 1])}的 ${farIds.length} 个点这天全天 0.5 ℃ 以下的降水合计，${vals}`;
       const why = '全球模式一格二三十到五十多公里，峰值被摊平，这些数只能用来比哪天多哪天少，不是实际雪量。进入前 3 天后改看 MSM。';
       const src = 'Open-Meteo 提供的 ECMWF（0.25 度版）和气象厅 GSM 格点数值';
-      const shortV = `两家全球模式都报雪多（ECMWF ${f1(e.v)} mm 在${nm(e.id)}附近，GSM ${f1(g.v)} mm 在${nm(g.id)}附近）`;
+      const shortV = `两家全球模式都报雪多：ECMWF ${f1(e.v)} mm 在${nm(e.id)}附近，GSM ${f1(g.v)} mm 在${nm(g.id)}附近`;   // 会被套进结论句的括号里，这里不再加括号
       const wk = farWeekSnow(ctx, ds);
       if (red && wk && wk.snow) add(mkReason('red', 'R8f', `${what}，两家都过红线；气象厅一周预报这天也有雪（${wk.zh}）。${farStatTxt(route, seg, offset, 'red')}${why}`, src, shortV, { dk: 'far|band', model: true, rt: '大雪', allowFar: true }));
       else if (red) add(mkReason('orange', 'O9f', `${what}，两家都过红线，但气象厅一周预报这天${wk ? `没写雪（${wk.zh}）` : '没取到'}，所以判橙。${why}`, src, shortV + '，一周预报没写雪', { dk: 'far|band', model: true, rt: '大雪' }));
       else if (org) add(mkReason('orange', 'O9f', `${what}，两家都过橙线。${farStatTxt(route, seg, offset, 'org')}${why}`, src, shortV, { dk: 'far|band', model: true, rt: '大雪' }));
-      else if (e.v > FAR_BAND.org.e || g.v > FAR_BAND.org.g) notes.push({ key: 'far1|' + route.id + '|' + seg.id + '|' + ds, text: `${seg.name}第 4～6 天的雪带信号：只有一家全球模式报雪多（${where}），两家没有同时到线，不改等级。` });
+      else if (e.v > FAR_BAND.org.e || g.v > FAR_BAND.org.g) notes.push({ key: 'far1|' + route.id + '|' + seg.id + '|' + ds, text: `${seg.name}第 4～6 天的雪带信号：只有一家全球模式报雪多（${where}），两家没有同时到橙线，不改等级。` });
     }
   }
 
