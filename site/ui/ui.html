@@ -77,6 +77,15 @@ ul,ol{padding:0;list-style:none}
 .b-red a,.b-orange a{color:inherit;font-weight:600}
 .b-info{border-left-color:var(--ink3)}
 .b-error{background:var(--gray-t);color:var(--ink);border-color:var(--ink)}
+.notice{border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+.notice>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;font-size:13.5px;line-height:1.45;cursor:pointer}
+.notice>summary::-webkit-details-marker{display:none}
+.notice .nt-btn{margin-left:auto;flex:none;color:var(--link);font-weight:600;white-space:nowrap}
+.notice .nt-btn::after{content:" ▾"}
+.notice[open] .nt-btn::after{content:" ▴"}
+.notice[open] .nt-btn{font-size:0}
+.notice[open] .nt-btn::before{content:"收起";font-size:13.5px}
+.notice-body{display:grid;gap:8px;padding:0 8px 8px}
 .notes{margin-top:12px;padding:9px 12px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:13.5px;line-height:1.55}
 .notes b{display:block;margin-bottom:4px}
 .notes li{margin-left:1.1em;margin-top:4px}
@@ -223,6 +232,8 @@ details.card > summary .muted{font-weight:500;font-size:13px}
 .foot{margin-top:18px;padding:0 4px;font-size:12px;color:var(--ink3);line-height:1.6}
 .foot p{margin-top:4px}
 .foot .long{margin-top:8px;color:var(--ink2)}
+.foot .long>summary{cursor:pointer;color:var(--link);min-height:32px;padding:4px 0}
+.foot .long p{margin-top:4px}
 .foot .made{font-size:13px;color:var(--ink2)}
 
 /* 加载骨架 */
@@ -394,16 +405,29 @@ function renderLoading(){
 }
 
 /* ---------- 横幅 ---------- */
+// 2026-12-27 M：“开头说明尽量压缩掉，或者做得有个简略和详细按钮，不要像现在似的网页上来全屏是开头警告”。
+// 气象厅警报、出错照旧各占一行；气象解说和数据提示合成一行“简略”，点开才是“详细”（打开与否会记住）
 function renderBanners(view){
   const list = arr(view.banners).filter(b => b && b.text);
   if (!list.length) return '';
   const ICON = { red:'🚨', orange:'📄', info:'ℹ️', error:'⛔' }, TAG = { red:'气象厅警报', orange:'提醒', info:'提示', error:'出错' };
-  return `<section class="banners" aria-label="重要提示">` + list.map(b => {
+  const one = b => {
     const k = ICON[b.level] ? b.level : 'info';
     const u = safeUrl(b.url);
     return `<div class="banner b-${k}"><span aria-hidden="true">${ICON[k]}</span>
       <div><span class="b-tag">${esc(b.tag || TAG[k])}</span>${esc(b.text)}${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">查看原文</a>` : ''}</div></div>`;
-  }).join('') + `</section>`;
+  };
+  const top = list.filter(b => b.level === 'red' || b.level === 'error'), rest = list.filter(b => !(b.level === 'red' || b.level === 'error'));
+  let html = `<section class="banners" aria-label="重要提示">` + top.map(one).join('');
+  if (rest.length) {
+    const bul = rest.filter(b => b.kind === 'bulletin'), info = rest.filter(b => b.kind !== 'bulletin');
+    const topics = [...new Set(bul.map(b => ((b.title || '').match(/（([^）]+)）\s*$/) || [])[1]).filter(Boolean).flatMap(x => x.split('、')))].join('、');
+    const parts = [bul.length ? `📄 气象解说 ${bul.length} 份${topics ? '（' + topics + '）' : ''}` : '', info.length ? `ℹ️ 数据提示 ${info.length} 条` : ''].filter(Boolean);
+    const k = 'top-notes';
+    html += `<details class="notice" data-k="${k}" ${detOpen(k, false) ? 'open' : ''}><summary><span>${esc(parts.join(' · '))}</span><span class="nt-btn">详细</span></summary><div class="notice-body">` +
+      info.map(one).join('') + bul.map(one).join('') + `</div></details>`;
+  }
+  return html + `</section>`;
 }
 
 /* ---------- 原值小表 / 依据列表 ---------- */
@@ -411,7 +435,7 @@ function rawBlock(raw){
   const list = arr(raw).filter(r => r && arr(r.rows).length);
   const head = `<p class="note">下面是数值预报模式在附近陆地格点上的计算结果，经 Open-Meteo 取得；没有按海拔修正；降雪量来自模式（ECMWF），或由 Open-Meteo 用降水量和气温换算（MSM），可能与实际相差很大。“时刻”一列是这一小时结束时的数值，降雪、降雨是前一小时的累计；24 表示当天 24 点（次日 0 点）。</p>`;
   if (!list.length) return `<h4 class="sub-h">模式数值</h4>${head}<p class="muted small">这一段没有可用的模式数值。</p>`;
-  return `<h4 class="sub-h">模式数值</h4>${head}` + list.map(r => {
+  return `<details class="more"><summary>模式数值（${list.length} 组，点开看）</summary>${head}` + list.map(r => {
     const rows = arr(r.rows), hasG = rows.some(x => x.g != null);
     return `
     <div class="raw"><div class="raw-h">${esc(r.model || '模式')} · ${esc(r.point || '')}</div>
@@ -420,7 +444,7 @@ function rawBlock(raw){
       <th scope="col">降雪<span class="u">cm/h</span></th><th scope="col">降雨<span class="u">mm/h</span></th><th scope="col">气温<span class="u">℃</span></th>
     </tr></thead><tbody>` +
     rows.map(x => `<tr><td>${fmtNum(x.h)}</td><td>${fmtNum(x.w)}</td>${hasG ? `<td>${fmtNum(x.g)}</td>` : ''}<td>${fmtNum(x.sn)}</td><td>${fmtNum(x.rn)}</td><td>${fmtNum(x.t)}</td></tr>`).join('') +
-    `</tbody></table></div></div>`; }).join('');
+    `</tbody></table></div></div>`; }).join('') + `</details>`;
 }
 function reasonList(reasons, fallbackLevel){
   const list = arr(reasons);
@@ -484,7 +508,7 @@ function renderDayCard(view, day){
       ${day.isToday ? '<span class="tag">今天</span>' : ''}${day.trend ? '<span class="tag tag-dim">趋势</span>' : ''}<span class="credit">${esc(CREDIT)}</span></div>
     <div class="bigchip"><span class="em" aria-hidden="true">${L.emoji}</span><span class="bl">${esc(L.label)}</span>${L.sub ? `<span class="bs">${esc(L.sub)}</span>` : ''}</div>
     ${day.headline ? `<p class="headline">${esc(day.headline)}</p>` : ''}
-    ${view.disclaimerShort ? `<p class="disc">${esc(view.disclaimerShort)}</p>` : ''}
+    ${view.disclaimerShort ? `<p class="disc">${Array.isArray(view.disclaimerShort) ? view.disclaimerShort.map(x => { if (typeof x === 'string') return esc(x); const u = x && (x.u === '#links' ? '#links' : safeUrl(x.u)); return u ? `<a href="${esc(u)}"${u === '#links' ? '' : ' target="_blank" rel="noopener"'}>${esc(x.t || u)}</a>` : esc((x && x.t) || ''); }).join('') : esc(view.disclaimerShort)}</p>` : ''}
     ${reasonList(first, day.level)}
     ${rest.length ? `<details class="more" data-k="${esc(dk)}" ${detOpen(dk, false) ? 'open' : ''}><summary>还有 ${rest.length} 条依据</summary>${reasonList(rest, day.level)}</details>` : ''}
     ${notes.length ? `<div class="notes"><b>提醒（不影响等级）</b><ul>${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
@@ -583,7 +607,7 @@ function renderRoutes(view){
   if (!days.length) return out + `<section class="card"><p class="muted">这条路线暂时没有逐日结果。</p></section></div>`;
   const { day, index } = pickDay(route, days);
   const dk = dayKey(day, index);
-  out += renderStrip(days, index) + renderDayCard(view, day || {}) + renderFolded(view);
+  out += renderStrip(days, index) + renderDayCard(view, day || {}) + renderFolded(view);   // 2026-12-27 起 bulletinsFolded 为空，这一行只为读旧的存档
   out += route.kind === 'grid' ? renderGrid(route, day || {}, dk) : renderTimeline(route, day || {}, dk);
   out += `<div id="bandmap-slot" data-route="${esc(route.id)}"></div>`;   // 雪带地图放在气象厅发布的内容上方
   out += renderJma(route, day || {}, dk);
@@ -620,7 +644,7 @@ function renderAmedas(view){
 function renderLinks(view){
   const groups = arr(view.links).filter(g => g && arr(g.items).length);
   if (!groups.length) return '';
-  return `<section class="card" aria-label="官方信息链接"><h3>官方信息链接</h3>` + groups.map(g => `<div class="lg"><h4>${esc(g.group || '')}</h4>` + (g.intro ? `<p class="muted small" style="margin:2px 0 6px">${esc(g.intro)}</p>` : '') +
+  return `<section class="card" id="links" aria-label="官方信息链接"><h3>官方信息链接</h3>` + groups.map(g => `<div class="lg"><h4>${esc(g.group || '')}</h4>` + (g.intro ? `<p class="muted small" style="margin:2px 0 6px">${esc(g.intro)}</p>` : '') +
     arr(g.items).map(it => { const u = safeUrl(it.url); return u ? `<a class="link-item" href="${esc(u)}" target="_blank" rel="noopener"><span class="ln">${esc(it.name || u)}</span>${it.note ? `<span class="lnote">${esc(it.note)}</span>` : ''}</a>` : ''; }).join('') + `</div>`).join('') + `</section>`;
 }
 
@@ -657,7 +681,7 @@ function renderFooter(view){
     <p>本页的程序、判定规则和说明文字按 <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> 许可：转载、引用请署名 Mockingjay 并附本页网址 <span class="nw">hokkaido-winter-route.netlify.app</span>，不得用于商业用途。气象厅和 Open-Meteo 的数据按各自的条款，见下。</p>`;
   return `<footer class="foot">${made}${at.map(t => `<p>${line(t)}</p>`).join('')}
     ${m.rulesVersion ? `<p>规则版本 ${esc(m.rulesVersion)}</p>` : ''}
-    ${view.disclaimerLong ? `<p class="long">${esc(view.disclaimerLong)}</p>` : ''}</footer>`;
+    ${view.disclaimerLong ? `<details class="long"><summary>关于本页（不是天气预报或警报）</summary><p>${esc(view.disclaimerLong)}</p></details>` : ''}</footer>`;
 }
 
 /* ---------- 主入口 ---------- */

@@ -85,4 +85,22 @@ const at = (rd, codes, head, comment) => HKR.parseBulletin({ reportDatetime: rd,
   assert.deepStrictEqual(on({ '日本海側南部': 60, '太平洋側西部': 40 }, B1), { mine: null, other: null });
   assert.deepStrictEqual(on({ '南空知': 50 }, S1), { mine: null, other: null });
 }
-console.log('\n解说信息的读法检查都通过（含 12/26 加的细分地区两项）。');
+
+// 2026-12-27 加：12/26 傍晚那两份读错的写法
+{ // 转折句：“警報級の…のおそれはなくなりましたが、”前半句说的是“已经没有了”，里面的大雪、暴风雪不能当成要注意的现象，后面的时段要认出来
+  const b = at('2026-12-26T16:18:00+09:00', ['016010','016020','016030'], '石狩・後志地方では、警報級の大雪や暴風雪のおそれはなくなりましたが、２６日夜のはじめ頃まで大雪による交通障害に、２７日にかけてふぶきや吹きだまりによる交通障害、なだれに注意してください。');
+  assert.strictEqual(b.parsedAll, true);
+  const g = b.sentences[0].groups;
+  assert.strictEqual(fmt(g[0].e), '12-26 21:00');
+  assert.deepStrictEqual(g[0].hz.map(h => h.ja), ['大雪', '交通障害']);   // 没有“暴風雪”
+  assert.ok(/^警报级的大雪、暴风雪的可能性已经没有了，但到26日21时为止/.test(g[0].zh), g[0].zh);
+  assert.strictEqual(fmt(g[1].e), '12-28 00:00');
+  console.log('\n# 转折句 OK：' + b.zh);
+}
+{ // “引き続き、”后面带逗号
+  const b = at('2026-12-26T16:22:00+09:00', ['012010','012020'], '留萌地方では引き続き、２６日夜のはじめ頃にかけて大雪による交通障害に、２７日夕方にかけてふぶきや吹きだまりによる交通障害、強風に、２７日夜のはじめ頃にかけて、高波に注意してください。');
+  assert.strictEqual(b.parsedAll, true);
+  assert.strictEqual(fmt(b.sentences[0].groups[0].e), '12-26 21:00');
+  console.log('# 引き続き、 OK：' + b.zh);
+}
+console.log('\n解说信息的读法检查都通过（含 12/26 加的细分地区两项、12/27 加的转折句和“引き続き、”两项）。');
