@@ -1,9 +1,9 @@
 {
- "fetched_utc": "2026-12-26T16:38:25.489Z",
- "fetched_jst": "2026-12-27 01:38 JST",
+ "fetched_utc": "2026-12-26T17:50:29.657Z",
+ "fetched_jst": "2026-12-27 02:50 JST",
  "msm": {
   "ok": true,
-  "init_utc": "2026-12-26T09:00:00.000Z"
+  "init_utc": "2026-12-26T12:00:00.000Z"
  },
  "ifs": {
   "ok": true,
@@ -18,7 +18,7 @@
  "jma": {
   "ok": 12,
   "of": 12,
-  "archived_changed": 3
+  "archived_changed": 0
  },
  "jma_extra": {
   "info_archived": 0,
