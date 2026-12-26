@@ -300,7 +300,7 @@ const gridOk = await msmGrid('msm_grid', gridPoints(),
   '一日游全程的 MSM 网格（纬度 0.05°、经度 0.0625°）：道央道札幌—旭川北IC 两侧 20 公里，加上旭川北IC—旭山动物园—美瑛—白金—富良野—芦别—桂泽湖—三笠IC 这一圈两侧 15 公里（2026-11-29 起；原来只有道央道札幌—深川两侧 20 公里）。points 每项是 [纬度, 经度, 离去程路线公里数, 离回程路线公里数, W=西北侧/E=东南侧]，loop_km 与 points 同序，是离那一圈的公里数；“两侧雪带”提醒只用离去程或回程路线 20 公里以内的点；' +
   'temp、prec 与 points 同序，每行是逐时的 气温×10（°C）和 降水×10（mm，该时刻之前一小时的合计）；time 是东京时间。');
 const gridBOk = await msmGrid('msm_grid_b', gridPointsB(),
-  '机场线（小樽—钱函—札幌—北广岛—惠庭—新千岁机场）两侧 20 公里内的 MSM 网格，格点与 msm_grid.json 对齐。points 每项是 [纬度, 经度, 离路线公里数, 在路线的哪个方向（N、NE、E、SE、S、SW、W、NW；离路线 2 公里以内为空）]；' +
+  '机场线（2026-12-27 起沿札樽道、道央道：小樽 IC—札幌 JCT—新千岁机场 IC）两侧 20 公里内的 MSM 网格，格点与 msm_grid.json 对齐。points 每项是 [纬度, 经度, 离路线公里数, 在路线的哪个方向（N、NE、E、SE、S、SW、W、NW；离路线 2 公里以内为空）]；' +
   'temp、prec、wind 与 points 同序，每行是逐时的 气温×10（°C）、降水×10（mm，该时刻之前一小时的合计）和 10 m 平均风速×10（m/s）；time 是东京时间。', true);
 const j = await jma();
 const jx = await jmaExtra();
