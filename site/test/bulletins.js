@@ -48,4 +48,41 @@ const at = (rd, codes, head, comment) => HKR.parseBulletin({ reportDatetime: rd,
   assert.deepStrictEqual(b.snow24[0].by, { '石狩地方': 50, '空知地方': 30, '後志地方': 50 });
   assert.strictEqual(fmt(b.snow24[0].s), '12-25 18:00'); assert.strictEqual(fmt(b.snow24[0].e), '12-26 18:00');
 }
-console.log('\n2026-12-24 加的四项检查都通过。');
+{ // 按细分地区写、并有“その後”第二个时段（12/25 06:27 第 2 号的写法，2026-12-26 加）
+  const L = (n, v) => '\u3000\u3000' + n + '\u3000' + v + 'センチ<br>';
+  const ct = '［雪の予想］<br>２５日６時から２６日６時までに予想される２４時間降雪量は多い所で、<br>' + L('石狩北部','４０') + L('石狩中部','５０') + L('石狩南部','４０') + L('後志北部','５０') + L('羊蹄山麓','５０') +
+    'その後、２６日６時から２７日６時までに予想される２４時間降雪量は多い所で、<br>' + L('石狩中部','４０') + L('後志北部','４０') + '<br>［風の予想］<br>（略）';
+  const b = at('2026-12-25T06:27:00+09:00', ['016010','016020','016030'], '石狩中部では、２６日昼前にかけて、大雪による交通障害に警戒してください。', ct);
+  assert.strictEqual(b.snow24.length, 2);
+  assert.deepStrictEqual(b.snow24[0].by, { '石狩北部': 40, '石狩中部': 50, '石狩南部': 40, '後志北部': 50, '羊蹄山麓': 50 });
+  assert.strictEqual(fmt(b.snow24[1].s), '12-26 06:00'); assert.deepStrictEqual(b.snow24[1].by, { '石狩中部': 40, '後志北部': 40 });
+  // “いずれも多い所で”的写法（存档里没见过，预防性地认）
+  const b2 = at('2026-12-27T16:15:00+09:00', ['016010','016020','016030'], '石狩中部では、２８日は大雪による交通障害に警戒してください。', '［雪の予想］<br>２８日６時から２９日６時までに予想される２４時間降雪量は、いずれも多い所で、<br>' + L('石狩中部','５０'));
+  assert.deepStrictEqual(b2.snow24.map(w => w.by), [{ '石狩中部': 50 }]);
+}
+{ // 极端暴雪（K2）拿哪个地区的数：只认本段经过的地区（2026-12-26 加；上面那一项只查读出来的字，改前的程序也能过，这一项查的才是判定用的数）
+  const on = HKR._test.snow24OnSeg, seg = id => HKR.ROUTES.flatMap(r => r.segments || r.rows).find(s => s.id === id);
+  const B1 = seg('B1'), B2 = seg('B2'), S1 = seg('S1'), S4 = seg('S4');   // 札樽道段、道央道段、一日游去程高速、回程高速
+  // 12/25 16:15 第 3 号的数
+  const n3 = { '石狩北部': 40, '石狩中部': 50, '石狩南部': 50, '北空知': 40, '中空知': 40, '南空知': 40, '後志北部': 60, '羊蹄山麓': 50, '後志西部': 40 };
+  assert.deepStrictEqual(on(n3, B1).mine, { v: 60, name: '後志北部' });
+  assert.strictEqual(on(n3, B2).mine.v, 50); assert.ok(['石狩中部', '石狩南部'].includes(on(n3, B2).mine.name));
+  assert.deepStrictEqual(on(n3, S1).mine, { v: 50, name: '石狩中部' }); assert.deepStrictEqual(on(n3, S4).mine, { v: 50, name: '石狩中部' });
+  // 只有本段不经过的地区到 50 cm：不算本段的，放在 other 里
+  const far = { '石狩北部': 50, '石狩中部': 40, '石狩南部': 30, '後志北部': 30, '羊蹄山麓': 60, '後志西部': 50 };
+  assert.deepStrictEqual(on(far, B1), { mine: { v: 40, name: '石狩中部' }, other: { v: 60, name: '羊蹄山麓' } });
+  assert.deepStrictEqual(on(far, B2), { mine: { v: 40, name: '石狩中部' }, other: { v: 60, name: '羊蹄山麓' } });
+  // 千岁一带多、小樽和札幌不多：札樽道段不算，道央道段算
+  const south = { '石狩北部': 20, '石狩中部': 30, '石狩南部': 50, '後志北部': 20 };
+  assert.strictEqual(on(south, B1).mine.v, 30); assert.deepStrictEqual(on(south, B1).other, { v: 50, name: '石狩南部' });
+  assert.deepStrictEqual(on(south, B2).mine, { v: 50, name: '石狩南部' });
+  // 只按地方写（12/24 16:18 第 1 号的写法）：认本段所在的地方；道央道段、一日游高速不在后志
+  const big = { '石狩地方': 30, '空知地方': 30, '後志地方': 50 };
+  assert.deepStrictEqual(on(big, B1).mine, { v: 50, name: '後志地方' });
+  assert.deepStrictEqual(on(big, B2), { mine: { v: 30, name: '石狩地方' }, other: { v: 50, name: '後志地方' } });
+  assert.deepStrictEqual(on(big, S1).mine, { v: 30, name: '石狩地方' });
+  // 北海道地方那一份（“日本海側南部”）和只写空知的：都不是石狩、后志的数
+  assert.deepStrictEqual(on({ '日本海側南部': 60, '太平洋側西部': 40 }, B1), { mine: null, other: null });
+  assert.deepStrictEqual(on({ '南空知': 50 }, S1), { mine: null, other: null });
+}
+console.log('\n解说信息的读法检查都通过（含 12/26 加的细分地区两项）。');
