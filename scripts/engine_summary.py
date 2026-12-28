@@ -177,6 +177,7 @@ def main():
     ap.add_argument('--local', action='store_true', help='不触发 GitHub，直接在云端跑一次网站程序')
     ap.add_argument('--wait', type=int, default=90, help='触发后最多等几秒（默认 90）')
     a = ap.parse_args()
+    sh('git config core.hooksPath .githooks', cwd=ROOT)   # 启用 .githooks/commit-msg：提交说明里的 Claude 对话链接自动去掉（仓库是公开的）
     buf = io.StringIO()
     out = None
     err = None

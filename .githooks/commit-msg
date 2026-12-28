@@ -1,0 +1,4 @@
+#!/bin/sh
+# 仓库是公开的：提交说明里如果带了 Claude 对话链接（Claude-Session: 那一行），在这里去掉。
+# 启用：git config core.hooksPath .githooks（scripts/engine_summary.py 运行时会自动设好）
+sed -i '/^[[:space:]]*Claude-Session:/d' "$1"
