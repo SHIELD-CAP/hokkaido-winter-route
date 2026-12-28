@@ -1,12 +1,12 @@
 {
  "date": "2026-12-29",
- "generated_jst": "2026-12-29 07:06",
+ "generated_jst": "2026-12-29 07:08",
  "method": "route_score v2（2026-12-16：加实况重放）",
  "note": "各段、各格在时段开始前最后一份存档里的等级（网站同一套程序算的，存档约每 3 小时一份）",
  "items": {
   "A|S1": {
    "level": "red",
-   "run_jst": "2026-12-29 07:06",
+   "run_jst": "2026-12-29 07:08",
    "rules": [
     "R4",
     "O2",
@@ -17,14 +17,14 @@
   },
   "A|S2": {
    "level": "green",
-   "run_jst": "2026-12-29 07:06",
+   "run_jst": "2026-12-29 07:08",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是白金（青池）附近的格点：14 时 2.8 m/s（ECMWF）；推定视程最低约 4 km（白金（青池），ECMWF）。",
    "started": false
   },
   "A|S3": {
    "level": "red",
-   "run_jst": "2026-12-29 07:06",
+   "run_jst": "2026-12-29 07:08",
    "rules": [
     "R4",
     "O2",
@@ -35,7 +35,7 @@
   },
   "A|S4": {
    "level": "red",
-   "run_jst": "2026-12-29 07:06",
+   "run_jst": "2026-12-29 07:08",
    "rules": [
     "R4"
    ],
@@ -51,35 +51,35 @@
   },
   "B|B1|09–12": {
    "level": "green",
-   "run_jst": "2026-12-29 07:06",
+   "run_jst": "2026-12-29 07:08",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是小樽附近的格点：12 时 4.8 m/s（ECMWF）；推定视程最低约 5.2 km（小樽，MSM）。",
    "started": false
   },
   "B|B1|12–15": {
    "level": "green",
-   "run_jst": "2026-12-29 07:06",
+   "run_jst": "2026-12-29 07:08",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是小樽附近的格点：14 时 6.2 m/s（ECMWF）；推定视程最低约 2.9 km（小樽，MSM）。",
    "started": false
   },
   "B|B1|15–18": {
    "level": "green",
-   "run_jst": "2026-12-29 07:06",
+   "run_jst": "2026-12-29 07:08",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是小樽附近的格点：16 时 6.1 m/s（ECMWF）；推定视程最低约 2.2 km（小樽，ECMWF）。",
    "started": false
   },
   "B|B1|18–21": {
    "level": "green",
-   "run_jst": "2026-12-29 07:06",
+   "run_jst": "2026-12-29 07:08",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是钱函附近的格点：20 时 6.2 m/s（MSM）；推定视程最低约 1.7 km（小樽，ECMWF）。",
    "started": false
   },
   "B|B1|21–24": {
    "level": "green",
-   "run_jst": "2026-12-29 07:06",
+   "run_jst": "2026-12-29 07:08",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是钱函附近的格点：22 时 6.4 m/s（MSM）；推定视程最低约 2.2 km（小樽，ECMWF）。",
    "started": false
@@ -93,35 +93,35 @@
   },
   "B|B2|09–12": {
    "level": "green",
-   "run_jst": "2026-12-29 07:06",
+   "run_jst": "2026-12-29 07:08",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是札幌 JCT附近的格点：12 时 3 m/s（MSM）；推定视程最低也在 10 km 以上（札幌，ECMWF）。",
    "started": false
   },
   "B|B2|12–15": {
    "level": "green",
-   "run_jst": "2026-12-29 07:06",
+   "run_jst": "2026-12-29 07:08",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是札幌 JCT附近的格点：12 时 3 m/s（MSM）；推定视程最低约 6.9 km（惠庭，ECMWF）。",
    "started": false
   },
   "B|B2|15–18": {
    "level": "green",
-   "run_jst": "2026-12-29 07:06",
+   "run_jst": "2026-12-29 07:08",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是札幌 JCT附近的格点：18 时 2.7 m/s（MSM）；推定视程最低约 6.9 km（惠庭，ECMWF）。",
    "started": false
   },
   "B|B2|18–21": {
    "level": "green",
-   "run_jst": "2026-12-29 07:06",
+   "run_jst": "2026-12-29 07:08",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是札幌 JCT附近的格点：19 时 2.9 m/s（MSM）；推定视程最低约 9.6 km（惠庭，MSM）。",
    "started": false
   },
   "B|B2|21–24": {
    "level": "green",
-   "run_jst": "2026-12-29 07:06",
+   "run_jst": "2026-12-29 07:08",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是札幌 JCT附近的格点：23 时 2.7 m/s（MSM）；推定视程最低约 7.3 km（札幌 JCT，MSM）。",
    "started": false
