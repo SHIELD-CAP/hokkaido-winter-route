@@ -57,7 +57,7 @@
     function build() {
       root = el('details', { class: 'card', 'data-k': cfg.key, id: cfg.key });
       root.innerHTML = `<summary>${cfg.title}<span class="muted bm-sum">点开看</span></summary>` +
-        '<div class="dbody"><p class="muted small" style="margin-bottom:8px">只看，不参与判级。颜色是按气温把降水换算成的降雪量，红框是 3 小时 0.5 ℃ 以下的降水到了雪带红线（7 mm）' + (cfg.windSnow ? '，橙框是这一小时平均风 8 m/s 以上并有雪（札樽道封路主要看这个）' : '') + '。图上没有封路信息：日本官方网站的条款不许转载，封路请看页面下方的“官方信息链接”。</p>' +
+        '<div class="dbody"><p class="muted small" style="margin-bottom:8px">用来看雪下在哪里、往哪边移，不影响等级。颜色是按气温把降水换算成的降雪量，红框是 3 小时 0.5 ℃ 以下的降水到了雪带红线（7 mm）' + (cfg.windSnow ? '，橙框是这一小时平均风 8 m/s 以上并有雪（札樽道封路主要看这个）' : '') + '。</p>' +
         '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><button type="button" class="btn bm-play" style="min-width:56px">播放</button>' +
         '<input type="range" class="bm-sl" min="0" max="1" step="1" value="0" style="flex:1" aria-label="选择时间"></div>' +
         '<div class="bm-time" style="font-weight:700;font-size:15px;margin-bottom:4px">正在读取…</div>' +
@@ -98,7 +98,7 @@
       idx = start;
       const sl = q('.bm-sl'); sl.min = data.i0; sl.max = data.i1; sl.value = idx;
       const ft = new Date(data.fetched_utc);
-      q('.bm-foot').textContent = `数据：${data.source}，GitHub Actions 取于 ${ft.toLocaleString('zh-CN', { timeZone: 'Asia/Tokyo', hour12: false })}（东京时间）。` +
+      q('.bm-foot').textContent = `数据：${data.source}，取于 ${ft.toLocaleString('zh-CN', { timeZone: 'Asia/Tokyo', hour12: false })}（东京时间）。` +
         '降雪按气温换算：0 ℃ 以上 0.9 倍，−2～0 ℃ 1.3 倍，−4～−2 ℃ 1.5 倍，−4 ℃ 以下 1.7 倍（岩见泽、札幌去冬实测的中位数）。海岸线：Natural Earth。';
       q('.bm-sum').textContent = `MSM 到 ${label(data.i1, true)}`;
       // 静态部分：海面、格子、路线、地名
@@ -115,6 +115,8 @@
       s += cfg.route.map(p => `<circle cx="${X(p[2]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>`).join('');
       s += cfg.route.filter(p => p[0]).map(p => `<text x="${(X(p[2]) + p[3]).toFixed(1)}" y="${(Y(p[1]) + p[4]).toFixed(1)}" text-anchor="${p[5]}" font-size="12" fill="var(--ink2)" stroke="var(--card)" stroke-width="3" paint-order="stroke">${p[0]}</text>`).join('');
       s += cfg.seaLabels.map(l => `<text x="${X(l[2]).toFixed(1)}" y="${Y(l[1]).toFixed(1)}" font-size="12" fill="var(--ink3)" text-anchor="middle">${l[0]}</text>`).join('');
+      // 左下角写上这一格是几点（2026-12-28 加）：只截地图转发时，看的人也知道说的是哪一小时
+      s += `<text class="bm-tt" x="${PAD + 2}" y="${H - PAD - 4}" font-size="12" font-weight="700" fill="var(--ink2)" stroke="var(--card)" stroke-width="3" paint-order="stroke" pointer-events="none"></text>`;
       // 署名水印（2026-12-02 晚加）：截图、转发这张图时带着制作者和网址；半透明、不接收点击，点格子照常看数
       s += `<g opacity="0.08" pointer-events="none" fill="var(--ink)" text-anchor="middle"><text x="${W / 2}" y="${(H / 2 - 4).toFixed(1)}" font-size="24" font-weight="700">Mockingjay</text>` +
         `<text x="${W / 2}" y="${(H / 2 + 14).toFixed(1)}" font-size="12">hokkaido-winter-route.netlify.app</text></g>`;
@@ -159,6 +161,7 @@
       q('.bm-sl').value = idx;
       const past = new Date(data.time[idx] + ':00+09:00').getTime() <= Date.now();
       q('.bm-time').textContent = label(idx) + (past ? '（已过去，MSM 前几轮的预报值）' : '');
+      const tt = q('.bm-tt'); if (tt) tt.textContent = label(idx);
       if (sel >= 0) info();
     }
 

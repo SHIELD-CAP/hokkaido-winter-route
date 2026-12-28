@@ -31,7 +31,7 @@ from datetime import date, timedelta
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 LABEL = '红色提醒'
 SITE = 'https://hokkaido-winter-route.netlify.app/'
-LV = {'black': '⬛ 交通瘫痪', 'red': '🔴 不宜出行', 'orange': '🟠 要注意', 'green': '🟢 没有触发规则', 'gray': '⬜ 无法判定'}
+LV = {'black': '⬛ 交通瘫痪', 'red': '🔴 不宜出行', 'orange': '🟠 要注意', 'green': '🟢 可以出行', 'gray': '⬜ 无法判定'}
 RED = ('black', 'red')
 DOW = '一二三四五六日'
 DRY = '--dry-run' in sys.argv
