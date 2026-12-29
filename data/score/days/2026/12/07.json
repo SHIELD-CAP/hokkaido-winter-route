@@ -1,7 +1,7 @@
 {
  "date": "2026-12-07",
- "method": "route_score v2（2026-12-16：加实况重放）",
- "generated_jst": "2026-12-16 22:38",
+ "method": "route_score v3（2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
+ "generated_jst": "2026-12-30 02:14",
  "structure_from": "2026-12-07 22:06",
  "rows": [
   {
@@ -37,6 +37,12 @@
      "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：11 时 2.9 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：11 时 2.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 06:42",
      "level": "green",
@@ -52,6 +58,7 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": {
     "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
     "at_start": null,
@@ -64,6 +71,7 @@
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -103,6 +111,12 @@
      "reason": "这段时间，模式数值里风最大的是旭山动物园附近的格点：17 时 2.3 m/s（MSM）；推定视程最低也在 10 km 以上（旭山动物园，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是美瑛附近的格点：12 时 2.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（旭山动物园，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 09:57",
      "level": "green",
@@ -116,11 +130,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "无自动封路数据",
     "eve": "无自动封路数据",
     "morn": "无自动封路数据",
     "pre": "无自动封路数据",
@@ -160,6 +176,12 @@
      "reason": "这段时间，模式数值里风最大的是国道 452 号桂泽湖山口一带附近的格点：18 时 3.7 m/s（ECMWF）；推定视程最低也在 10 km 以上（国道 452 号桂泽湖山口一带，ECMWF）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是国道 452 号桂泽湖山口一带附近的格点：18 时 3.5 m/s（ECMWF）；推定视程最低也在 10 km 以上（国道 452 号桂泽湖山口一带，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 16:27",
      "level": "green",
@@ -173,11 +195,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "无自动封路数据",
     "eve": "无自动封路数据",
     "morn": "无自动封路数据",
     "pre": "无自动封路数据",
@@ -217,6 +241,12 @@
      "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：20 时 2.7 m/s（MSM）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：20 时 2.3 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 16:27",
      "level": "green",
@@ -232,6 +262,7 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": {
     "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
     "at_start": null,
@@ -244,6 +275,7 @@
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -277,6 +309,12 @@
      "reason": "这段时间，模式数值里风最大的是小樽附近的格点：6 时 5.1 m/s（ECMWF）；推定视程最低约 3.6 km（小樽，ECMWF）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：6 时 5.3 m/s（MSM）；推定视程最低约 4 km（小樽，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 03:43",
      "level": "green",
@@ -290,11 +328,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "—",
     "pre": "符合",
@@ -334,6 +374,12 @@
      "reason": "这段时间，模式数值里风最大的是小樽附近的格点：9 时 4.2 m/s（MSM）；推定视程最低约 3 km（小樽，ECMWF）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：9 时 4.1 m/s（MSM）；推定视程最低约 3.5 km（小樽，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 06:42",
      "level": "green",
@@ -347,11 +393,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -391,6 +439,12 @@
      "reason": "这段时间，模式数值里风最大的是小樽附近的格点：12 时 2.6 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：12 时 3.1 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 09:57",
      "level": "green",
@@ -404,11 +458,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -448,6 +504,12 @@
      "reason": "这段时间，模式数值里风最大的是小樽附近的格点：18 时 3.6 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：18 时 3.6 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 13:02",
      "level": "green",
@@ -461,11 +523,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -505,6 +569,12 @@
      "reason": "这段时间，模式数值里风最大的是小樽附近的格点：19 时 3.6 m/s（ECMWF）；推定视程最低约 3.9 km（小樽，ECMWF）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：18 时 3.6 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 16:27",
      "level": "green",
@@ -518,11 +588,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -562,6 +634,12 @@
      "reason": "这段时间，模式数值里风最大的是小樽附近的格点：24 时 4 m/s（ECMWF）；推定视程最低约 980 m（小樽，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：24 时 4 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 20:54",
      "level": "green",
@@ -575,11 +653,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -613,6 +693,12 @@
      "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：6 时 4.4 m/s（ECMWF）；推定视程最低约 9.3 km（札幌，ECMWF）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：9 时 4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 03:43",
      "level": "green",
@@ -626,11 +712,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "—",
     "pre": "符合",
@@ -670,6 +758,12 @@
      "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：12 时 3.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（北广岛，ECMWF）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：9 时 4 m/s（ECMWF）；推定视程最低也在 10 km 以上（北广岛，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 06:42",
      "level": "green",
@@ -683,11 +777,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -727,6 +823,12 @@
      "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：14 时 4 m/s（ECMWF）；推定视程最低也在 10 km 以上（北广岛，ECMWF）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：15 时 4.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（北广岛，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 09:57",
      "level": "green",
@@ -740,11 +842,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -784,6 +888,12 @@
      "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：15 时 3.9 m/s（ECMWF）；推定视程最低也在 10 km 以上（北广岛，ECMWF）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：15 时 4.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（北广岛，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 13:02",
      "level": "green",
@@ -797,11 +907,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -841,6 +953,12 @@
      "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：18 时 3.3 m/s（ECMWF）；推定视程最低约 7.3 km（惠庭，ECMWF）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：19 时 3.6 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 16:27",
      "level": "green",
@@ -854,11 +972,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -898,6 +1018,12 @@
      "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：22 时 3 m/s（ECMWF）；推定视程最低约 1.7 km（新千岁机场，ECMWF）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-05 21:54",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：22 时 2.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-07 20:54",
      "level": "green",
@@ -911,11 +1037,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",

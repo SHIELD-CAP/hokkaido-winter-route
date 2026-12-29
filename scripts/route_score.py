@@ -27,6 +27,14 @@ AMeDAS 10 分钟存档（data/obs/amedas），照网站 site/src/engine.js 的 o
 结果：判🔴或⬛并且这一段这一时段内有天气原因的封路＝中；判🔴⬛却没有＝空报；判🟠或🟢却封了＝漏报；
 判🟠🟢也没封＝符合。封路的起止只能卡在两次取数之间时，只在“可能”的时间里重叠的，记“可能中”“可能漏报”。
 事故、施工、作业等非天气原因的封路单独列出，不算进打分。
+
+2026-12-30 v3（M：“做吧”，Fable 5.2 复核时提的三项）：
+  - 封路另读 data/closures_nexco.csv：按 NEXCO 东日本北海道支社 X 帖核出的起止（一段一行，“开始”“解除”写准确时刻，
+    卡不准时写“最早~最晚”，只知道还封着就写“某时~”）。这些时刻直接用，并把同一条路、区间重叠的 iHighway 记录卡不准的
+    起止收窄到帖子的时刻；解除时刻算“封到那一刻为止”（21:00 解除＝21–24 时没封）。原来按帖子改定的格子只在临时脚本里，
+    仓库的打分还写“可能”，和报给 M 的数对不上。
+  - 空报分两类：同一段路在时段前后 12 小时内封过（“报早了或报晚了”），和前后 12 小时都没封（“白喊了”）。
+  - 加“提前 2 天”一版：目标日两天前 12:00–22:30 的最后一份存档，就是提前两天打开网站看到的样子。
 """
 import csv
 import glob
@@ -41,11 +49,12 @@ JST = timezone(timedelta(hours=9))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, 'data', 'site_log')
 IHW = os.path.join(ROOT, 'data', 'ihighway')
+NEXCO = os.path.join(ROOT, 'data', 'closures_nexco.csv')
 OUT = os.path.join(ROOT, 'data', 'score')
 PREWIN = os.path.join(ROOT, 'data', 'latest', 'prewindow.json')
 AMD = os.path.join(ROOT, 'data', 'obs', 'amedas')
 ENGINE = os.path.join(ROOT, 'site', 'src', 'engine.js')
-METHOD = 'route_score v2（2026-12-16：加实况重放）'
+METHOD = 'route_score v3（2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）'
 
 RANK = {'black': 4, 'red': 3, 'orange': 2, 'green': 1, 'gray': 0}
 EMOJI = {'black': '⬛', 'red': '🔴', 'orange': '🟠', 'green': '🟢', 'gray': '⬜'}
@@ -71,7 +80,7 @@ NO_DATA = {
     'A|S3': '回程山路走道道 353、国道 237、道道 135、国道 452，仓库里没有一般道的封路数据',
 }
 WEATHER_WORDS = ('雪', '吹雪', '風', '視界', '視程', '霧', '凍結', '雨', '冠水', '雪崩', '地吹雪')
-VERS = [('eve', '前一晚'), ('morn', '当天早上'), ('pre', '时段开始前'), ('obs', '开始前＋实况重放')]
+VERS = [('d2', '提前 2 天'), ('eve', '前一晚'), ('morn', '当天早上'), ('pre', '时段开始前'), ('obs', '开始前＋实况重放')]
 INV = {v: k for k, v in RANK.items()}
 
 
@@ -189,7 +198,79 @@ def closures():
             a = json.load(fh)
         for e in (a.get('events') or {}).values():
             out.append(mk_closure(e, ongoing=True))
-    return [c for c in out if c]
+    out = [c for c in out if c]
+    nx = nexco_rows()
+    for c in out:
+        clamp(c, nx)
+    return out + nx
+
+
+def _span(s):
+    """'2026-12-26 06:35' → (那一刻, 那一刻)；'最早~最晚' → (最早, 最晚)；'某时~' → (某时, None)；空 → (None, None)"""
+    s = (s or '').strip()
+    if not s:
+        return None, None
+    if '~' in s:
+        a, b = s.split('~', 1)
+        return jst(a), jst(b)
+    t = jst(s)
+    return t, t
+
+
+def nexco_rows():
+    """data/closures_nexco.csv → 和 iHighway 记录同样的字段。解除是准确时刻时，“最后看到”“消失后首次没看到”都记成前一分钟，
+    这样 21:00 解除就不算进 21 时开始的时段；解除卡不准时，前者是“还封着”的时刻，后者是“已经没有”的时刻。"""
+    out = []
+    if not os.path.exists(NEXCO):
+        return out
+    one = timedelta(minutes=1)
+    with open(NEXCO, encoding='utf-8') as fh:
+        for r in csv.DictReader(fh):
+            s0, s1 = _span(r.get('开始'))
+            e0, e1 = _span(r.get('解除'))
+            if not s1:
+                continue
+            if e0 and e1 and e0 == e1:
+                last, nxt = e0 - one, e1 - one
+            else:
+                last, nxt = (e0 or s1), e1
+            reason = r.get('原因', '')
+            out.append({'kind': '通行止め', 'road': r.get('道路', ''), 'section': r.get('区间', ''), 'dir': r.get('方向', ''),
+                        'reason': reason, 'weather': any(w in reason for w in WEATHER_WORDS),
+                        'prev': s0 or s1, 'first': s1, 'last': last, 'next': nxt, 'ongoing': nxt is None,
+                        'nexco': True, 'start_txt': r.get('开始', ''), 'end_txt': r.get('解除', '')})
+    return out
+
+
+def _dir_ok(row, c):
+    return row['dir'] == '两个方向' or c['dir'] == '两个方向' or c['dir'].startswith(row['dir']) or row['dir'].startswith(c['dir'])
+
+
+def _sec_overlap(x, y):
+    if x['road'] != y['road']:
+        return False
+    if x['road'] != '道央道':
+        return True          # 札樽道只有一段，机场线整段都算
+    a1, b1 = ends(x['section'])
+    a2, b2 = ends(y['section'])
+    if not all(n in POS for n in (a1, b1, a2, b2)):
+        return False
+    lo1, hi1 = sorted((POS[a1], POS[b1]))
+    lo2, hi2 = sorted((POS[a2], POS[b2]))
+    return max(lo1, lo2) < min(hi1, hi2)
+
+
+def clamp(c, rows):
+    """iHighway 记录被 NEXCO 帖核定的某几段覆盖时（同一条路、方向相容、区间重叠、帖子的封闭期包住了 iHighway 看到它的时间），
+    把它卡不准的开始、结束收窄到帖子的时刻"""
+    R = [r for r in rows if _sec_overlap(r, c) and _dir_ok(r, c) and r['first'] <= c['first']
+         and (r['next'] is None or r['last'] + timedelta(minutes=15) >= c['last'])]
+    if not R:
+        return
+    c['prev'] = max(c['prev'], min(r['prev'] for r in R))
+    if c['next'] is not None and all(r['next'] is not None for r in R):
+        c['next'] = min(c['next'], max(r['next'] for r in R))
+    c['clamped'] = True
 
 
 def mk_closure(r, ongoing):
@@ -213,7 +294,7 @@ def on_route(c, spec):
     """True／False；IC 名对不上时 None"""
     if c['road'] != spec['road']:
         return False
-    if 'dir' in spec and not c['dir'].startswith(spec['dir']):
+    if 'dir' in spec and c['dir'] != '两个方向' and not c['dir'].startswith(spec['dir']):
         return False
     if 'a' not in spec:
         return True
@@ -236,12 +317,30 @@ def overlap(c, a, b):
 
 
 def cl_text(c):
+    if c.get('nexco'):
+        def t(x, what):
+            x = (x or '').strip()
+            if not x:
+                return f'{what}时刻没核到'
+            if x.endswith('~'):
+                return f'{x[5:-1]} 时还封着'
+            if '~' in x:
+                a, b = x.split('~', 1)
+                return f'{a[5:]}–{b[5:]} 之间{what}'
+            return f'{x[5:]} {what}'
+        return f"{c['road']} {c['section']}（{c['dir']}）{c['kind']}，原因“{c['reason']}”：人工核定（data/closures_nexco.csv），{t(c['start_txt'], '开始')}，{t(c['end_txt'], '解除')}"
     tail = '还封着' if c['ongoing'] else f"{fmt(c['last'])} 最后看到，{fmt(c['next'])} 已没有"
+    if c.get('clamped'):
+        tail += '（起止按 NEXCO 帖收窄）'
     return (f"{c['road']} {c['section']}（{c['dir']}）{c['kind']}，原因“{c['reason']}”："
             f"{fmt(c['prev'])} 还没有，{fmt(c['first'])} 首次看到，{tail}")
 
 
 # ---------------- 打分 ----------------
+# 空报按同一段路在时段前后 12 小时内有没有天气封路分两类（2026-12-30 加）
+FA_LABEL = {'确定': '空报（前后12小时内封过）', '可能': '空报（前后12小时内可能封过）', '': '空报（前后12小时都没封）'}
+
+
 def result(level, w):
     """w：天气封路的重叠情况 '确定'／'可能'／''"""
     if level not in RANK or level == 'gray':
@@ -406,6 +505,16 @@ def score_day(day, arcs, cls):
             vers[vk] = None if not pick else {'run_jst': pick[0].strftime('%Y-%m-%d %H:%M'), 'level': pick[2]['level'],
                                               'rules': pick[2]['rules'], 'reason': pick[2]['reason'],
                                               'level_wo_r9': pick[2].get('level_wo_r9', pick[2]['level'])}
+        # 提前 2 天（2026-12-30 加）：两天前 12:00–22:30 的最后一份存档
+        lo2, hi2 = d0 - timedelta(days=2) + timedelta(hours=12), d0 - timedelta(days=2) + timedelta(hours=22, minutes=30)
+        pick = None
+        for t, f in hist:
+            if lo2 <= t <= hi2:
+                it = items_of(load(f), day).get(key)
+                if it and not it['past']:
+                    pick = (t, f, it)
+        vers['d2'] = None if not pick else {'run_jst': pick[0].strftime('%Y-%m-%d %H:%M'), 'level': pick[2]['level'],
+                                            'rules': pick[2]['rules'], 'reason': pick[2]['reason']}
         # 第四版：开始前＋实况重放（只有一日游去程、回程高速）
         rp = replay(segkey, a) if segkey in ('A|S1', 'A|S4') else None
         pre = vers.get('pre')
@@ -454,6 +563,18 @@ def score_day(day, arcs, cls):
                         w = '确定' if ov == '确定' else (w or '可能')
                 else:
                     other.append(cl_text(c) + f'〔重叠：{ov}〕')
+        near = ''
+        if spec:
+            a12, b12 = a - timedelta(hours=12), b + timedelta(hours=12)
+            for c in cls:
+                if c['kind'] != '通行止め' or not c['weather'] or not on_route(c, spec):
+                    continue
+                ov = overlap(c, a12, b12)
+                if ov == '确定':
+                    near = '确定'
+                    break
+                if ov == '可能':
+                    near = '可能'
         res = {}
         for vk, _ in VERS:
             v = vers.get(vk)
@@ -463,10 +584,12 @@ def score_day(day, arcs, cls):
                 res[vk] = '无自动封路数据'
             else:
                 res[vk] = result(v['level'], w)
+                if res[vk] == '空报':
+                    res[vk] = FA_LABEL[near]
         rows.append({'key': key, 'route': sk['route'], 'seg': sk['seg'], 'name': sk['name'], 'time': sk['time'],
                      'window': [a.strftime('%Y-%m-%d %H:%M'), b.strftime('%Y-%m-%d %H:%M')],
                      'road': spec['desc'] if spec else NO_DATA.get(segkey, ''),
-                     'versions': vers, 'lead': lead, 'weather_closure': w, 'replay': rp,
+                     'versions': vers, 'lead': lead, 'weather_closure': w, 'near12': near, 'replay': rp,
                      'weather_closures': wx, 'other_closures': other, 'unmatched': unmatched, 'result': res})
     # 当天路线上封过、但不在各段时段里的天气封路（例如去程时段以外的道央道封路）
     day_a, day_b = d0, d0 + timedelta(days=1)
@@ -488,15 +611,16 @@ def day_md(s):
     L = lambda v: '—' if not v else EMOJI.get(v['level'], '⬜') + ('（实况 ' + v['replay_at'] + '）' if v.get('replay_at') else
                                                                   '（' + v['run_jst'][5:] + ('，去掉 R9' if v.get('r9_dropped') else '') + '）')
     out = [f"# {s['date']} 网站判级和实际封路对照", '',
-           f"自动生成（{s['method']}，{s['generated_jst']}）。版本：前一晚＝前一天 22:30 以前最后一份存档；当天早上＝07:30 以前最后一份；"
+           f"自动生成（{s['method']}，{s['generated_jst']}）。版本：提前 2 天＝两天前 12:00–22:30 的最后一份存档；前一晚＝前一天 22:30 以前最后一份存档；当天早上＝07:30 以前最后一份；"
            "时段开始前＝时段开始前最后一份；开始前＋实况重放＝时段开始前那份去掉 R9 后的等级和开始前 10 分钟 AMeDAS 实况重放出的 R9 取高的"
            "（只有一日游的去程、回程高速，其余同“时段开始前”）。括号里是存档时刻，写“实况”的是那条观测的时刻。"
-           "封路只有道央道、札樽道（iHighway，约每小时取一次）。机场线判🔴而没封的，市区一般道拥堵、JR 停运本仓库没有数据。", '']
+           "封路只有道央道、札樽道（iHighway，约每小时取一次；NEXCO 帖核定过的起止见 data/closures_nexco.csv，优先用）。"
+           "空报分两类：同一段路前后 12 小时内封过，和前后 12 小时都没封。机场线判🔴而没封的，市区一般道拥堵、JR 停运本仓库没有数据。", '']
     for rid, title in (('A', '一日游'), ('B', '机场线')):
         rs = [r for r in s['rows'] if r['route'] == rid]
         if not rs:
             continue
-        out += [f'## {title}', '', '| 段 | 时段 | 前一晚 | 当天早上 | 时段开始前 | 开始前＋实况重放 | 实际（天气封路） | 结果（四版） | 一直🟠以上从 |', '|---|---|---|---|---|---|---|---|---|']
+        out += [f'## {title}', '', '| 段 | 时段 | 提前 2 天 | 前一晚 | 当天早上 | 时段开始前 | 开始前＋实况重放 | 实际（天气封路） | 结果（五版） | 一直🟠以上从 |', '|---|---|---|---|---|---|---|---|---|---|']
         for r in rs:
             segkey = '|'.join(r['key'].split('|')[:2])
             if segkey in SPEC:
@@ -508,7 +632,7 @@ def day_md(s):
             res = ' / '.join(r['result'].get(k, '—') for k, _ in VERS)
             lo = r['lead']['orange']
             since = '—' if not lo else '{}（提前 {} 小时）'.format(lo['since'][5:], lo['hours_before'])
-            out.append(f"| {r['name']} | {r['time']} | {L(r['versions']['eve'])} | {L(r['versions']['morn'])} | "
+            out.append(f"| {r['name']} | {r['time']} | {L(r['versions'].get('d2'))} | {L(r['versions']['eve'])} | {L(r['versions']['morn'])} | "
                        f"{L(r['versions']['pre'])} | {L(r['versions'].get('obs'))} | {act} | {res} | {since} |")
         out.append('')
     rps = [r for r in s['rows'] if r.get('replay')]
@@ -537,14 +661,17 @@ def day_md(s):
     return '\n'.join(out)
 
 
-RES_ORDER = ['中', '可能中', '空报', '漏报（🟠）', '可能漏报（🟠）', '漏报（🟢）', '可能漏报（🟢）', '符合', '无自动封路数据', '无法判定', '—']
+RES_ORDER = ['中', '可能中', '空报', '空报（前后12小时内封过）', '空报（前后12小时内可能封过）', '空报（前后12小时都没封）',
+             '漏报（🟠）', '可能漏报（🟠）', '漏报（🟢）', '可能漏报（🟢）', '符合', '无自动封路数据', '无法判定', '—']
 
 
 def summary(all_days):
     out = ['# 网站判级和实际封路对照：汇总', '',
            f'自动生成（{METHOD}，{datetime.now(JST).strftime("%Y-%m-%d %H:%M")}），共 {len(all_days)} 天'
            f'（{all_days[0]["date"]} 到 {all_days[-1]["date"]}）。每天的明细在 days/ 里。', '',
-           '- 中：判🔴⬛，这一段这一时段内有天气原因的封路；空报：判🔴⬛但没有；漏报：判🟠或🟢却封了；符合：判🟠🟢也没封。',
+           '- 中：判🔴⬛，这一段这一时段内有天气原因的封路；空报：判🔴⬛但没有（2026-12-30 起分两类：同一段路前后 12 小时内封过，和前后 12 小时都没封）；漏报：判🟠或🟢却封了；符合：判🟠🟢也没封。',
+           '- 版本：提前 2 天（两天前 12:00–22:30 最后一份，2026-12-30 加）、前一晚、当天早上、时段开始前、开始前＋实况重放。',
+           '- 封路的起止：iHighway 约每小时取一次，卡不准；NEXCO 帖核定过的（data/closures_nexco.csv）直接用帖子的时刻，并把重叠的 iHighway 记录收窄。解除时刻算封到那一刻为止。',
            '- “可能”：封路的开始或解除卡在两次取数之间，只在卡不准的那段时间里和时段重叠。',
            '- 封路数据只有道央道、札樽道（iHighway）。回程山路、旭川—美瑛—白金走一般道，没有自动数据，只记等级。',
            '- 事故、施工、作业等非天气原因的封路不算进打分，在每天的明细里单独列出。',
@@ -560,7 +687,7 @@ def summary(all_days):
                 cnt[k] = cnt.get(k, 0) + 1
         out.append(f'**{vn}**：' + '，'.join(f'{k} {cnt[k]}' for k in RES_ORDER if cnt.get(k)))
         out.append('')
-    out += ['## 有封路、空报或漏报的日子', '', '| 日期 | 段 | 时段 | 前一晚 | 当天早上 | 时段开始前 | 开始前＋实况重放 |', '|---|---|---|---|---|---|---|']
+    out += ['## 有封路、空报或漏报的日子', '', '| 日期 | 段 | 时段 | 提前 2 天 | 前一晚 | 当天早上 | 时段开始前 | 开始前＋实况重放 |', '|---|---|---|---|---|---|---|---|']
     for s in all_days:
         for r in s['rows']:
             if any(r['result'].get(k, '—') not in ('符合', '—', '无自动封路数据', '无法判定') for k, _ in VERS):

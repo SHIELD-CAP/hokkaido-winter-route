@@ -1,7 +1,7 @@
 {
  "date": "2026-12-06",
- "method": "route_score v2（2026-12-16：加实况重放）",
- "generated_jst": "2026-12-16 22:38",
+ "method": "route_score v3（2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
+ "generated_jst": "2026-12-30 02:14",
  "structure_from": "2026-12-06 21:51",
  "rows": [
   {
@@ -37,6 +37,12 @@
      "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：10 时 3.1 m/s（MSM）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：9 时 1.9 m/s（MSM）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 06:43",
      "level": "green",
@@ -52,6 +58,7 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": {
     "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
     "at_start": null,
@@ -64,6 +71,7 @@
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -103,6 +111,12 @@
      "reason": "这段时间，模式数值里风最大的是白金（青池）附近的格点：17 时 2.5 m/s（ECMWF）；推定视程最低也在 10 km 以上（旭山动物园，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是美瑛附近的格点：15 时 2.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（旭山动物园，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 09:56",
      "level": "green",
@@ -116,11 +130,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "无自动封路数据",
     "eve": "无自动封路数据",
     "morn": "无自动封路数据",
     "pre": "无自动封路数据",
@@ -160,6 +176,12 @@
      "reason": "这段时间，模式数值里风最大的是国道 452 号桂泽湖山口一带附近的格点：19 时 4.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（白金（青池），ECMWF）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是国道 452 号桂泽湖山口一带附近的格点：19 时 3.2 m/s（ECMWF）；推定视程最低也在 10 km 以上（国道 452 号桂泽湖山口一带，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 16:00",
      "level": "green",
@@ -173,11 +195,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "无自动封路数据",
     "eve": "无自动封路数据",
     "morn": "无自动封路数据",
     "pre": "无自动封路数据",
@@ -223,6 +247,14 @@
      "reason": "［结冰］雨停前 12 小时下了约 3.5 mm（札幌附近格点），雨停后 12 小时内的夜里降到 −0.2 ℃，从 12/5 20:00 前后起路面容易结冰；之后的夜间到清晨仍按容易结冰算，直到白天回到 3 ℃ 以上或又下 5 cm 以上的新雪（MSM）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 3.2 mm（札幌附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/5 19:00 前后起路面容易结冰；之后的夜间到清晨仍按容易结冰算，直到白天回到 3 ℃ 以上或又下 5 cm 以上的新雪（MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 18:49",
      "level": "orange",
@@ -243,6 +275,7 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": {
     "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
     "at_start": null,
@@ -255,6 +288,7 @@
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -292,6 +326,14 @@
      "reason": "［结冰］雨停前 12 小时下了约 4.8 mm（钱函附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/5 19:00 前后起路面容易结冰（MSM）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 4.1 mm（钱函附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/5 21:00 前后起路面容易结冰（MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 03:46",
      "level": "orange",
@@ -310,11 +352,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "—",
     "pre": "符合",
@@ -360,6 +404,14 @@
      "reason": "［结冰］雨停前 12 小时下了约 4.8 mm（钱函附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/5 19:00 前后起路面容易结冰（MSM）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 4.1 mm（钱函附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/5 21:00 前后起路面容易结冰（MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 06:43",
      "level": "orange",
@@ -378,11 +430,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -422,6 +476,12 @@
      "reason": "这段时间，模式数值里风最大的是钱函附近的格点：15 时 4.5 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：15 时 3.1 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 09:56",
      "level": "green",
@@ -435,11 +495,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -479,6 +541,12 @@
      "reason": "这段时间，模式数值里风最大的是钱函附近的格点：17 时 5.4 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：16 时 4.7 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 12:52",
      "level": "green",
@@ -492,11 +560,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -542,6 +612,14 @@
      "reason": "［结冰］雨停前 12 小时下了约 4.8 mm（钱函附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/5 19:00 前后起路面容易结冰；之后的夜间到清晨仍按容易结冰算，直到白天回到 3 ℃ 以上或又下 5 cm 以上的新雪（MSM）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 4.1 mm（钱函附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/5 21:00 前后起路面容易结冰；之后的夜间到清晨仍按容易结冰算，直到白天回到 3 ℃ 以上或又下 5 cm 以上的新雪（MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 16:00",
      "level": "orange",
@@ -560,11 +638,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -608,6 +688,14 @@
      "reason": "这段时间，模式数值里风最大的是钱函附近的格点：24 时 6 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 4.1 mm（钱函附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/5 21:00 前后起路面容易结冰；之后的夜间到清晨仍按容易结冰算，直到白天回到 3 ℃ 以上或又下 5 cm 以上的新雪（MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 20:44",
      "level": "green",
@@ -621,11 +709,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -663,6 +753,14 @@
      "reason": "［结冰］雨停前 12 小时下了约 3.5 mm（札幌附近格点），雨停后 12 小时内的夜里降到 −0.2 ℃，从 12/5 20:00 前后起路面容易结冰（MSM）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 3.2 mm（札幌附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/5 19:00 前后起路面容易结冰（MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 03:46",
      "level": "orange",
@@ -681,11 +779,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "—",
     "pre": "符合",
@@ -731,6 +831,14 @@
      "reason": "［结冰］雨停前 12 小时下了约 3.5 mm（札幌附近格点），雨停后 12 小时内的夜里降到 −0.2 ℃，从 12/5 20:00 前后起路面容易结冰（MSM）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 3.2 mm（札幌附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/5 19:00 前后起路面容易结冰（MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 06:43",
      "level": "orange",
@@ -749,11 +857,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -793,6 +903,12 @@
      "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：15 时 3.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：15 时 3.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（惠庭，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 09:56",
      "level": "green",
@@ -806,11 +922,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -850,6 +968,12 @@
      "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：18 时 4.3 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：18 时 3.9 m/s（ECMWF）；推定视程最低也在 10 km 以上（惠庭，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 12:52",
      "level": "green",
@@ -863,11 +987,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -913,6 +1039,14 @@
      "reason": "［结冰］雨停前 12 小时下了约 3.5 mm（札幌附近格点），雨停后 12 小时内的夜里降到 −0.2 ℃，从 12/5 20:00 前后起路面容易结冰；之后的夜间到清晨仍按容易结冰算，直到白天回到 3 ℃ 以上或又下 5 cm 以上的新雪（MSM）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 3.2 mm（札幌附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/5 19:00 前后起路面容易结冰；之后的夜间到清晨仍按容易结冰算，直到白天回到 3 ℃ 以上或又下 5 cm 以上的新雪（MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 16:00",
      "level": "orange",
@@ -931,11 +1065,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -981,6 +1117,14 @@
      "reason": "［结冰］雨停前 12 小时下了约 3.5 mm（札幌附近格点），雨停后 12 小时内的夜里降到 −0.2 ℃，从 12/5 20:00 前后起路面容易结冰；之后的夜间到清晨仍按容易结冰算，直到白天回到 3 ℃ 以上或又下 5 cm 以上的新雪（MSM）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-04 22:12",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 3.2 mm（札幌附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/5 19:00 前后起路面容易结冰；之后的夜间到清晨仍按容易结冰算，直到白天回到 3 ℃ 以上或又下 5 cm 以上的新雪（MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-06 20:44",
      "level": "orange",
@@ -999,11 +1143,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",

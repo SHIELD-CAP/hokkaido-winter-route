@@ -1,7 +1,7 @@
 {
  "date": "2026-12-17",
- "method": "route_score v2（2026-12-16：加实况重放）",
- "generated_jst": "2026-12-20 05:50",
+ "method": "route_score v3（2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
+ "generated_jst": "2026-12-30 02:14",
  "structure_from": "2026-12-17 21:42",
  "rows": [
   {
@@ -37,6 +37,12 @@
      "reason": "这段时间，模式数值里风最大的是深川附近的格点：9 时 1.9 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是深川附近的格点：9 时 1.7 m/s（ECMWF）；推定视程最低也在 10 km 以上（岩见泽，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 06:33",
      "level": "green",
@@ -52,6 +58,7 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": {
     "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
     "at_start": null,
@@ -64,6 +71,7 @@
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -103,6 +111,12 @@
      "reason": "这段时间，模式数值里风最大的是旭山动物园附近的格点：16 时 2 m/s（MSM）；推定视程最低约 3.3 km（美瑛，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是白金（青池）附近的格点：13 时 2.5 m/s（ECMWF）；推定视程最低也在 10 km 以上（旭山动物园，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 09:47",
      "level": "green",
@@ -116,11 +130,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "无自动封路数据",
     "eve": "无自动封路数据",
     "morn": "无自动封路数据",
     "pre": "无自动封路数据",
@@ -169,6 +185,12 @@
      "reason": "［其他］气象厅对芦别、三笠发布了着雪注意报（电线、树木积雪），目前有效，按危险度时间序列这个时段在它管的时间里。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是富良野附近的格点：19 时 3 m/s（MSM）；推定视程最低约 1.5 km（国道 452 号桂泽湖山口一带，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 15:47",
      "level": "orange",
@@ -188,11 +210,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "无自动封路数据",
     "eve": "无自动封路数据",
     "morn": "无自动封路数据",
     "pre": "无自动封路数据",
@@ -241,6 +265,12 @@
      "reason": "［其他］气象厅对三笠、岩见泽、江别、札幌发布了着雪注意报（电线、树木积雪），目前有效，按危险度时间序列这个时段在它管的时间里。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：19 时 3.8 m/s（ECMWF）；推定视程最低约 8.4 km（札幌，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 18:42",
      "level": "orange",
@@ -262,6 +292,7 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": {
     "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
     "at_start": null,
@@ -274,6 +305,7 @@
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -307,6 +339,12 @@
      "reason": "这段时间，模式数值里风最大的是钱函附近的格点：9 时 4.3 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：6 时 2.5 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 03:37",
      "level": "green",
@@ -320,6 +358,7 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [
@@ -328,6 +367,7 @@
    ],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "—",
     "pre": "符合",
@@ -367,6 +407,12 @@
      "reason": "这段时间，模式数值里风最大的是钱函附近的格点：10 时 4.5 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：12 时 3.3 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 06:33",
      "level": "green",
@@ -380,11 +426,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -424,6 +472,12 @@
      "reason": "这段时间，模式数值里风最大的是钱函附近的格点：13 时 4.5 m/s（MSM）；推定视程最低也在 10 km 以上（小樽，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：15 时 3.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（小樽，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 09:47",
      "level": "green",
@@ -437,11 +491,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -488,6 +544,12 @@
      "reason": "［结冰］气象厅地域时序预报：后志地区17日15–18时天气“雨或雪”，气温在 −1～2 ℃ 之间，雨雪转换，路面容易结冰。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：18 时 3.9 m/s（MSM）；推定视程最低约 6.9 km（钱函，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 12:34",
      "level": "orange",
@@ -506,11 +568,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -558,6 +622,12 @@
      "reason": "［结冰］气象厅预报 后志、石狩地区：雨雪转换（雨夹雪，或先雨后雪），这段时间气温在 −1～2 ℃ 之间，路面容易结冰。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：18 时 3.9 m/s（MSM）；推定视程最低约 3.9 km（钱函，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 15:47",
      "level": "orange",
@@ -576,11 +646,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -629,6 +701,12 @@
      "reason": "［其他］气象厅对小樽、札幌发布了着雪注意报（电线、树木积雪），目前有效，按危险度时间序列这个时段在它管的时间里。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是小樽附近的格点：24 时 3.7 m/s（ECMWF）；推定视程最低约 1.7 km（钱函，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 20:31",
      "level": "orange",
@@ -648,11 +726,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -686,6 +766,12 @@
      "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：7 时 2.9 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：9 时 2.7 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 03:37",
      "level": "green",
@@ -699,6 +785,7 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [
@@ -707,6 +794,7 @@
    ],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "—",
     "pre": "符合",
@@ -746,6 +834,12 @@
      "reason": "这段时间，模式数值里风最大的是札幌附近的格点：12 时 2.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：9 时 2.7 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 06:33",
      "level": "green",
@@ -759,11 +853,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -803,6 +899,12 @@
      "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：13 时 2.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是札幌附近的格点：13 时 2.4 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌，MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 09:47",
      "level": "green",
@@ -816,11 +918,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -867,6 +971,12 @@
      "reason": "［结冰］气象厅预报 石狩地区：雨雪转换（雨夹雪，或先雨后雪），这段时间气温在 −1～2 ℃ 之间，路面容易结冰。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是惠庭附近的格点：18 时 2.6 m/s（ECMWF）；推定视程最低约 2.2 km（新千岁机场，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 12:34",
      "level": "orange",
@@ -885,11 +995,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -937,6 +1049,12 @@
      "reason": "［结冰］气象厅预报 石狩地区：雨雪转换（雨夹雪，或先雨后雪），这段时间气温在 −1～2 ℃ 之间，路面容易结冰。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是新千岁机场附近的格点：21 时 3.3 m/s（ECMWF）；推定视程最低约 860 m（惠庭，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-17 15:47",
      "level": "orange",
@@ -955,11 +1073,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -1012,6 +1132,14 @@
      "reason": "［吹雪］气象厅危险度时间序列：北广岛、惠庭、千岁17日21–24时最大风速 8 m/s（5 级），6 小时降雪 3 cm。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-15 22:28",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］推定视程约 490 m，不到 500 m（新千岁机场附近格点 24 时：风 5.4 m/s，每小时降水 1.6 mm，0.4 ℃（ECMWF））。"
+    },
     "obs": {
      "run_jst": "2026-12-17 20:31",
      "level": "orange",
@@ -1032,11 +1160,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",

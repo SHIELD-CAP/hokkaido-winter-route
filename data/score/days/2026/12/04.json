@@ -1,7 +1,7 @@
 {
  "date": "2026-12-04",
- "method": "route_score v2（2026-12-16：加实况重放）",
- "generated_jst": "2026-12-16 22:38",
+ "method": "route_score v3（2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
+ "generated_jst": "2026-12-30 02:14",
  "structure_from": "2026-12-04 22:12",
  "rows": [
   {
@@ -46,6 +46,16 @@
      "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O9",
+      "O3",
+      "O5"
+     ],
+     "reason": "［大雪］雪带预警：MSM 算出深川附近格点到 前一天 21 时为止 3 小时降水 4.8 mm（约 5–8 cm 雪）（只算 0.5 ℃ 以下；取数时间窗是前一天 18 时到当天 11 时），达到 3 小时 4.5 mm 或 6 小时 6 mm 的橙线（红线是 3 小时 7 mm 或 6 小时 10 mm）。窄雪带前…"
+    },
     "obs": {
      "run_jst": "2026-12-04 07:37",
      "level": "orange",
@@ -67,6 +77,7 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "确定",
    "replay": {
     "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
     "at_start": null,
@@ -86,6 +97,7 @@
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -125,6 +137,14 @@
      "reason": "这段时间，模式数值里风最大的是白金（青池）附近的格点：11 时 5 m/s（ECMWF）；推定视程最低约 4.3 km（白金（青池），ECMWF）。",
      "level_wo_r9": "green"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O8"
+     ],
+     "reason": "［大雪］数值模式算出 0 ℃ 以下的降水 12 小时 22 mm 以上或 24 小时 28 mm 以上（MSM：白金（青池）附近格点 12 小时 10.2 mm、24 小时 32.7 mm）。札幌下大雪时每 1 mm 降水常积 1.0–1.6 cm 雪。只有一个模式算到这个量，气象厅和另一个模式都没有对应信号，所以降…"
+    },
     "obs": {
      "run_jst": "2026-12-04 07:37",
      "level": "green",
@@ -138,11 +158,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "无自动封路数据",
     "eve": "无自动封路数据",
     "morn": "无自动封路数据",
     "pre": "无自动封路数据",
@@ -190,6 +212,14 @@
      "reason": "［其他］气象厅对美瑛、上富良野、富良野、芦别、三笠发布了雪崩注意报，目前有效（回程山路经过山区）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O7"
+     ],
+     "reason": "［结冰］回程山路天黑、没有备用路：数值模式算出有雪并且气温在 −3 ℃ 以下（道道 135 号富良野隧道一带附近格点 18 时 −6.6 ℃，ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-04 16:10",
      "level": "orange",
@@ -209,11 +239,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "无自动封路数据",
     "eve": "无自动封路数据",
     "morn": "无自动封路数据",
     "pre": "无自动封路数据",
@@ -262,6 +294,14 @@
      "reason": "［其他］气象厅对三笠、岩见泽、江别、札幌发布了着雪注意报（电线、树木积雪），目前有效。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 16.6 mm（岩见泽附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/3 23:00 前后起路面容易结冰；之后的夜间到清晨仍按容易结冰算，直到白天回到 3 ℃ 以上或又下 5 cm 以上的新雪（MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-04 16:10",
      "level": "orange",
@@ -283,6 +323,7 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": {
     "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
     "at_start": null,
@@ -295,6 +336,7 @@
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -334,6 +376,16 @@
      "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O3",
+      "O5"
+     ],
+     "reason": "［吹雪］两个数值模式（MSM、ECMWF）都算出平均风速 8 m/s 以上并有降雪（MSM：钱函附近格点 7 时 10.6 m/s；ECMWF：小樽附近格点 6 时 9.4 m/s）。"
+    },
     "obs": {
      "run_jst": "2026-12-04 04:49",
      "level": "orange",
@@ -353,11 +405,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "—",
     "pre": "符合",
@@ -405,6 +459,16 @@
      "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O3",
+      "O5"
+     ],
+     "reason": "［吹雪］数值模式 MSM 算出平均风速 8 m/s 以上并有降雪（钱函附近格点 9 时 9.8 m/s）。"
+    },
     "obs": {
      "run_jst": "2026-12-04 07:37",
      "level": "orange",
@@ -424,11 +488,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -474,6 +540,14 @@
      "reason": "［结冰］雨停前 12 小时下了约 21.2 mm（小樽附近格点），雨停后 12 小时内的夜里降到 −0.2 ℃，从 12/4 02:00 前后起路面容易结冰（MSM）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 21.6 mm（小樽附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/4 02:00 前后起路面容易结冰（MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-04 11:04",
      "level": "orange",
@@ -492,11 +566,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -543,6 +619,14 @@
      "reason": "［结冰］雨停前 12 小时下了约 21.2 mm（小樽附近格点），雨停后 12 小时内的夜里降到 −0.2 ℃，从 12/4 02:00 前后起路面容易结冰（MSM）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 21.6 mm（小樽附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/4 02:00 前后起路面容易结冰（MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-04 13:12",
      "level": "orange",
@@ -561,11 +645,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -612,6 +698,14 @@
      "reason": "［结冰］雨停前 12 小时下了约 21.2 mm（小樽附近格点），雨停后 12 小时内的夜里降到 −0.2 ℃，从 12/4 02:00 前后起路面容易结冰（MSM）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 21.6 mm（小樽附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/4 02:00 前后起路面容易结冰（MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-04 16:10",
      "level": "orange",
@@ -630,11 +724,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -684,6 +780,14 @@
      "reason": "［其他］气象厅对小樽、札幌发布了着雪注意报（电线、树木积雪），目前有效，按危险度时间序列这个时段在它管的时间里。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 21.6 mm（小樽附近格点），雨停后 12 小时内的夜里降到 −0.1 ℃，从 12/4 02:00 前后起路面容易结冰（MSM）。"
+    },
     "obs": {
      "run_jst": "2026-12-04 20:58",
      "level": "orange",
@@ -703,11 +807,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -747,6 +853,15 @@
      "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O3",
+      "O5"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 9.8 mm（新千岁机场附近格点），雨停后 12 小时内的夜里降到 −0.3 ℃，从 12/4 03:00 前后起路面容易结冰（MSM、ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-04 04:49",
      "level": "orange",
@@ -766,6 +881,7 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [
@@ -773,6 +889,7 @@
    ],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "—",
     "pre": "符合",
@@ -820,6 +937,15 @@
      "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O3",
+      "O5"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 9.8 mm（新千岁机场附近格点），雨停后 12 小时内的夜里降到 −0.3 ℃，从 12/4 03:00 前后起路面容易结冰（MSM、ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-04 07:37",
      "level": "orange",
@@ -839,6 +965,7 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [
@@ -846,6 +973,7 @@
    ],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -891,6 +1019,14 @@
      "reason": "［结冰］雨停前 12 小时下了约 3.8 mm（札幌附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 12/4 02:00 前后起路面容易结冰（MSM）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 9.8 mm（新千岁机场附近格点），雨停后 12 小时内的夜里降到 −0.3 ℃，从 12/4 03:00 前后起路面容易结冰（MSM、ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-04 11:04",
      "level": "orange",
@@ -909,11 +1045,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -960,6 +1098,14 @@
      "reason": "［结冰］雨停前 12 小时下了约 3.8 mm（札幌附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 12/4 02:00 前后起路面容易结冰（MSM）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 9.8 mm（新千岁机场附近格点），雨停后 12 小时内的夜里降到 −0.3 ℃，从 12/4 03:00 前后起路面容易结冰（MSM、ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-04 13:12",
      "level": "orange",
@@ -978,11 +1124,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -1028,6 +1176,14 @@
      "reason": "［结冰］雨停前 12 小时下了约 3.8 mm（札幌附近格点），雨停后 12 小时内的夜里降到 0 ℃，从 12/4 02:00 前后起路面容易结冰（MSM）。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 9.8 mm（新千岁机场附近格点），雨停后 12 小时内的夜里降到 −0.3 ℃，从 12/4 03:00 前后起路面容易结冰（MSM、ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-04 16:10",
      "level": "orange",
@@ -1046,11 +1202,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -1100,6 +1258,14 @@
      "reason": "［其他］气象厅对札幌、北广岛、惠庭、千岁发布了着雪注意报（电线、树木积雪），目前有效，按危险度时间序列这个时段在它管的时间里。",
      "level_wo_r9": "orange"
     },
+    "d2": {
+     "run_jst": "2026-12-02 22:01",
+     "level": "orange",
+     "rules": [
+      "O3"
+     ],
+     "reason": "［结冰］雨停前 12 小时下了约 9.8 mm（新千岁机场附近格点），雨停后 12 小时内的夜里降到 −0.3 ℃，从 12/4 03:00 前后起路面容易结冰（MSM、ECMWF）。"
+    },
     "obs": {
      "run_jst": "2026-12-04 20:58",
      "level": "orange",
@@ -1119,11 +1285,13 @@
     "red": null
    },
    "weather_closure": "",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
    "result": {
+    "d2": "符合",
     "eve": "符合",
     "morn": "符合",
     "pre": "符合",
@@ -1131,7 +1299,5 @@
    }
   }
  ],
- "weather_closures_outside_windows": [
-  "道央道 美唄IC→深川IC（下り：名寄方面）通行止め，原因“雪”：12-03 20:50 还没有，12-03 22:45 首次看到，12-03 22:45 最后看到，12-04 01:15 已没有"
- ]
+ "weather_closures_outside_windows": []
 }
