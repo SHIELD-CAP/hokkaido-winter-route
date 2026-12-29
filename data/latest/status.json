@@ -1,13 +1,13 @@
 {
- "fetched_utc": "2026-12-29T18:17:25.139Z",
- "fetched_jst": "2026-12-30 03:17 JST",
+ "fetched_utc": "2026-12-29T23:55:39.593Z",
+ "fetched_jst": "2026-12-30 08:55 JST",
  "msm": {
   "ok": true,
-  "init_utc": "2026-12-29T12:00:00.000Z"
+  "init_utc": "2026-12-29T18:00:00.000Z"
  },
  "ifs": {
   "ok": true,
-  "init_utc": "2026-12-29T06:00:00.000Z"
+  "init_utc": "2026-12-29T12:00:00.000Z"
  },
  "msm_grid": {
   "ok": true
@@ -18,11 +18,11 @@
  "jma": {
   "ok": 12,
   "of": 12,
-  "archived_changed": 0
+  "archived_changed": 12
  },
  "jma_extra": {
   "info_archived": 0,
-  "aero_archived": 0
+  "aero_archived": 1
  },
  "note": "msm.json / ifs.json 取不到时保留上一次成功的版本；判断新旧请看 msm.json 里的 fetched_utc 和 init_utc。"
 }
