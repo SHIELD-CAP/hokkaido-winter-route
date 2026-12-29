@@ -1,0 +1,40 @@
+name: 新雪×风回测
+
+# “24 小时新雪多、风不大也封”这条候选规则的预报口径回测（道央道北段，一日游去程、回程）。
+# 要取 Open-Meteo 往期预报（MSM 提前一天那一轮），所以放在这里跑。改了脚本或实测数据就自动跑，也可以手动运行。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/fresh_wind/**'
+      - 'data/obs/etrn/**'
+      - '.github/workflows/backtest-fresh-wind.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-fresh-wind
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 回测
+        run: python3 scripts/fresh_wind/backtest_fresh_wind_msm.py > /tmp/fresh_wind_msm.md && mv /tmp/fresh_wind_msm.md data/backtest/fresh_wind_msm.md
+      - name: 提交结果
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/backtest/fresh_wind_msm.md data/backtest/msm_prev_day1_north_wind.json.gz
+          if git diff --cached --quiet; then echo '结果没有变化'; exit 0; fi
+          git commit -m "新雪×风回测结果 $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 7
+          done
+          exit 1
