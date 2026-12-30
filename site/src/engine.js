@@ -7,7 +7,7 @@
 (function (root) {
 'use strict';
 
-const RULES_VERSION = 'v6.12 · 2026-12-31 修订';
+const RULES_VERSION = 'v6.12.1 · 2026-12-31 修订';
 const JMA = 'https://www.jma.go.jp/bosai/';
 const OM = 'https://api.open-meteo.com/v1/forecast';
 const OME = 'https://ensemble-api.open-meteo.com/v1/ensemble';
@@ -1832,11 +1832,13 @@ function aggregateReasons(units, nameOf, allCount, groupOf) {
   const agg = new Map();
   units.forEach(u => u.reasons.forEach(r => {
     if (r.level === 'green' || r.level === 'gray') return;
-    const k = r.dk.startsWith('model|') ? (groupOf || nameOf)(u) + '|' + r.dk : r.dk;
+    // 2026-12-31 修：同一个 dk 可能分红、橙两档（例：预报文字“风强”在有的格子判红 R2、有的降成橙 O1），按等级分开合并；
+    // 原来按 dk 合并，先见到的那条没有 areas 时会报错（12/31 05 时的预报触发，整页算不出来）
+    const k = (r.dk.startsWith('model|') ? (groupOf || nameOf)(u) + '|' + r.dk : r.dk) + '|' + r.level;
     if (!agg.has(k)) agg.set(k, Object.assign({}, r, { segs: [], areas: r.areas ? [] : null }));
     const a = agg.get(k);
     if (!a.segs.includes(nameOf(u))) a.segs.push(nameOf(u));
-    if (r.areas) r.areas.forEach(x => { if (!a.areas.includes(x)) a.areas.push(x); });
+    if (r.areas) { if (!a.areas) a.areas = []; r.areas.forEach(x => { if (!a.areas.includes(x)) a.areas.push(x); }); }
   }));
   const out = [];
   agg.forEach(a => {
