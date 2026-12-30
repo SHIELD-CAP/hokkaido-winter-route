@@ -687,7 +687,7 @@ def day_md(s):
     vrs = [r for r in s['rows'] if r.get('vis_ref')]
     if vrs:
         out += ['## 岩见泽、札幌实测视程（开始前 6 小时的整点值，参考，不计分）', '',
-                '2026-12-31 加。候选规则（只用于一日游回程高速，还没上线）：岩见泽开始前 6 小时里不到 1 km 的整点有 3 个以上就判🔴。两冬回测：这样的 5 天回程那段都封着，但只接住 9 个封路日里的 5 个。其余各段只列数值。', '']
+                '2026-12-31 加。一日游回程高速另写网站规则 R10（2026-12-31 起上线，网站 v6.12）会不会亮：岩见泽开始前 6 小时里不到 1 km 的整点有 3 个以上就判🔴。两冬回测：这样的 5 天回程那段都封着，但只接住 9 个封路日里的 5 个。12-31 以前网站还没有这条，这里是按实测补算的。其余各段只列数值。', '']
         for r in vrs:
             parts = []
             for nm, v in r['vis_ref'].items():
@@ -695,7 +695,7 @@ def day_md(s):
             act = {'确定': '封了', '可能': '可能封了', '': '没封'}[r['weather_closure']]
             if r['key'].startswith('A|S4'):   # 候选规则只在一日游回程高速上回测过
                 iw = r['vis_ref'].get('岩见泽')
-                verdict = '岩见泽没有数据，候选规则判断不了' if not iw else f"候选规则{'会' if iw['lt1'] >= 3 else '不会'}判🔴"
+                verdict = '岩见泽没有数据，R10 判断不了' if not iw else f"R10 {'会' if iw['lt1'] >= 3 else '不会'}判🔴"
                 out.append(f"- {r['name']} {r['time']}：{'；'.join(parts)}。{verdict}；实际{act}。")
             else:
                 out.append(f"- {r['name']} {r['time']}：{'；'.join(parts)}。实际{act}。")
