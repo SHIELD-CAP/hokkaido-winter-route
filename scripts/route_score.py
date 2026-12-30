@@ -268,8 +268,13 @@ def clamp(c, rows):
     if not R:
         return
     c['prev'] = max(c['prev'], min(r['prev'] for r in R))
-    if c['next'] is not None and all(r['next'] is not None for r in R):
-        c['next'] = min(c['next'], max(r['next'] for r in R))
+    if all(r['next'] is not None for r in R):
+        if c['next'] is not None:
+            c['next'] = min(c['next'], max(r['next'] for r in R))
+        else:
+            # iHighway 最后一次轮询还在列、下一次轮询还没来，而帖子已经写明解除：以帖子的解除时刻为准（2026-12-30 加）
+            c['next'] = max(r['next'] for r in R)
+            c['ongoing'] = False
     c['clamped'] = True
 
 
