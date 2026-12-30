@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "generated_jst": "2026-12-30 20:21",
+ "generated_jst": "2026-12-30 22:51",
  "method": "route_score v3（2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
  "note": "各段、各格在时段开始前最后一份存档里的等级（网站同一套程序算的，存档约每 3 小时一份）",
  "items": {
@@ -97,7 +97,7 @@
    "run_jst": "2026-12-30 20:21",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是钱函附近的格点：21 时 6.5 m/s（MSM）；推定视程最低约 2.9 km（钱函，MSM）。",
-   "started": false
+   "started": true
   },
   "B|B2|06–09": {
    "level": "red",
@@ -158,7 +158,7 @@
    "run_jst": "2026-12-30 20:21",
    "rules": [],
    "reason": "这段时间，模式数值里风最大的是札幌南 IC附近的格点：21 时 3.1 m/s（ECMWF）；推定视程最低约 6.5 km（札幌 JCT，ECMWF）。",
-   "started": false
+   "started": true
   }
  }
 }
