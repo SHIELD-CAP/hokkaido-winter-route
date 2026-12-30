@@ -446,6 +446,25 @@ def r9_eval(seg, t, R, recs):
     return None, ''
 
 
+VIS_ST = (('15356', '岩见泽'), ('14163', '札幌'))
+
+
+def vis_ref(a):
+    """开始前 6 小时（a−6h 到 a−1h 的 6 个整点）岩见泽、札幌的 AMeDAS 实测视程：最低多少 km、不到 1 km 的整点几个。
+    只作参考，不计分（2026-12-31 加，M 同意的第 6 条）。两冬回测：回程 19–20 时，岩见泽 13–18 时不到 1 km 的整点有 3 个以上的 5 天，
+    5 天回程那段都封着；最低不到 0.5 km 的 10 天里封 7 天（scripts 外的试算，见 analysis/2026-12-31_年初暴雪监测.md）。"""
+    out = {}
+    for sid, nm in VIS_ST:
+        vals = []
+        for k in range(6, 0, -1):
+            t = a - timedelta(hours=k)
+            r = amd_day(t.date()).get(sid, {}).get(t)
+            if r and r['vis'] is not None:
+                vals.append(r['vis'] / 1000)
+        out[nm] = None if not vals else {'n': len(vals), 'min_km': round(min(vals), 2), 'lt1': sum(1 for v in vals if v < 1.0)}
+    return out
+
+
 def replay(segkey, a):
     """一日游去程、回程高速：时段开始前 8 小时到开始前 10 分钟，每 10 分钟的 R9 等级（按现行规则）"""
     R = obs_rule()
@@ -607,6 +626,7 @@ def score_day(day, arcs, cls):
                      'window': [a.strftime('%Y-%m-%d %H:%M'), b.strftime('%Y-%m-%d %H:%M')],
                      'road': spec['desc'] if spec else NO_DATA.get(segkey, ''),
                      'versions': vers, 'lead': lead, 'weather_closure': w, 'near12': near, 'replay': rp,
+                     'vis_ref': vis_ref(a) if spec else None,
                      'weather_closures': wx, 'other_closures': other, 'unmatched': unmatched, 'planned_closures': planned, 'result': res})
     # 当天路线上封过、但不在各段时段里的天气封路（例如去程时段以外的道央道封路）
     day_a, day_b = d0, d0 + timedelta(days=1)
@@ -663,6 +683,21 @@ def day_md(s):
             st = EMOJI[rp['at_start']] + '（' + rp['at_start_why'] + '）' if rp['at_start'] else '没有触发'
             miss = f"；其中 {rp['missing_steps']} 个时刻实况缺" if rp['missing_steps'] else ''
             out.append(f"- {r['name']} {r['time']}：开始前 10 分钟（{rp['at_start_obs']}）{st}。开始前 8 小时内：{runs}{miss}。")
+        out.append('')
+    vrs = [r for r in s['rows'] if r.get('vis_ref')]
+    if vrs:
+        out += ['## 岩见泽、札幌实测视程（开始前 6 小时的整点值，参考，不计分）', '',
+                '2026-12-31 加。候选规则（只用于一日游回程高速，还没上线）：岩见泽开始前 6 小时里不到 1 km 的整点有 3 个以上就判🔴。两冬回测：这样的 5 天回程那段都封着，但只接住 9 个封路日里的 5 个。其余各段只列数值。', '']
+        for r in vrs:
+            parts = []
+            for nm, v in r['vis_ref'].items():
+                parts.append(f"{nm} 没有数据" if not v else f"{nm} 最低 {v['min_km']:g} km、不到 1 km 的整点 {v['lt1']} 个（共 {v['n']} 个整点）")
+            act = {'确定': '封了', '可能': '可能封了', '': '没封'}[r['weather_closure']]
+            if r['key'].startswith('A|S4'):   # 候选规则只在一日游回程高速上回测过
+                hit = (r['vis_ref'].get('岩见泽') or {}).get('lt1', 0) >= 3
+                out.append(f"- {r['name']} {r['time']}：{'；'.join(parts)}。候选规则{'会' if hit else '不会'}判🔴；实际{act}。")
+            else:
+                out.append(f"- {r['name']} {r['time']}：{'；'.join(parts)}。实际{act}。")
         out.append('')
     det = [r for r in s['rows'] if r['weather_closures'] or r['other_closures'] or r['unmatched'] or r.get('planned_closures')]
     if det:

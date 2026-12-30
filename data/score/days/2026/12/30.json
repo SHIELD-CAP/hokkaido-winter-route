@@ -1,7 +1,7 @@
 {
  "date": "2026-12-30",
  "method": "route_score v4（2026-12-31：计划封闭单列不计分；2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
- "generated_jst": "2026-12-31 00:09",
+ "generated_jst": "2026-12-31 00:42",
  "structure_from": "2026-12-30 22:51",
  "rows": [
   {
@@ -99,6 +99,10 @@
     "missing_steps": 45,
     "runs": []
    },
+   "vis_ref": {
+    "岩见泽": null,
+    "札幌": null
+   },
    "weather_closures": [
     "道央道 江別東IC→深川IC（下り：名寄方面）通行止め，原因“雪”：12-30 10:50 还没有，12-30 12:20 首次看到，12-30 12:20 最后看到，12-30 20:05 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
     "道央道 美唄IC—深川IC（两个方向）通行止め，原因“吹雪”：人工核定（data/closures_nexco.csv），12-30 10:50 开始，12-30 20:30 解除〔重叠：确定〕",
@@ -173,6 +177,7 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -260,6 +265,7 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -342,6 +348,10 @@
     "missing_steps": 48,
     "runs": []
    },
+   "vis_ref": {
+    "岩见泽": null,
+    "札幌": null
+   },
    "weather_closures": [
     "道央道 深川IC→江別東IC（上り：函館方面）通行止め，原因“雪”：12-30 10:50 还没有，12-30 12:20 首次看到，12-30 12:20 最后看到，12-30 20:05 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
     "道央道 旭川鷹栖IC→札幌IC（上り：函館方面）通行止め，原因“雪”：12-30 12:20 还没有，12-30 20:05 首次看到，12-30 20:05 最后看到，12-30 21:29 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
@@ -422,6 +432,10 @@
    "weather_closure": "确定",
    "near12": "确定",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": null,
+    "札幌": null
+   },
    "weather_closures": [
     "札樽道 銭函IC→小樽IC（上り：小樽方面）通行止め，原因“雪”：12-30 08:25 还没有，12-30 12:20 首次看到，12-30 12:20 最后看到，12-30 13:19 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
     "札樽道 小樽IC→銭函IC（下り：札幌方面）通行止め，原因“雪”：12-30 08:25 还没有，12-30 12:20 首次看到，12-30 12:20 最后看到，12-30 13:19 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
@@ -514,6 +528,10 @@
    "weather_closure": "确定",
    "near12": "确定",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": null,
+    "札幌": null
+   },
    "weather_closures": [
     "札樽道 銭函IC→小樽IC（上り：小樽方面）通行止め，原因“雪”：12-30 08:25 还没有，12-30 12:20 首次看到，12-30 12:20 最后看到，12-30 13:19 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
     "札樽道 小樽IC→銭函IC（下り：札幌方面）通行止め，原因“雪”：12-30 08:25 还没有，12-30 12:20 首次看到，12-30 12:20 最后看到，12-30 13:19 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
@@ -606,6 +624,10 @@
    "weather_closure": "确定",
    "near12": "确定",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": null,
+    "札幌": null
+   },
    "weather_closures": [
     "札樽道 銭函IC→小樽IC（上り：小樽方面）通行止め，原因“雪”：12-30 08:25 还没有，12-30 12:20 首次看到，12-30 12:20 最后看到，12-30 13:19 已没有（起止按 NEXCO 帖收窄）〔重叠：确定〕",
     "札樽道 小樽IC→銭函IC（下り：札幌方面）通行止め，原因“雪”：12-30 08:25 还没有，12-30 12:20 首次看到，12-30 12:20 最后看到，12-30 13:19 已没有（起止按 NEXCO 帖收窄）〔重叠：确定〕",
@@ -696,6 +718,10 @@
    "weather_closure": "",
    "near12": "确定",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": null,
+    "札幌": null
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -777,6 +803,10 @@
    "weather_closure": "",
    "near12": "确定",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": null,
+    "札幌": null
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -845,6 +875,10 @@
    "weather_closure": "",
    "near12": "确定",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": null,
+    "札幌": null
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -927,6 +961,10 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": null,
+    "札幌": null
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -1021,6 +1059,10 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": null,
+    "札幌": null
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -1113,6 +1155,10 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": null,
+    "札幌": null
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -1199,6 +1245,10 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": null,
+    "札幌": null
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -1278,6 +1328,10 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": null,
+    "札幌": null
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -1348,6 +1402,10 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": null,
+    "札幌": null
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],

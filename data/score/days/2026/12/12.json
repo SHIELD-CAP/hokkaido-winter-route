@@ -1,7 +1,7 @@
 {
  "date": "2026-12-12",
  "method": "route_score v4（2026-12-31：计划封闭单列不计分；2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
- "generated_jst": "2026-12-31 00:08",
+ "generated_jst": "2026-12-31 00:42",
  "structure_from": "2026-12-12 22:04",
  "rows": [
   {
@@ -78,6 +78,18 @@
     "missing_steps": 0,
     "runs": []
    },
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 3.01,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 1.46,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -144,6 +156,7 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -223,6 +236,7 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -304,6 +318,18 @@
     "missing_steps": 0,
     "runs": []
    },
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 11.03,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 0.68,
+     "lt1": 1
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -373,6 +399,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 3.01,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 1.46,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -450,6 +488,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 3.01,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 1.46,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -527,6 +577,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 10.04,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 1.92,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -604,6 +666,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 10.04,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 2.73,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -674,6 +748,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 11.03,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 0.68,
+     "lt1": 1
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -742,6 +828,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 9.87,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 0.68,
+     "lt1": 1
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -811,6 +909,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 3.01,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 1.46,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -888,6 +998,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 3.01,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 1.46,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -965,6 +1087,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 10.04,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 1.92,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -1042,6 +1176,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 10.04,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 2.73,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -1112,6 +1258,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 11.03,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 0.68,
+     "lt1": 1
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -1182,6 +1340,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 9.87,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 0.68,
+     "lt1": 1
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],

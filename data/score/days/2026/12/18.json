@@ -1,7 +1,7 @@
 {
  "date": "2026-12-18",
  "method": "route_score v4（2026-12-31：计划封闭单列不计分；2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
- "generated_jst": "2026-12-31 00:09",
+ "generated_jst": "2026-12-31 00:42",
  "structure_from": "2026-12-18 21:42",
  "rows": [
   {
@@ -100,6 +100,18 @@
     "missing_steps": 0,
     "runs": []
    },
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 1.77,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 2.32,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -191,6 +203,7 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -286,6 +299,7 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -391,6 +405,18 @@
     "missing_steps": 0,
     "runs": []
    },
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 4.52,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 15.94,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -474,6 +500,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 1.77,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 2.32,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -569,6 +607,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 1.77,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 2.32,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [
     "札樽道 札幌JCT→札幌西IC（上り：小樽方面）通行止め，原因“その他”：12-18 10:20 还没有，12-18 11:05 首次看到，12-18 13:35 最后看到，12-18 14:15 已没有〔重叠：确定〕",
@@ -666,6 +716,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 2.13,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 2.87,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [
     "札樽道 札幌JCT→札幌西IC（上り：小樽方面）通行止め，原因“その他”：12-18 10:20 还没有，12-18 11:05 首次看到，12-18 13:35 最后看到，12-18 14:15 已没有〔重叠：确定〕",
@@ -764,6 +826,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 2.13,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 17.54,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -862,6 +936,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 4.52,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 18.09,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -958,6 +1044,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 3.21,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 15.94,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -1039,6 +1137,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 1.77,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 2.32,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
@@ -1130,6 +1240,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 1.77,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 2.32,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [
     "道央道 札幌南IC→札幌JCT（下り：名寄方面）通行止め，原因“その他”：12-18 10:20 还没有，12-18 11:05 首次看到，12-18 13:35 最后看到，12-18 14:15 已没有〔重叠：确定〕",
@@ -1227,6 +1349,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 2.13,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 2.87,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [
     "道央道 札幌南IC→札幌JCT（下り：名寄方面）通行止め，原因“その他”：12-18 10:20 还没有，12-18 11:05 首次看到，12-18 13:35 最后看到，12-18 14:15 已没有〔重叠：确定〕",
@@ -1326,6 +1460,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 2.13,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 17.54,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [
     "道央道 恵庭IC→千歳恵庭JCT（上り：函館方面）通行止め，原因“事故”：12-18 17:00 还没有，12-18 17:45 首次看到，12-18 18:30 最后看到，12-18 19:20 已没有〔重叠：确定〕"
@@ -1425,6 +1571,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 4.52,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 18.09,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [
     "道央道 恵庭IC→千歳恵庭JCT（上り：函館方面）通行止め，原因“事故”：12-18 17:00 还没有，12-18 17:45 首次看到，12-18 18:30 最后看到，12-18 19:20 已没有〔重叠：确定〕"
@@ -1522,6 +1680,18 @@
    "weather_closure": "",
    "near12": "",
    "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 3.21,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 15.94,
+     "lt1": 0
+    }
+   },
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
