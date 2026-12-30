@@ -694,8 +694,9 @@ def day_md(s):
                 parts.append(f"{nm} 没有数据" if not v else f"{nm} 最低 {v['min_km']:g} km、不到 1 km 的整点 {v['lt1']} 个（共 {v['n']} 个整点）")
             act = {'确定': '封了', '可能': '可能封了', '': '没封'}[r['weather_closure']]
             if r['key'].startswith('A|S4'):   # 候选规则只在一日游回程高速上回测过
-                hit = (r['vis_ref'].get('岩见泽') or {}).get('lt1', 0) >= 3
-                out.append(f"- {r['name']} {r['time']}：{'；'.join(parts)}。候选规则{'会' if hit else '不会'}判🔴；实际{act}。")
+                iw = r['vis_ref'].get('岩见泽')
+                verdict = '岩见泽没有数据，候选规则判断不了' if not iw else f"候选规则{'会' if iw['lt1'] >= 3 else '不会'}判🔴"
+                out.append(f"- {r['name']} {r['time']}：{'；'.join(parts)}。{verdict}；实际{act}。")
             else:
                 out.append(f"- {r['name']} {r['time']}：{'；'.join(parts)}。实际{act}。")
         out.append('')
