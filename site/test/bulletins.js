@@ -103,4 +103,23 @@ const at = (rd, codes, head, comment) => HKR.parseBulletin({ reportDatetime: rd,
   assert.strictEqual(fmt(b.sentences[0].groups[0].e), '12-26 21:00');
   console.log('# 引き続き、 OK：' + b.zh);
 }
-console.log('\n解说信息的读法检查都通过（含 12/26 加的细分地区两项、12/27 加的转折句和“引き続き、”两项）。');
+{ // 带月份的日期（2026-12-31 加）：12/30 的几份解说信息写“１月１日から２日にかけて”，原来认不出“月”，整句时段读成空、不计等级
+  const yr = ms => new Date(ms + 9 * 3600e3).getUTCFullYear();
+  const b = at('2026-12-30T16:04:00+09:00', ['010100'], '北海道地方では、１月１日から２日にかけて、猛ふぶきや車両が埋まるほどの大きな吹きだまりによる立ち往生の発生、車の運転が困難になるなどの交通障害に厳重に警戒してください。また、暴風や高波にも警戒が必要です。');
+  const g = b.sentences[0].groups[0];
+  assert.ok(b.sentences[0].ok, b.zh);
+  assert.strictEqual(fmt(g.s), '01-01 00:00'); assert.strictEqual(fmt(g.e), '01-03 00:00'); assert.strictEqual(yr(g.s), 2027);
+  // 前一个日期不带月份、后一个带：“31日から1月1日にかけて”
+  const b2 = at('2026-12-30T16:00:00+09:00', ['016010','016020','016030'], '石狩地方では、３１日から１月１日にかけて、大雪による交通障害に警戒してください。');
+  const g2 = b2.sentences[0].groups[0];
+  assert.strictEqual(fmt(g2.s), '12-31 00:00'); assert.strictEqual(fmt(g2.e), '01-02 00:00'); assert.strictEqual(yr(g2.e), 2027);
+  // “1月1日は”＝那一天
+  const b3 = at('2026-12-31T05:00:00+09:00', ['016010','016020','016030'], '石狩地方では、１月１日は大雪による交通障害に警戒してください。');
+  const g3 = b3.sentences[0].groups[0];
+  assert.strictEqual(fmt(g3.s), '01-01 00:00'); assert.strictEqual(fmt(g3.e), '01-02 00:00');
+  // 不带月份的写法照旧：“２日にかけて”（12/31 发布）
+  const b4 = at('2026-12-31T05:00:00+09:00', ['016010','016020','016030'], '石狩地方では、２日にかけて、猛ふぶきや吹きだまりによる交通障害に警戒してください。');
+  assert.strictEqual(fmt(b4.sentences[0].groups[0].e), '01-03 00:00');
+  console.log('# 带月份的日期 OK：' + b.zh);
+}
+console.log('\n解说信息的读法检查都通过（含 12/26 加的细分地区两项、12/27 加的转折句和“引き続き、”两项、12/31 加的带月份日期）。');
