@@ -761,7 +761,7 @@ function withQ(s) {
   return Object.assign({}, s, { Q });
 }
 const RANK = { black: 4, red: 3, orange: 2, gray: 1, green: 0 };
-const PRIO = ['K4', 'K1', 'K2', 'R1', 'R6', 'R9', 'R2', 'R3', 'R5', 'R7', 'R4', 'H2', 'R8', 'R8f', 'R4m', 'W1', 'W2', 'O1', 'O2', 'R9o', 'O9', 'O9f', 'O6', 'O3', 'O4', 'O7', 'O5', 'R5o', 'R7o', 'O8', 'E1', 'H1'];
+const PRIO = ['K4', 'K1', 'K2', 'R1', 'R9', 'R2', 'R3', 'R5', 'R7', 'R4', 'H2', 'R8', 'R8f', 'R4m', 'R6', 'W1', 'W2', 'O1', 'O2', 'R9o', 'O9', 'O9f', 'O6', 'O3', 'O4', 'O7', 'O5', 'R5o', 'R7o', 'O8', 'E1', 'H1'];
 const prio = r => { const i = PRIO.indexOf(r.rule); return i < 0 ? 99 : i; };
 const byLevelPrio = (a, b) => (RANK[b.level] - RANK[a.level]) || (prio(a) - prio(b));
 const LV_WORD = { black: '可能交通瘫痪', red: '不宜出行', orange: '要注意' };
@@ -1028,7 +1028,7 @@ const R4_BUF = 2 * H;
 const PLANNED_URL = 'https://www.e-nexco.co.jp/cms_assets/emergency/2026/12/28/261228_%E6%8E%92%E9%9B%AA%E4%BD%9C%E6%A5%AD%E3%81%AB%E4%BC%B4%E3%81%86%E5%A4%9C%E9%96%93%E9%80%9A%E8%A1%8C%E6%AD%A2%E3%82%81.pdf';
 const PLANNED = ['2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'].map(d => ({
   s: msAt(d, 22), e: msAt(d, 29), rows: { B1: '札樽道札幌西IC—札幌JCT', B2: '道央道札幌南IC—札幌JCT' },
-  text: '12/29–1/3 每晚 22 时到次日 5 时，道央道札幌南IC—札幌JCT、札樽道札幌西IC—札幌JCT 两个方向为运走路肩积雪封闭（排雪作业），绕行札幌新道（国道 274 号、5 号）等一般道；解除时刻可能随降雪变动'
+  text: '12/29–1/3 每晚 22 时到次日 5 时，道央道札幌南IC—札幌JCT、札樽道札幌西IC—札幌JCT 两个方向封闭，用卡车运走路肩上堆积的雪（运搬排雪）；绕行札幌新道（国道 274 号、5 号）等一般道；解除时刻可能随降雪情况变动'
 }));
 function plannedFor(rowId, ds, h0, h1) {
   const a = msAt(ds, h0), b = msAt(ds, h1);
@@ -1952,9 +1952,12 @@ function buildRouteDays(ctx, route) {
         const pl = plannedFor(route.rows[ri].id, ds, route.cols[ci][0], route.cols[ci][1]);
         if (!pl) return;
         if (c._past) { if (RANK[c._hidLv] < RANK.red) { c._hidLv = 'red'; c._hidWhy = 'NEXCO 公告的计划封闭'; } return; }
-        const sec = pl.rows[route.rows[ri].id];
-        if (RANK[c.level] < RANK.red) c.level = 'red';
-        c.reasons = [mkReason('red', 'R6', `［其他］NEXCO 东日本北海道支社公告：${pl.text}。本段的${sec}在这个时段里封着。`, 'NEXCO 东日本北海道支社公告（2026-12-28）', `NEXCO 公告的夜间封闭（${sec}，22 时起）`, { rt: '其他', url: PLANNED_URL, dk: 'plan|' + sec })].concat(c.reasons.filter(r => r.level !== 'green'));
+        const sec = pl.rows[route.rows[ri].id], hFrom = jp(Math.max(pl.s, msAt(ds, route.cols[ci][0]))).h;
+        const r6 = mkReason('red', 'R6', `［其他］NEXCO 东日本北海道支社公告：${pl.text}。本段的${sec}这个时段 ${hFrom} 时起封闭。`, 'NEXCO 东日本北海道支社公告（2026-12-28）', `NEXCO 公告的夜间封闭（${sec}，${hFrom} 时起）`, { rt: '其他', url: PLANNED_URL, dk: 'plan|' + sec });
+        const wasRed = RANK[c.level] >= RANK.red, keep = c.reasons.filter(r => r.level !== 'green');
+        if (!wasRed) c.level = 'red';
+        // 本来就因天气判红（或更高）的格子，天气的依据排在前面；否则公告排第一
+        c.reasons = wasRed ? keep.filter(r => RANK[r.level] >= RANK.red).concat([r6], keep.filter(r => RANK[r.level] < RANK.red)) : [r6].concat(keep);
       }));
       // 高速封闭的解除一般要等除雪、巡查结束：红格之后的一格至少是橙
       cells.forEach(row => row.forEach((c, ci) => {
@@ -1983,6 +1986,14 @@ function buildRouteDays(ctx, route) {
         if (level === 'green' && missing.length) level = 'gray';
         reasons = aggregateReasons(live, u => u._col + ' 时' + u._row, -1, u => u._row).map(r => Object.assign(r, { cell: r.segs[0], seg: '' }));
         day.headline = headlineOf(reasons, level, RANK[level] >= RANK.orange ? cellsWhere(route, cells, level) : '', missing);
+        // v6.11：红格只来自 NEXCO 公告的计划封闭时，结论先写这一句，再写其余时段最差的等级，免得天气的风险被夜间封闭盖住
+        const redCells = live.filter(c => RANK[c.level] >= RANK.red);
+        if (level === 'red' && redCells.length && redCells.every(c => c.reasons.filter(r => RANK[r.level] >= RANK.red).every(r => r.rule === 'R6'))) {
+          const rest = live.filter(c => !redCells.includes(c)), lv2 = rest.reduce((a, c) => maxLv(a, c.level), 'green');
+          const rs2 = aggregateReasons(rest, u => u._col + ' 时' + u._row, -1, u => u._row);
+          const head = `${cellsWhere(route, cells, 'red').replace(LV_WORD.red, '')}是 NEXCO 公告的夜间排雪封闭，判🔴。`;
+          day.headline = head + (!rest.length ? '' : lv2 === 'green' ? '其余时段都是绿色。' : '其余时段：' + headlineOf(rs2, lv2, RANK[lv2] >= RANK.orange ? cellsWhere(route, cells, lv2) : '', missing));
+        }
         if (level === 'green') reasons = [mkReason('green', 'ctx', '札樽道段、道央道段各个时段都是绿色。', '')];
       }
       day.notes = mergeNotes(live.map(c => c._notes));
