@@ -66,6 +66,7 @@ def spans_from_csv():
     spans = collections.defaultdict(list)
     P = lambda s: dt.datetime.strptime(s.strip(), '%Y-%m-%d %H:%M')
     for r in csv.DictReader(open(REPO + '/data/closures_nexco.csv', encoding='utf-8')):
+        if (r.get('类别') or '').strip() == '计划封闭': continue   # NEXCO 事先公告的封闭（2026-12-31 加类别列）
         c = rcat(r['原因'])
         if not c: continue
         road = r['道路'][:2]

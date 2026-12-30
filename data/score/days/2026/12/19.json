@@ -1,7 +1,7 @@
 {
  "date": "2026-12-19",
- "method": "route_score v3（2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
- "generated_jst": "2026-12-30 02:15",
+ "method": "route_score v4（2026-12-31：计划封闭单列不计分；2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
+ "generated_jst": "2026-12-31 00:09",
  "structure_from": "2026-12-19 21:37",
  "rows": [
   {
@@ -129,6 +129,7 @@
    ],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "中",
     "eve": "中",
@@ -218,6 +219,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "无自动封路数据",
     "eve": "无自动封路数据",
@@ -315,6 +317,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "无自动封路数据",
     "eve": "无自动封路数据",
@@ -433,6 +436,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "空报（前后12小时内封过）",
     "eve": "空报（前后12小时内封过）",
@@ -525,6 +529,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "空报（前后12小时都没封）",
     "eve": "空报（前后12小时都没封）",
@@ -630,6 +635,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "空报（前后12小时都没封）",
     "eve": "空报（前后12小时都没封）",
@@ -730,6 +736,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "空报（前后12小时都没封）",
     "eve": "空报（前后12小时都没封）",
@@ -830,6 +837,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "空报（前后12小时都没封）",
     "eve": "空报（前后12小时都没封）",
@@ -931,6 +939,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "空报（前后12小时都没封）",
     "eve": "空报（前后12小时都没封）",
@@ -1030,6 +1039,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "空报（前后12小时都没封）",
     "eve": "空报（前后12小时都没封）",
@@ -1112,6 +1122,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "空报（前后12小时都没封）",
     "eve": "空报（前后12小时都没封）",
@@ -1204,6 +1215,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "空报（前后12小时都没封）",
     "eve": "空报（前后12小时都没封）",
@@ -1294,6 +1306,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "空报（前后12小时都没封）",
     "eve": "空报（前后12小时都没封）",
@@ -1384,6 +1397,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "空报（前后12小时都没封）",
     "eve": "空报（前后12小时都没封）",
@@ -1476,6 +1490,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "空报（前后12小时都没封）",
     "eve": "空报（前后12小时都没封）",
@@ -1568,6 +1583,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "空报（前后12小时都没封）",
     "eve": "空报（前后12小时都没封）",

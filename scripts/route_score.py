@@ -54,7 +54,7 @@ OUT = os.path.join(ROOT, 'data', 'score')
 PREWIN = os.path.join(ROOT, 'data', 'latest', 'prewindow.json')
 AMD = os.path.join(ROOT, 'data', 'obs', 'amedas')
 ENGINE = os.path.join(ROOT, 'site', 'src', 'engine.js')
-METHOD = 'route_score v3（2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）'
+METHOD = 'route_score v4（2026-12-31：计划封闭单列不计分；2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）'
 
 RANK = {'black': 4, 'red': 3, 'orange': 2, 'green': 1, 'gray': 0}
 EMOJI = {'black': '⬛', 'red': '🔴', 'orange': '🟠', 'green': '🟢', 'gray': '⬜'}
@@ -235,8 +235,10 @@ def nexco_rows():
             else:
                 last, nxt = (e0 or s1), e1
             reason = r.get('原因', '')
+            # 类别＝计划封闭：NEXCO 事先公告的封闭（例如 2026-12-29 起每晚 22–5 时的运搬排雪），不算天气封路（2026-12-31 加）
+            planned = (r.get('类别') or '').strip() == '计划封闭'
             out.append({'kind': '通行止め', 'road': r.get('道路', ''), 'section': r.get('区间', ''), 'dir': r.get('方向', ''),
-                        'reason': reason, 'weather': any(w in reason for w in WEATHER_WORDS),
+                        'reason': reason, 'weather': (not planned) and any(w in reason for w in WEATHER_WORDS), 'planned': planned,
                         'prev': s0 or s1, 'first': s1, 'last': last, 'next': nxt, 'ongoing': nxt is None,
                         'nexco': True, 'start_txt': r.get('开始', ''), 'end_txt': r.get('解除', '')})
     return out
@@ -268,6 +270,10 @@ def clamp(c, rows):
     if not R:
         return
     c['prev'] = max(c['prev'], min(r['prev'] for r in R))
+    if all(r.get('planned') for r in R):
+        # 被计划封闭那几行核定的 iHighway 记录（iHighway 标“作業”）同样算计划封闭（2026-12-31 加）
+        c['planned'] = True
+        c['weather'] = False
     if all(r['next'] is not None for r in R):
         if c['next'] is not None:
             c['next'] = min(c['next'], max(r['next'] for r in R))
@@ -286,7 +292,7 @@ def mk_closure(r, ongoing):
     nxt = None if ongoing else (jst(r.get('消失后首次没看到')) or last)
     reason = r.get('原因', '')
     return {'kind': r.get('种类', ''), 'road': r.get('道路', ''), 'section': r.get('区间', ''), 'dir': r.get('方向', ''),
-            'reason': reason, 'weather': any(w in reason for w in WEATHER_WORDS),
+            'reason': reason, 'weather': any(w in reason for w in WEATHER_WORDS), 'planned': False,
             'prev': prev, 'first': first, 'last': last, 'next': nxt, 'ongoing': ongoing}
 
 
@@ -344,6 +350,7 @@ def cl_text(c):
 # ---------------- 打分 ----------------
 # 空报按同一段路在时段前后 12 小时内有没有天气封路分两类（2026-12-30 加）
 FA_LABEL = {'确定': '空报（前后12小时内封过）', '可能': '空报（前后12小时内可能封过）', '': '空报（前后12小时都没封）'}
+PLANNED_LABEL = '计划封闭（不计分）'
 
 
 def result(level, w):
@@ -549,7 +556,7 @@ def score_day(day, arcs, cls):
                                                   'hours_before': round((a - since).total_seconds() / 3600, 1)}
         # 封路
         spec = SPEC.get(segkey)
-        wx, other, unmatched, w = [], [], [], ''
+        wx, other, unmatched, planned, w = [], [], [], [], ''
         if spec:
             for c in cls:
                 if c['kind'] != '通行止め':
@@ -559,6 +566,9 @@ def score_day(day, arcs, cls):
                     continue
                 ov = overlap(c, a, b)
                 if not ov:
+                    continue
+                if c.get('planned') and on:
+                    planned.append(cl_text(c) + f'〔重叠：{ov}〕')
                     continue
                 if on is None:
                     unmatched.append(cl_text(c) + f'〔IC 名不在表里，重叠：{ov}〕')
@@ -587,6 +597,8 @@ def score_day(day, arcs, cls):
                 res[vk] = '—'
             elif not spec:
                 res[vk] = '无自动封路数据'
+            elif planned and not w:
+                res[vk] = PLANNED_LABEL
             else:
                 res[vk] = result(v['level'], w)
                 if res[vk] == '空报':
@@ -595,7 +607,7 @@ def score_day(day, arcs, cls):
                      'window': [a.strftime('%Y-%m-%d %H:%M'), b.strftime('%Y-%m-%d %H:%M')],
                      'road': spec['desc'] if spec else NO_DATA.get(segkey, ''),
                      'versions': vers, 'lead': lead, 'weather_closure': w, 'near12': near, 'replay': rp,
-                     'weather_closures': wx, 'other_closures': other, 'unmatched': unmatched, 'result': res})
+                     'weather_closures': wx, 'other_closures': other, 'unmatched': unmatched, 'planned_closures': planned, 'result': res})
     # 当天路线上封过、但不在各段时段里的天气封路（例如去程时段以外的道央道封路）
     day_a, day_b = d0, d0 + timedelta(days=1)
     seen_in, outside = set(), []
@@ -630,6 +642,8 @@ def day_md(s):
             segkey = '|'.join(r['key'].split('|')[:2])
             if segkey in SPEC:
                 act = {'确定': '封了', '可能': '可能封了', '': '没封'}[r['weather_closure']]
+                if not r['weather_closure'] and r.get('planned_closures'):
+                    act = 'NEXCO 公告的计划封闭'
                 if rid == 'B' and not r['weather_closure'] and any(v and RANK.get(v['level'], 0) >= 3 for v in r['versions'].values()):
                     act = '没封（市区拥堵没有数据）'
             else:
@@ -650,12 +664,15 @@ def day_md(s):
             miss = f"；其中 {rp['missing_steps']} 个时刻实况缺" if rp['missing_steps'] else ''
             out.append(f"- {r['name']} {r['time']}：开始前 10 分钟（{rp['at_start_obs']}）{st}。开始前 8 小时内：{runs}{miss}。")
         out.append('')
-    det = [r for r in s['rows'] if r['weather_closures'] or r['other_closures'] or r['unmatched']]
+    det = [r for r in s['rows'] if r['weather_closures'] or r['other_closures'] or r['unmatched'] or r.get('planned_closures')]
     if det:
         out += ['## 和时段重叠的封路', '']
         for r in det:
             for x in r['weather_closures']:
                 out.append(f"- {r['name']} {r['time']}：天气 · {x}")
+            for x in r.get('planned_closures') or []:
+                shown = [n for k, n in VERS if r['versions'].get(k) and 'R6' in (r['versions'][k].get('rules') or [])]
+                out.append(f"- {r['name']} {r['time']}：计划封闭（不计分） · {x}；网站{'在' + '、'.join(shown) + '版标出了' if shown else '各版都没有标出（v6.11 起标出）'}")
             for x in r['other_closures']:
                 out.append(f"- {r['name']} {r['time']}：非天气（不计分） · {x}")
             for x in r['unmatched']:
@@ -667,7 +684,7 @@ def day_md(s):
 
 
 RES_ORDER = ['中', '可能中', '空报', '空报（前后12小时内封过）', '空报（前后12小时内可能封过）', '空报（前后12小时都没封）',
-             '漏报（🟠）', '可能漏报（🟠）', '漏报（🟢）', '可能漏报（🟢）', '符合', '无自动封路数据', '无法判定', '—']
+             '漏报（🟠）', '可能漏报（🟠）', '漏报（🟢）', '可能漏报（🟢）', '符合', PLANNED_LABEL, '无自动封路数据', '无法判定', '—']
 
 
 def summary(all_days):
@@ -680,6 +697,8 @@ def summary(all_days):
            '- “可能”：封路的开始或解除卡在两次取数之间，只在卡不准的那段时间里和时段重叠。',
            '- 封路数据只有道央道、札樽道（iHighway）。回程山路、旭川—美瑛—白金走一般道，没有自动数据，只记等级。',
            '- 事故、施工、作业等非天气原因的封路不算进打分，在每天的明细里单独列出。',
+           '- NEXCO 事先公告的计划封闭（data/closures_nexco.csv 里类别写“计划封闭”的，例如 2026-12-29 起每晚 22 时到次日 5 时的运搬排雪）不算天气封路：'
+           '和它重叠、又没有天气封路的时段记“计划封闭（不计分）”，不算中、空报、漏报；它也不算“前后 12 小时内封过”（2026-12-31 加）。',
            '- 开始前＋实况重放（2026-12-16 加）：只对一日游去程、回程高速。存档约 3 小时一份，两份之间网页按 10 分钟一次的 AMeDAS 实况（R9）'
            '亮过又熄的🔴存档里看不到；这一版用 AMeDAS 10 分钟存档照网站的写法重放 R9（按现行规则 v6.5），和“时段开始前”那份存档去掉 R9 后的等级取高的。'
            '其余各段、各格和“时段开始前”相同。2026-12-16 以前的日子，网站当时用的是 v6.4（离开始 8 小时以内的 R9 都判🔴）。',
@@ -695,7 +714,7 @@ def summary(all_days):
     out += ['## 有封路、空报或漏报的日子', '', '| 日期 | 段 | 时段 | 提前 2 天 | 前一晚 | 当天早上 | 时段开始前 | 开始前＋实况重放 |', '|---|---|---|---|---|---|---|---|']
     for s in all_days:
         for r in s['rows']:
-            if any(r['result'].get(k, '—') not in ('符合', '—', '无自动封路数据', '无法判定') for k, _ in VERS):
+            if any(r['result'].get(k, '—') not in ('符合', '—', '无自动封路数据', '无法判定', PLANNED_LABEL) for k, _ in VERS):
                 out.append(f"| {s['date']} | {r['name']} | {r['time']} | " + ' | '.join(r['result'].get(k, '—') for k, _ in VERS) + ' |')
     out.append('')
     return '\n'.join(out)

@@ -1,7 +1,7 @@
 {
  "date": "2026-12-21",
- "method": "route_score v3（2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
- "generated_jst": "2026-12-30 02:15",
+ "method": "route_score v4（2026-12-31：计划封闭单列不计分；2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
+ "generated_jst": "2026-12-31 00:09",
  "structure_from": "2026-12-21 21:50",
  "rows": [
   {
@@ -70,6 +70,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -135,6 +136,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "无自动封路数据",
     "eve": "无自动封路数据",
@@ -202,6 +204,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "无自动封路数据",
     "eve": "无自动封路数据",
@@ -283,6 +286,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -344,6 +348,7 @@
     "札樽道 札幌JCT→札幌北第二IC（上り：小樽方面）通行止め，原因“事故”：12-21 08:55 还没有，12-21 10:25 首次看到，12-21 11:30 最后看到，12-21 12:25 已没有〔重叠：可能〕"
    ],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -411,6 +416,7 @@
     "札樽道 札幌JCT→札幌北第二IC（上り：小樽方面）通行止め，原因“事故”：12-21 08:55 还没有，12-21 10:25 首次看到，12-21 11:30 最后看到，12-21 12:25 已没有〔重叠：确定〕"
    ],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -478,6 +484,7 @@
     "札樽道 札幌JCT→札幌北第二IC（上り：小樽方面）通行止め，原因“事故”：12-21 08:55 还没有，12-21 10:25 首次看到，12-21 11:30 最后看到，12-21 12:25 已没有〔重叠：可能〕"
    ],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -543,6 +550,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -608,6 +616,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -680,6 +689,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -741,6 +751,7 @@
     "道央道 札幌南IC→札幌JCT（下り：名寄方面）通行止め，原因“事故”：12-21 08:55 还没有，12-21 10:25 首次看到，12-21 11:30 最后看到，12-21 12:25 已没有〔重叠：可能〕"
    ],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -808,6 +819,7 @@
     "道央道 札幌南IC→札幌JCT（下り：名寄方面）通行止め，原因“事故”：12-21 08:55 还没有，12-21 10:25 首次看到，12-21 11:30 最后看到，12-21 12:25 已没有〔重叠：确定〕"
    ],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -875,6 +887,7 @@
     "道央道 札幌南IC→札幌JCT（下り：名寄方面）通行止め，原因“事故”：12-21 08:55 还没有，12-21 10:25 首次看到，12-21 11:30 最后看到，12-21 12:25 已没有〔重叠：可能〕"
    ],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -940,6 +953,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -1005,6 +1019,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -1079,6 +1094,7 @@
     "道央道 恵庭IC→千歳恵庭JCT（上り：函館方面）通行止め，原因“火災”：12-21 23:25 还没有，12-22 00:20 首次看到，12-22 01:05 最后看到，12-22 01:55 已没有〔重叠：可能〕"
    ],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",

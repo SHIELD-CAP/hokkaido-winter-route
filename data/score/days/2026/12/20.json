@@ -1,7 +1,7 @@
 {
  "date": "2026-12-20",
- "method": "route_score v3（2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
- "generated_jst": "2026-12-30 02:15",
+ "method": "route_score v4（2026-12-31：计划封闭单列不计分；2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
+ "generated_jst": "2026-12-31 00:09",
  "structure_from": "2026-12-20 21:40",
  "rows": [
   {
@@ -99,6 +99,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -164,6 +165,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "无自动封路数据",
     "eve": "无自动封路数据",
@@ -243,6 +245,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "无自动封路数据",
     "eve": "无自动封路数据",
@@ -324,6 +327,7 @@
     "道央道 美唄IC→岩見沢IC（上り：函館方面）通行止め，原因“火災”：12-20 17:40 还没有，12-20 18:20 首次看到，12-20 22:00 最后看到，12-20 22:55 已没有〔重叠：确定〕"
    ],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -402,6 +406,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -491,6 +496,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -570,6 +576,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -647,6 +654,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -724,6 +732,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -794,6 +803,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -868,6 +878,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -953,6 +964,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -1031,6 +1043,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -1107,6 +1120,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -1183,6 +1197,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -1252,6 +1267,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",

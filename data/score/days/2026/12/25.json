@@ -1,7 +1,7 @@
 {
  "date": "2026-12-25",
- "method": "route_score v3（2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
- "generated_jst": "2026-12-30 02:15",
+ "method": "route_score v4（2026-12-31：计划封闭单列不计分；2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
+ "generated_jst": "2026-12-31 00:09",
  "structure_from": "2026-12-25 20:36",
  "rows": [
   {
@@ -96,6 +96,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -161,6 +162,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "无自动封路数据",
     "eve": "无自动封路数据",
@@ -243,6 +245,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "无自动封路数据",
     "eve": "无自动封路数据",
@@ -348,6 +351,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -421,6 +425,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -507,6 +512,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -585,6 +591,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -670,6 +677,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -763,6 +771,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -863,6 +872,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -922,6 +932,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -998,6 +1009,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -1065,6 +1077,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -1146,6 +1159,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -1235,6 +1249,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -1336,6 +1351,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",

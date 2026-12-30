@@ -1,7 +1,7 @@
 {
  "date": "2026-12-29",
- "method": "route_score v3（2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
- "generated_jst": "2026-12-30 17:47",
+ "method": "route_score v4（2026-12-31：计划封闭单列不计分；2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
+ "generated_jst": "2026-12-31 00:09",
  "structure_from": "2026-12-29 20:21",
  "rows": [
   {
@@ -113,6 +113,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "空报（前后12小时内封过）",
@@ -178,6 +179,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "无自动封路数据",
     "eve": "无自动封路数据",
@@ -265,6 +267,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "无自动封路数据",
     "eve": "无自动封路数据",
@@ -354,6 +357,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "空报（前后12小时都没封）",
@@ -413,6 +417,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -473,11 +478,12 @@
     "red": null
    },
    "weather_closure": "",
-   "near12": "确定",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -538,11 +544,12 @@
     "red": null
    },
    "weather_closure": "",
-   "near12": "确定",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -603,11 +610,12 @@
     "red": null
    },
    "weather_closure": "",
-   "near12": "确定",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -673,6 +681,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -739,23 +748,23 @@
     },
     "red": null
    },
-   "weather_closure": "确定",
+   "weather_closure": "",
    "near12": "确定",
    "replay": null,
-   "weather_closures": [
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [
+    "札樽道 札幌JCT→札幌西IC（上り：小樽方面）通行止め，原因“作業”：12-29 22:00 还没有，12-30 01:40 首次看到，12-30 01:40 最后看到，12-30 04:59 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
+    "札樽道 札幌西IC→札幌JCT（下り：札幌方面）通行止め，原因“作業”：12-29 22:00 还没有，12-30 01:40 首次看到，12-30 01:40 最后看到，12-30 04:59 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
     "札樽道 札幌西IC—札幌JCT（两个方向）通行止め，原因“除雪”：人工核定（data/closures_nexco.csv），12-29 22:00 开始，12-30 05:00 解除〔重叠：确定〕"
    ],
-   "other_closures": [
-    "札樽道 札幌JCT→札幌西IC（上り：小樽方面）通行止め，原因“作業”：12-29 22:00 还没有，12-30 01:40 首次看到，12-30 01:40 最后看到，12-30 04:59 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
-    "札樽道 札幌西IC→札幌JCT（下り：札幌方面）通行止め，原因“作業”：12-29 22:00 还没有，12-30 01:40 首次看到，12-30 01:40 最后看到，12-30 04:59 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕"
-   ],
-   "unmatched": [],
    "result": {
-    "d2": "漏报（🟢）",
-    "eve": "漏报（🟢）",
-    "morn": "漏报（🟢）",
-    "pre": "漏报（🟠）",
-    "obs": "漏报（🟠）"
+    "d2": "计划封闭（不计分）",
+    "eve": "计划封闭（不计分）",
+    "morn": "计划封闭（不计分）",
+    "pre": "计划封闭（不计分）",
+    "obs": "计划封闭（不计分）"
    }
   },
   {
@@ -809,6 +818,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -869,11 +879,12 @@
     "red": null
    },
    "weather_closure": "",
-   "near12": "确定",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -934,11 +945,12 @@
     "red": null
    },
    "weather_closure": "",
-   "near12": "确定",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -999,11 +1011,12 @@
     "red": null
    },
    "weather_closure": "",
-   "near12": "确定",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -1064,11 +1077,12 @@
     "red": null
    },
    "weather_closure": "",
-   "near12": "确定",
+   "near12": "",
    "replay": null,
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -1128,23 +1142,23 @@
     "orange": null,
     "red": null
    },
-   "weather_closure": "确定",
-   "near12": "确定",
+   "weather_closure": "",
+   "near12": "",
    "replay": null,
-   "weather_closures": [
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [
+    "道央道 札幌JCT→札幌南IC（上り：函館方面）通行止め，原因“作業”：12-29 22:00 还没有，12-30 01:40 首次看到，12-30 01:40 最后看到，12-30 04:59 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
+    "道央道 札幌南IC→札幌JCT（下り：名寄方面）通行止め，原因“作業”：12-29 22:00 还没有，12-30 01:40 首次看到，12-30 01:40 最后看到，12-30 04:59 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
     "道央道 札幌南IC—札幌JCT（两个方向）通行止め，原因“除雪”：人工核定（data/closures_nexco.csv），12-29 22:00 开始，12-30 05:00 解除〔重叠：确定〕"
    ],
-   "other_closures": [
-    "道央道 札幌JCT→札幌南IC（上り：函館方面）通行止め，原因“作業”：12-29 22:00 还没有，12-30 01:40 首次看到，12-30 01:40 最后看到，12-30 04:59 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
-    "道央道 札幌南IC→札幌JCT（下り：名寄方面）通行止め，原因“作業”：12-29 22:00 还没有，12-30 01:40 首次看到，12-30 01:40 最后看到，12-30 04:59 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕"
-   ],
-   "unmatched": [],
    "result": {
-    "d2": "漏报（🟢）",
-    "eve": "漏报（🟢）",
-    "morn": "漏报（🟢）",
-    "pre": "漏报（🟢）",
-    "obs": "漏报（🟢）"
+    "d2": "计划封闭（不计分）",
+    "eve": "计划封闭（不计分）",
+    "morn": "计划封闭（不计分）",
+    "pre": "计划封闭（不计分）",
+    "obs": "计划封闭（不计分）"
    }
   }
  ],

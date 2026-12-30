@@ -1,7 +1,7 @@
 {
  "date": "2026-12-15",
- "method": "route_score v3（2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
- "generated_jst": "2026-12-30 02:14",
+ "method": "route_score v4（2026-12-31：计划封闭单列不计分；2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
+ "generated_jst": "2026-12-31 00:08",
  "structure_from": "2026-12-15 22:28",
  "rows": [
   {
@@ -70,6 +70,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -135,6 +136,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "无自动封路数据",
     "eve": "无自动封路数据",
@@ -200,6 +202,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "无自动封路数据",
     "eve": "无自动封路数据",
@@ -274,6 +277,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -333,6 +337,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -398,6 +403,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -463,6 +469,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -528,6 +535,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -593,6 +601,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -658,6 +667,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -717,6 +727,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -782,6 +793,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -847,6 +859,7 @@
    "weather_closures": [],
    "other_closures": [],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -914,6 +927,7 @@
     "道央道 千歳IC→恵庭IC（下り：名寄方面）通行止め，原因“事故”：12-15 17:55 还没有，12-15 19:45 首次看到，12-15 19:45 最后看到，12-15 21:15 已没有〔重叠：可能〕"
    ],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -981,6 +995,7 @@
     "道央道 千歳IC→恵庭IC（下り：名寄方面）通行止め，原因“事故”：12-15 17:55 还没有，12-15 19:45 首次看到，12-15 19:45 最后看到，12-15 21:15 已没有〔重叠：确定〕"
    ],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
@@ -1048,6 +1063,7 @@
     "道央道 千歳IC→恵庭IC（下り：名寄方面）通行止め，原因“事故”：12-15 17:55 还没有，12-15 19:45 首次看到，12-15 19:45 最后看到，12-15 21:15 已没有〔重叠：可能〕"
    ],
    "unmatched": [],
+   "planned_closures": [],
    "result": {
     "d2": "符合",
     "eve": "符合",
