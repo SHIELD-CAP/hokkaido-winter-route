@@ -1,0 +1,1503 @@
+{
+ "date": "2026-12-31",
+ "method": "route_score v4（2026-12-31：计划封闭单列不计分；2026-12-30：NEXCO 帖核定的封路、空报分两类、提前 2 天）",
+ "generated_jst": "2027-01-01 10:27",
+ "structure_from": "2026-12-31 23:03",
+ "rows": [
+  {
+   "key": "A|S1",
+   "route": "A",
+   "seg": "S1",
+   "name": "去程高速",
+   "time": "09:00–11:00",
+   "window": [
+    "2026-12-31 09:00",
+    "2026-12-31 11:00"
+   ],
+   "road": "道央道 札幌IC→旭川北IC（往名寄方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩、上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩、上川地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-31 08:34",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅对鹰栖、旭川发布了风雪注意报，目前有效。",
+     "level_wo_r9": "orange"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是岩见泽附近的格点：11 时 5 m/s（ECMWF）；推定视程最低约 2.2 km（砂川、泷川之间，MSM）。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 08:34",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅对鹰栖、旭川发布了风雪注意报，目前有效。",
+     "level_wo_r9": "orange",
+     "replay_at": null,
+     "r9_dropped": false
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-30 07:06",
+     "hours_before": 25.9
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "near12": "确定",
+   "replay": {
+    "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
+    "at_start": null,
+    "at_start_obs": "08:50",
+    "at_start_why": "",
+    "missing_steps": 0,
+    "runs": []
+   },
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 20.0,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 20.0,
+     "lt1": 0
+    }
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [],
+   "result": {
+    "d2": "符合",
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "A|S2",
+   "route": "A",
+   "seg": "S2",
+   "name": "旭川—美瑛—白金",
+   "time": "11:00–17:00",
+   "window": [
+    "2026-12-31 11:00",
+    "2026-12-31 17:00"
+   ],
+   "road": "旭川—美瑛—白金走一般道，仓库里没有一般道的封路数据",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 上川地区：多云，傍晚起雪，有吹雪。这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 上川地区：多云，傍晚起雪，有吹雪。这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-31 08:34",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅对旭川、东神乐、东川、美瑛发布了风雪注意报，目前有效，按危险度时间序列这个时段在它管的时间里。",
+     "level_wo_r9": "orange"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是白金（青池）附近的格点：17 时 7.4 m/s（ECMWF）；推定视程最低约 1.1 km（白金（青池），ECMWF）。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 08:34",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅对旭川、东神乐、东川、美瑛发布了风雪注意报，目前有效，按危险度时间序列这个时段在它管的时间里。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-30 17:47",
+     "hours_before": 17.2
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "near12": "",
+   "replay": null,
+   "vis_ref": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [],
+   "result": {
+    "d2": "无自动封路数据",
+    "eve": "无自动封路数据",
+    "morn": "无自动封路数据",
+    "pre": "无自动封路数据",
+    "obs": "无自动封路数据"
+   }
+  },
+  {
+   "key": "A|S3",
+   "route": "A",
+   "seg": "S3",
+   "name": "回程山路（天黑）",
+   "time": "17:00–19:00",
+   "window": [
+    "2026-12-31 17:00",
+    "2026-12-31 19:00"
+   ],
+   "road": "回程山路走道道 353、国道 237、道道 135、国道 452，仓库里没有一般道的封路数据",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4",
+      "O7"
+     ],
+     "reason": "［吹雪］气象厅预报 上川地区：多云，傍晚起雪，有吹雪。这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4",
+      "O7"
+     ],
+     "reason": "［吹雪］气象厅预报 上川地区：多云，傍晚起雪，有吹雪。这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-31 14:33",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O7"
+     ],
+     "reason": "［吹雪］气象厅对美瑛、上富良野、中富良野、富良野发布了风雪注意报，目前有效，按危险度时间序列这个时段在它管的时间里。",
+     "level_wo_r9": "orange"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "orange",
+     "rules": [
+      "O7"
+     ],
+     "reason": "［结冰］回程山路天黑、没有备用路：数值模式算出有雪并且气温在 −3 ℃ 以下（道道 135 号富良野隧道一带附近格点 17 时 −8.2 ℃，ECMWF）。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 14:33",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O7"
+     ],
+     "reason": "［吹雪］气象厅对美瑛、上富良野、中富良野、富良野发布了风雪注意报，目前有效，按危险度时间序列这个时段在它管的时间里。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-27 13:52",
+     "hours_before": 99.1
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "near12": "",
+   "replay": null,
+   "vis_ref": null,
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [],
+   "result": {
+    "d2": "无自动封路数据",
+    "eve": "无自动封路数据",
+    "morn": "无自动封路数据",
+    "pre": "无自动封路数据",
+    "obs": "无自动封路数据"
+   }
+  },
+  {
+   "key": "A|S4",
+   "route": "A",
+   "seg": "S4",
+   "name": "回程高速",
+   "time": "19:00–20:00",
+   "window": [
+    "2026-12-31 19:00",
+    "2026-12-31 20:00"
+   ],
+   "road": "道央道 三笠IC→札幌IC（往函館方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-31 17:41",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］数值模式 ECMWF 算出平均风速 8 m/s 以上并有降雪（岩见泽附近格点 19 时 10.2 m/s）。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 17:41",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange",
+     "replay_at": null,
+     "r9_dropped": false
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-29 20:21",
+     "hours_before": 46.6
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "near12": "",
+   "replay": {
+    "rule": "R9：3 小时降水 ≥5 mm 且气温都 ≤0.5 ℃，或降雪 ≥6 cm 且视程不到 500 m 至少 2 次；离开始 3 小时以内🔴，3–8 小时🟠；只有降雪 ≥6 cm 判🟠",
+    "at_start": null,
+    "at_start_obs": "18:50",
+    "at_start_why": "",
+    "missing_steps": 0,
+    "runs": []
+   },
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 2.36,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 1.58,
+     "lt1": 0
+    }
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [],
+   "result": {
+    "d2": "符合",
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|06–09",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "06–09",
+   "window": [
+    "2026-12-31 06:00",
+    "2026-12-31 09:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：9 时 4.1 m/s（MSM）；推定视程最低也在 10 km 以上（钱函，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "morn": null,
+    "pre": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：9 时 4.8 m/s（MSM）；推定视程最低也在 10 km 以上（钱函，MSM）。",
+     "level_wo_r9": "green"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：9 时 6.4 m/s（MSM）；推定视程最低约 2.5 km（札幌 JCT，MSM）。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是钱函附近的格点：9 时 4.8 m/s（MSM）；推定视程最低也在 10 km 以上（钱函，MSM）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "near12": "",
+   "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 20.0,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 20.0,
+     "lt1": 0
+    }
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [],
+   "result": {
+    "d2": "符合",
+    "eve": "符合",
+    "morn": "—",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|09–12",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "09–12",
+   "window": [
+    "2026-12-31 09:00",
+    "2026-12-31 12:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-31 08:34",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是伏古 IC附近的格点：12 时 6.4 m/s（ECMWF）；推定视程最低约 1.5 km（小樽，ECMWF）。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 08:34",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-30 07:06",
+     "hours_before": 25.9
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "near12": "",
+   "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 20.0,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 20.0,
+     "lt1": 0
+    }
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [],
+   "result": {
+    "d2": "符合",
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|12–15",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "12–15",
+   "window": [
+    "2026-12-31 12:00",
+    "2026-12-31 15:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-31 11:41",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］推定视程约 460 m，不到 500 m（札幌 JCT附近格点 15 时：风 6.9 m/s，每小时降水 1.3 mm，−2.7 ℃，地上有新雪（ECMWF））。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 11:41",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-29 20:21",
+     "hours_before": 39.6
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "near12": "",
+   "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 20.0,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 20.0,
+     "lt1": 0
+    }
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [],
+   "result": {
+    "d2": "符合",
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|15–18",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "15–18",
+   "window": [
+    "2026-12-31 15:00",
+    "2026-12-31 18:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-31 14:33",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］推定视程约 280 m，不到 500 m（伏古 IC附近格点 17 时：风 6.5 m/s，每小时降水 2.7 mm，−1.8 ℃，地上有新雪（ECMWF））。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 14:33",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-29 15:25",
+     "hours_before": 47.6
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "near12": "",
+   "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 2.36,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 4.94,
+     "lt1": 0
+    }
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [],
+   "result": {
+    "d2": "符合",
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|18–21",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "18–21",
+   "window": [
+    "2026-12-31 18:00",
+    "2026-12-31 21:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-31 17:41",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是伏古 IC附近的格点：18 时 6 m/s（ECMWF）；推定视程最低约 1.6 km（札幌 JCT，ECMWF）。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 17:41",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-30 07:06",
+     "hours_before": 34.9
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "near12": "",
+   "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 2.36,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 1.58,
+     "lt1": 0
+    }
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [],
+   "result": {
+    "d2": "符合",
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B1|21–24",
+   "route": "B",
+   "seg": "B1",
+   "name": "札樽道段",
+   "time": "21–24",
+   "window": [
+    "2026-12-31 21:00",
+    "2027-01-01 00:00"
+   ],
+   "road": "札樽道 小樽IC—札幌JCT（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "red",
+     "rules": [
+      "R6",
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［其他］NEXCO 东日本北海道支社公告：12/29–1/3 每晚 22 时到次日 5 时，道央道札幌南IC—札幌JCT、札樽道札幌西IC—札幌JCT 两个方向封闭，用卡车运走路肩上堆积的雪（运搬排雪）；绕行札幌新道（国道 274 号、5 号）等一般道；解除时刻可能随降雪情况变动。本段的札樽道札幌西IC—札幌JCT这…",
+     "level_wo_r9": "red"
+    },
+    "pre": {
+     "run_jst": "2026-12-31 20:21",
+     "level": "red",
+     "rules": [
+      "R6",
+      "O1",
+      "O4"
+     ],
+     "reason": "［其他］NEXCO 东日本北海道支社公告：12/29–1/3 每晚 22 时到次日 5 时，道央道札幌南IC—札幌JCT、札樽道札幌西IC—札幌JCT 两个方向封闭，用卡车运走路肩上堆积的雪（运搬排雪）；绕行札幌新道（国道 274 号、5 号）等一般道；解除时刻可能随降雪情况变动。本段的札樽道札幌西IC—札幌JCT这…",
+     "level_wo_r9": "red"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是札幌 JCT附近的格点：21 时 5.2 m/s（ECMWF）；推定视程最低约 1.4 km（钱函，MSM）。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 20:21",
+     "level": "red",
+     "rules": [
+      "R6",
+      "O1",
+      "O4"
+     ],
+     "reason": "［其他］NEXCO 东日本北海道支社公告：12/29–1/3 每晚 22 时到次日 5 时，道央道札幌南IC—札幌JCT、札樽道札幌西IC—札幌JCT 两个方向封闭，用卡车运走路肩上堆积的雪（运搬排雪）；绕行札幌新道（国道 274 号、5 号）等一般道；解除时刻可能随降雪情况变动。本段的札樽道札幌西IC—札幌JCT这…",
+     "level_wo_r9": "red"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-30 07:06",
+     "hours_before": 37.9
+    },
+    "red": {
+     "since": "2026-12-31 00:35",
+     "hours_before": 20.4
+    }
+   },
+   "weather_closure": "",
+   "near12": "",
+   "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 2.59,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 1.58,
+     "lt1": 0
+    }
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [
+    "札樽道 札幌JCT→札幌西IC（上り：小樽方面）通行止め，原因“作業”：12-31 22:00 还没有，01-01 00:35 首次看到，01-01 00:35 最后看到，01-01 04:59 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
+    "札樽道 札幌西IC→札幌JCT（下り：札幌方面）通行止め，原因“作業”：12-31 22:00 还没有，01-01 00:35 首次看到，01-01 00:35 最后看到，01-01 04:59 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
+    "札樽道 札幌西IC—札幌JCT（两个方向）通行止め，原因“除雪”：人工核定（data/closures_nexco.csv），12-31 22:00 开始，01-01 05:00 解除〔重叠：确定〕"
+   ],
+   "result": {
+    "d2": "计划封闭（不计分）",
+    "eve": "计划封闭（不计分）",
+    "morn": "计划封闭（不计分）",
+    "pre": "计划封闭（不计分）",
+    "obs": "计划封闭（不计分）"
+   }
+  },
+  {
+   "key": "B|B2|06–09",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "06–09",
+   "window": [
+    "2026-12-31 06:00",
+    "2026-12-31 09:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是札幌南 IC附近的格点：9 时 3.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌南 IC，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "morn": null,
+    "pre": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是札幌 JCT附近的格点：9 时 3.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌 JCT，ECMWF）。",
+     "level_wo_r9": "green"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是札幌 JCT附近的格点：9 时 4.3 m/s（ECMWF）；推定视程最低约 2 km（轮厚停车区，MSM）。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是札幌 JCT附近的格点：9 时 3.8 m/s（ECMWF）；推定视程最低也在 10 km 以上（札幌 JCT，ECMWF）。",
+     "level_wo_r9": "green"
+    }
+   },
+   "lead": {
+    "orange": null,
+    "red": null
+   },
+   "weather_closure": "",
+   "near12": "",
+   "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 20.0,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 20.0,
+     "lt1": 0
+    }
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [],
+   "result": {
+    "d2": "符合",
+    "eve": "符合",
+    "morn": "—",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|09–12",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "09–12",
+   "window": [
+    "2026-12-31 09:00",
+    "2026-12-31 12:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-31 08:34",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：12 时 7 m/s（ECMWF）；推定视程最低约 980 m（新千岁机场，MSM）。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 08:34",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-30 07:06",
+     "hours_before": 25.9
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "near12": "",
+   "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 20.0,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 20.0,
+     "lt1": 0
+    }
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [],
+   "result": {
+    "d2": "符合",
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|12–15",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "12–15",
+   "window": [
+    "2026-12-31 12:00",
+    "2026-12-31 15:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-31 11:41",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］推定视程约 310 m，不到 500 m（惠庭 IC附近格点 15 时：风 6.9 m/s，每小时降水 2.2 mm，−3.1 ℃，地上有新雪（ECMWF））。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 11:41",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-28 04:28",
+     "hours_before": 79.5
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "near12": "确定",
+   "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 20.0,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 20.0,
+     "lt1": 0
+    }
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [],
+   "result": {
+    "d2": "符合",
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|15–18",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "15–18",
+   "window": [
+    "2026-12-31 15:00",
+    "2026-12-31 18:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-31 14:33",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］推定视程约 210 m，不到 500 m（北广岛附近格点 16 时：风 9.6 m/s，每小时降水 2.2 mm，−2.5 ℃，地上有新雪（ECMWF））。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 14:33",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-27 13:52",
+     "hours_before": 97.1
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "near12": "确定",
+   "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 2.36,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 4.94,
+     "lt1": 0
+    }
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [],
+   "result": {
+    "d2": "符合",
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|18–21",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "18–21",
+   "window": [
+    "2026-12-31 18:00",
+    "2026-12-31 21:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "pre": {
+     "run_jst": "2026-12-31 17:41",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "orange",
+     "rules": [
+      "O1"
+     ],
+     "reason": "［吹雪］推定视程约 360 m，不到 500 m（北广岛附近格点 18 时：风 7.9 m/s，每小时降水 1.5 mm，−1 ℃，地上有新雪（ECMWF））。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 17:41",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-29 20:21",
+     "hours_before": 45.6
+    },
+    "red": null
+   },
+   "weather_closure": "",
+   "near12": "确定",
+   "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 2.36,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 1.58,
+     "lt1": 0
+    }
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [],
+   "result": {
+    "d2": "符合",
+    "eve": "符合",
+    "morn": "符合",
+    "pre": "符合",
+    "obs": "符合"
+   }
+  },
+  {
+   "key": "B|B2|21–24",
+   "route": "B",
+   "seg": "B2",
+   "name": "道央道段",
+   "time": "21–24",
+   "window": [
+    "2026-12-31 21:00",
+    "2027-01-01 00:00"
+   ],
+   "road": "道央道 札幌JCT—新千歳空港IC（两个方向）",
+   "versions": {
+    "eve": {
+     "run_jst": "2026-12-30 20:21",
+     "level": "orange",
+     "rules": [
+      "O1",
+      "O2"
+     ],
+     "reason": "［吹雪］气象厅预报 石狩地区：陆上风稍强（平均 10–15 m/s），并且有雪；这句没写时段，地域时序预报或危险度时间序列在这个时段也有雪。",
+     "level_wo_r9": "orange"
+    },
+    "morn": {
+     "run_jst": "2026-12-31 03:19",
+     "level": "red",
+     "rules": [
+      "R6",
+      "O1",
+      "O2"
+     ],
+     "reason": "［其他］NEXCO 东日本北海道支社公告：12/29–1/3 每晚 22 时到次日 5 时，道央道札幌南IC—札幌JCT、札樽道札幌西IC—札幌JCT 两个方向封闭，用卡车运走路肩上堆积的雪（运搬排雪）；绕行札幌新道（国道 274 号、5 号）等一般道；解除时刻可能随降雪情况变动。本段的道央道札幌南IC—札幌JCT这…",
+     "level_wo_r9": "red"
+    },
+    "pre": {
+     "run_jst": "2026-12-31 20:21",
+     "level": "red",
+     "rules": [
+      "R6",
+      "O1",
+      "O2"
+     ],
+     "reason": "［其他］NEXCO 东日本北海道支社公告：12/29–1/3 每晚 22 时到次日 5 时，道央道札幌南IC—札幌JCT、札樽道札幌西IC—札幌JCT 两个方向封闭，用卡车运走路肩上堆积的雪（运搬排雪）；绕行札幌新道（国道 274 号、5 号）等一般道；解除时刻可能随降雪情况变动。本段的道央道札幌南IC—札幌JCT这…",
+     "level_wo_r9": "red"
+    },
+    "d2": {
+     "run_jst": "2026-12-29 20:21",
+     "level": "green",
+     "rules": [],
+     "reason": "这段时间，模式数值里风最大的是北广岛附近的格点：21 时 6.5 m/s（ECMWF）；推定视程最低约 2.4 km（札幌 JCT，MSM）。"
+    },
+    "obs": {
+     "run_jst": "2026-12-31 20:21",
+     "level": "red",
+     "rules": [
+      "R6",
+      "O1",
+      "O2"
+     ],
+     "reason": "［其他］NEXCO 东日本北海道支社公告：12/29–1/3 每晚 22 时到次日 5 时，道央道札幌南IC—札幌JCT、札樽道札幌西IC—札幌JCT 两个方向封闭，用卡车运走路肩上堆积的雪（运搬排雪）；绕行札幌新道（国道 274 号、5 号）等一般道；解除时刻可能随降雪情况变动。本段的道央道札幌南IC—札幌JCT这…",
+     "level_wo_r9": "red"
+    }
+   },
+   "lead": {
+    "orange": {
+     "since": "2026-12-30 07:06",
+     "hours_before": 37.9
+    },
+    "red": {
+     "since": "2026-12-31 00:35",
+     "hours_before": 20.4
+    }
+   },
+   "weather_closure": "",
+   "near12": "确定",
+   "replay": null,
+   "vis_ref": {
+    "岩见泽": {
+     "n": 6,
+     "min_km": 2.59,
+     "lt1": 0
+    },
+    "札幌": {
+     "n": 6,
+     "min_km": 1.58,
+     "lt1": 0
+    }
+   },
+   "weather_closures": [],
+   "other_closures": [],
+   "unmatched": [],
+   "planned_closures": [
+    "道央道 札幌JCT→札幌南IC（上り：函館方面）通行止め，原因“作業”：12-31 22:00 还没有，01-01 00:35 首次看到，01-01 00:35 最后看到，01-01 04:59 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
+    "道央道 札幌南IC→札幌JCT（下り：名寄方面）通行止め，原因“作業”：12-31 22:00 还没有，01-01 00:35 首次看到，01-01 00:35 最后看到，01-01 04:59 已没有（起止按 NEXCO 帖收窄）〔重叠：可能〕",
+    "道央道 札幌南IC—札幌JCT（两个方向）通行止め，原因“除雪”：人工核定（data/closures_nexco.csv），12-31 22:00 开始，01-01 05:00 解除〔重叠：确定〕"
+   ],
+   "result": {
+    "d2": "计划封闭（不计分）",
+    "eve": "计划封闭（不计分）",
+    "morn": "计划封闭（不计分）",
+    "pre": "计划封闭（不计分）",
+    "obs": "计划封闭（不计分）"
+   }
+  }
+ ],
+ "weather_closures_outside_windows": []
+}
