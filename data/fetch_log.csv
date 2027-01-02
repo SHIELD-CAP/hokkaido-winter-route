@@ -3773,3 +3773,24 @@ utc,source,http_status,bytes,note
 2027-01-02T07:07:23.421Z,jma:vp016030,200,2220,有变化，已存档
 2027-01-02T07:07:23.421Z,jma:vp012010,200,2225,有变化，已存档
 2027-01-02T07:07:23.421Z,jma:aero_ADJH01_RJCC,200,276156,有变化，已存档
+2027-01-02T16:36:02.808Z,open-meteo:msm,429,0,{"reason":"Daily API request limit exceeded. Please try again tomorrow." "error":true}
+2027-01-02T16:36:02.808Z,open-meteo:ifs,429,0,{"error":true "reason":"Daily API request limit exceeded. Please try again tomorrow."}
+2027-01-02T16:36:02.808Z,open-meteo:msm_grid,429,0,{"reason":"Daily API request limit exceeded. Please try again tomorrow." "error":true}
+2027-01-02T16:36:02.808Z,open-meteo:msm_grid_b,429,0,{"reason":"Daily API request limit exceeded. Please try again tomorrow." "error":true}
+2027-01-02T16:36:02.808Z,jma:prob016,200,2801,有变化，已存档
+2027-01-02T16:36:02.808Z,jma:prob012,200,2341,有变化，已存档
+2027-01-02T16:36:02.808Z,jma:warn016,200,38121,有变化，已存档
+2027-01-02T16:36:02.808Z,jma:warn012,200,25192,有变化，已存档
+2027-01-02T16:36:02.808Z,jma:fc016,200,2822,有变化，已存档
+2027-01-02T16:36:02.808Z,jma:fc012,200,2397,有变化，已存档
+2027-01-02T16:36:02.808Z,jma:tl016,200,261336,有变化，已存档
+2027-01-02T16:36:02.808Z,jma:tl012,200,163566,有变化，已存档
+2027-01-02T16:36:02.808Z,jma:vp016010,200,1933,有变化，已存档
+2027-01-02T16:36:02.808Z,jma:vp016020,200,1926,有变化，已存档
+2027-01-02T16:36:02.808Z,jma:vp016030,200,1928,有变化，已存档
+2027-01-02T16:36:02.808Z,jma:vp012010,200,1919,有变化，已存档
+2027-01-02T16:36:02.808Z,jma:info,200,12171,北海道地方気象解説情報（暴風雪・高波・大雪） 第10号 已存档
+2027-01-02T16:36:02.808Z,jma:info,200,7581,石狩・空知・後志地方気象解説情報（暴風雪・高波・大雪） 第5号 已存档
+2027-01-02T16:36:02.808Z,jma:info,200,10151,上川・留萌地方気象解説情報（暴風雪・高波・大雪） 第7号 已存档
+2027-01-02T16:36:02.808Z,jma:info,200,4870,上川・留萌地方気象解説情報（大雪） 第8号 已存档
+2027-01-02T16:36:02.808Z,jma:aero_ADJH02_RJCC,200,108497,有变化，已存档
